@@ -21,13 +21,41 @@
 
 
 <header>
-	<span>{pageManager.compName}</span>
-	<button 
-		class="but-header" 
-		onclick={logOut}
-		disabled={pageManager.totalOff}> 
-			выход
-	</button>
+	
+	<div class='w-100'>
+		<div class="w-v90">
+			<span>{pageManager.compName}</span>
+		</div>
+
+		<div class='w-v5 x-ce'>
+			<button
+				class="but-header" 
+				onclick={()=>pageManager.toggleLang()}
+				disabled={false}
+			>
+				{#if pageManager.lang=="Ru"}
+					<span class='x-self-c'>
+						English
+					</span>
+				{:else}
+					<span class='x-self-c'>
+						Русский
+					</span>
+				{/if}
+			</button>
+		</div>
+
+		<div class='w-v5 x-ce'>
+			<button 
+				class="but-header" 
+				onclick={logOut}
+				disabled={pageManager.totalOff}> 
+					выход
+			</button>
+		</div>
+
+	</div>
+	
 </header>
 
 

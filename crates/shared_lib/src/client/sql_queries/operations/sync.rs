@@ -39,7 +39,7 @@ pub async fn sync_all_operations(
 	};
 
 	let step_to_serv = DatabaseStep::SyncOperations { 
-		text: DatabaseInfo::Notning, 
+		text: DatabaseInfo::Nothing, 
 		operations: local_operations, 
 		companys: vec![],
 		user_id: session.session_user.user.user_id.clone() 
@@ -84,7 +84,7 @@ pub async fn sync_all_operations(
 	}
 
 	match tx.commit().await {
-		Ok(_) => Ok(DatabaseStep::SyncSuccess { text: DatabaseInfo::Notning }),
+		Ok(_) => Ok(DatabaseStep::SyncSuccess { text: DatabaseInfo::Nothing }),
 		Err(err) => {
 			err.process_err(Status::MappingError, None);
 			Ok(failed_result)

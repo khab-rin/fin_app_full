@@ -1,14 +1,20 @@
 import {invoke} from '@tauri-apps/api/core';
 
 import type {DatabaseStep} from '$lib/models/rustModels/DatabaseStep';
+import type { DatabaseInfo } from '$lib/models/rustModels/DatabaseInfo';
+
+import {dbDict} from '$lib/models/DataBase/DbLang';
 import {DbStepValues} from '$lib/models/DataBase/DbValues';
 
 import DbLoading from '$lib/service/DataBase/DbLoading.svelte';
 import DbTryLater from '$lib/service/DataBase/DbTryLater.svelte';
+import {pageManager} from '$lib/models/MainManager/MainManager.svelte';
+
+
 
 class DbManager {
 	private _step = $state<DatabaseStep>({
-		Loading: {text: 'Выберите функционал для работы с базой данных'}
+		Loading: {text: "Loading"}
 	});
 
 	get step() {return this._step};
@@ -18,7 +24,8 @@ class DbManager {
 
 	get currentText(): string {
 		const key = Object.keys(this._step)[0];
-		return (this._step as any)[key]?.text ?? '';
+		const info: DatabaseInfo = (this._step as any)[key]?.text ?? 'Nothing';
+		return dbDict[pageManager.lang][info] ?? '';
 	}
 
 	set currentText(value: string) {
@@ -46,7 +53,7 @@ class DbManager {
     }
 
 	reload() {
-		this.step = { Loading: {text: 'Выберите функционал для работы с базой данных'}};
+		this.step = { Loading: {text: "Loading"}};
 	}
 }
 

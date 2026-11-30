@@ -29,7 +29,7 @@
 			dbStep.step = nextStep;
 		} catch(err) {
 			console.error("cmd_sync_data_base FAILED, err = ", err);
-			const nextStep: DatabaseStep = {TryLater: {text: 'Критическая ошибка на устройстве...'}};
+			const nextStep: DatabaseStep = {TryLater: {text: "ClientServiceError"}};
 			dbStep.step = nextStep;
 		} finally {
 			

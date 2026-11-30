@@ -27,7 +27,7 @@ pub async fn sync_all_persons(
 	};
 
 	let step_to_serv = DatabaseStep::SyncPersons { 
-		text: DatabaseInfo::Notning, 
+		text: DatabaseInfo::Nothing, 
 		persons: local_persons, 
 		user_id: session.session_user.user.user_id.clone()
 	};
@@ -46,7 +46,7 @@ pub async fn sync_all_persons(
 	}; 
 
 	if response.status().is_success() {
-		Ok(DatabaseStep::SyncSuccess { text: DatabaseInfo::Notning })
+		Ok(DatabaseStep::SyncSuccess { text: DatabaseInfo::Nothing })
 	} else {
 		Ok(failed_result)
 	}

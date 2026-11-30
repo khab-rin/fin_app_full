@@ -28,37 +28,26 @@ pub enum DatabaseStep {
 
 #[derive(Serialize, Deserialize, Debug, ts_rs::TS)]
 pub enum DatabaseInfo {
-	#[serde(rename = "У вас недостаточно прав для доступа к этому разделу")]
     AccessDenied,
 	
-	#[serde(rename = "Критическая ошибка на серверной части приложения...")]
     BackApiError,
 
-	#[serde(rename = "Критическая ошибка на устройстве...")]
     ClientServiceError,
 
-	#[serde(rename = "Проблема соединения, попробуйте выключить ВПН")]
 	ConnectionError,
 
-	#[serde(rename="База данных успешно синхронизирована")]
 	DataBaseSyncSuccess,
 
-	#[serde(rename = "Выберите функционал для работы с базой данных")]
 	Loading,
 
-	#[serde(rename = "Отсутствуют полномочия для выполнения этой операции")]
 	MissPower,
 
-	#[serde(rename = "Отсутствуют привязанная к пользователю организация")]
 	MissUser,
 
-	#[serde(rename = "")]
-	Notning,
+	Nothing,
 
-	#[serde(rename = "База данных успешно сихнронизирована")]
 	SqlSyncSuccess,
 
-	#[serde(rename = "Ошибка! Требуется синхронизация базы данных")]
 	SqlNeedSync,
 }
 

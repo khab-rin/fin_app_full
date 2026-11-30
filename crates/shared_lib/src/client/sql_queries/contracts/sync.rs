@@ -29,7 +29,7 @@ pub async fn sync_all_contracts(
 	};
 
 	let step_to_serv = DatabaseStep::SyncContracts { 
-		text: DatabaseInfo::Notning, 
+		text: DatabaseInfo::Nothing, 
 		contracts: local_contracts, 
 		companys: vec![],
 		user_id: session.session_user.user.user_id.clone() 
@@ -83,7 +83,7 @@ pub async fn sync_all_contracts(
 	}
 
 	match tx.commit().await {
-		Ok(_) => Ok(DatabaseStep::SyncSuccess { text: DatabaseInfo::Notning }),
+		Ok(_) => Ok(DatabaseStep::SyncSuccess { text: DatabaseInfo::Nothing }),
 		Err(err) => {
 			err.process_err(Status::SqlPoolErr, None);
 			Ok(failed_result)

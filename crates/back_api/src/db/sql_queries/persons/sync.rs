@@ -55,7 +55,7 @@ pub async fn sync_all_persons(
 	}
 
 	match tx.commit().await {
-		Ok(_) => Ok(DatabaseStep::SyncPersons { text: DatabaseInfo::Notning, persons: updated_persons, user_id }),
+		Ok(_) => Ok(DatabaseStep::SyncPersons { text: DatabaseInfo::Nothing, persons: updated_persons, user_id }),
 		Err(err) => {
 			err.process_err(Status::SqlPoolErr, None);
 			Ok(failed_result)

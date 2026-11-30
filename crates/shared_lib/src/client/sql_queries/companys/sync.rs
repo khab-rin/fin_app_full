@@ -88,7 +88,7 @@ pub async fn sync_all_companys(
 	}
 
 	match tx.commit().await {
-		Ok(_) => Ok(DatabaseStep::SyncSuccess {text: DatabaseInfo::Notning}),
+		Ok(_) => Ok(DatabaseStep::SyncSuccess {text: DatabaseInfo::Nothing}),
 		Err(err) => {
 			err.process_err(Status::MappingError, None);
 			Ok(failed_result)

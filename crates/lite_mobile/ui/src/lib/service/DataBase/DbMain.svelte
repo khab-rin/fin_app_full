@@ -6,7 +6,7 @@
 	
 
 	function closeDataBase() {
-		const nextStep: DatabaseStep = {Loading: {text: 'Выберите функционал для работы с базой данных'}};
+		const nextStep: DatabaseStep = {Loading: {text: "Loading"}};
 		dbStep.step = nextStep;
 		pageManager.Page = null;
 	}

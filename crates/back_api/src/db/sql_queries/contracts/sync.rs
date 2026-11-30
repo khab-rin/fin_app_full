@@ -99,7 +99,7 @@ pub async fn sync_all_contracts(
 	}
 
 	Ok(DatabaseStep::SyncContracts { 
-		text: DatabaseInfo::Notning, 
+		text: DatabaseInfo::Nothing, 
 		contracts: server_contracts,
 		companys: server_companys, 
 		user_id: user_id.clone() })

@@ -97,7 +97,7 @@ pub async fn sync_all_operations(
 
 	match tx.commit().await {
 		Ok(_) => Ok(DatabaseStep::SyncOperations { 
-			text: DatabaseInfo::Notning, 
+			text: DatabaseInfo::Nothing, 
 			operations: server_operations, 
 			companys: server_companys,
 			user_id: user_id.clone() }),

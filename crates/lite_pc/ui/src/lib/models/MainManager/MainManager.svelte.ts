@@ -1,3 +1,5 @@
+export type Lang = 'Ru' | 'En';
+
 import {invoke} from '@tauri-apps/api/core';
 
 import {PageType} from "$lib/models/MainManager/PageValues";
@@ -47,6 +49,17 @@ class PageManager {
 			currAuthStep.reset();	
 			this.Page = PageType.Auth;			
 		}
+	}
+
+	private _lang = $state<Lang>("Ru");
+	get lang() {
+		return this._lang;
+	}
+	set lang(value: Lang) {
+		this._lang = value
+	}
+	toggleLang() {
+		this._lang = this._lang === "Ru" ? "En" : "Ru";
 	}
 }
 
