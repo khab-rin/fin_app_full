@@ -1,0 +1,47 @@
+import type { Lang } from "../MainManager/MainManager.svelte";
+import type { OperationInfo } from "../rustModels/OperationInfo";
+
+export const operationDict: Record<Lang, Record<OperationInfo, string>> = {
+	Ru: {
+		"AddContractSuccess": "Договор успешно добавлен",
+		"AccInput": "Введите БИК банка и номер расчетного счета",
+		"AccessDenied": "У вас недостаточно прав для доступа к этому разделу",
+		"BackApiError": "Ошибка в работе серверной части приложения, попробуйте авторизоваться позже, либо сделайте запрос в техподдержку",
+		"ClientApiSystemError": "Критическая ошибка в работе программы на устройстве пользователя, попробуйте обновить или перезагрузить приложение",
+		"ConnectionError": "Ошибка соединения, пожалуйста попробуйте выключить ВПН",
+		"CtrPtyNotFound": "Контрагент с указанными реквизитами не найден",
+		"DuplicateContract": "Договор с данными реквизитами уже существует в системе, выберите его из списка",
+		"InitInfo": "Выберите функционал работы с проводками",
+		"LoadingInfo": "Страница загружается, подождите пожалуйста. В случае зависания попробуйте обновить или перезагрузить приложение",
+		"ManualInput": "Введите данные для проводок вручную",
+		"MissCtrptyForContract": "Выберите контрагента для добавления договора",
+		"SuccessRaw": "При необходимости отредактируйте или удалите проводки",
+		"StatementParser": "Выберите расчетный счет и загрузите банковскую выписку",
+		"StatementSuccess": "Выписка обработана, добавлено операций - ",
+		"SqlSyncError": "Операция невозможна, требуется синхронизация базы данных",
+		"WrongBankAcc": "Указанный банковский счет и банковский счет выписки не совпадают",
+		"WrongFile": "Возможно загруженный файл не является банковской выпиской установленного формата",
+		"Nothing": "",
+	},
+	En: {
+		"AddContractSuccess": "Contract successfully added",
+		"AccInput": "Enter bank BIC and bank account number",
+		"AccessDenied": "You do not have sufficient permissions to access this section",
+		"BackApiError": "Error in the server part of the application, try to authorize later or make a request to technical support",
+		"ClientApiSystemError": "Critical error in the program operation on the user's device, try to update or restart the application",
+		"ConnectionError": "Connection error, please try turning off VPN",
+		"CtrPtyNotFound": "Counterparty with the specified details was not found",
+		"DuplicateContract": "A contract with these details already exists in the system, select it from the list",
+		"InitInfo": "Select functionality for working with accounting entries",
+		"LoadingInfo": "The page is loading, please wait. In case of freezing, try to update or restart the application",
+		"ManualInput": "Enter data for accounting entries manually",
+		"MissCtrptyForContract": "Select a counterparty to add a contract",
+		"SuccessRaw": "Edit or delete accounting entries if necessary",
+		"StatementParser": "Select a bank account and upload a bank statement",
+		"StatementSuccess": "Statement processed, operations added - ",
+		"SqlSyncError": "Operation not possible, database synchronization required",
+		"WrongBankAcc": "The specified bank account and bank statement account do not match",
+		"WrongFile": "The uploaded file may not be a bank statement of the established format",
+		"Nothing": "",
+	}
+};

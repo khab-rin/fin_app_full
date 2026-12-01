@@ -1,19 +1,22 @@
 import type { AuthStep } from '$lib/models/rustModels/AuthStep';
+import type { AuthInfo } from '$lib/models/rustModels/AuthInfo';
+
 import {AuthStepType} from "$lib/models/Auth/AuthValues";
+import {authDict} from "$lib/models/Auth/AuthLang";
 
 import {FieldValidator} from "$lib/models/Auth/FieldValidator.svelte";
 
 import { pageManager } from '../MainManager/MainManager.svelte';
 
-import CallIn from "$lib/service/auth_service/CallIn.svelte";
-import Loading from "$lib/service/auth_service/Loading.svelte";
-import NickName from "$lib/service/auth_service/NickName.svelte";
-import Password from "$lib/service/auth_service/PassWord.svelte";
-import RegisterStep1 from "$lib/service/auth_service/RegisterStep1.svelte";
-import RegisterStep1Duplicate from '$lib/service/auth_service/RegisterStep1Duplicate.svelte';
-import RegisterStep1Success from '$lib/service/auth_service/RegisterStep1Success.svelte';
-import RegisterStep2 from "$lib/service/auth_service/RegisterStep2.svelte";
-import TryLater from "$lib/service/auth_service/TryLater.svelte";
+import CallIn from "$lib/service/Auth/CallIn.svelte";
+import Loading from "$lib/service/Auth/Loading.svelte";
+import NickName from "$lib/service/Auth/NickName.svelte";
+import Password from "$lib/service/Auth/PassWord.svelte";
+import RegisterStep1 from "$lib/service/Auth/RegisterStep1.svelte";
+import RegisterStep1Duplicate from '$lib/service/Auth/RegisterStep1Duplicate.svelte';
+import RegisterStep1Success from '$lib/service/Auth/RegisterStep1Success.svelte';
+import RegisterStep2 from "$lib/service/Auth/RegisterStep2.svelte";
+import TryLater from "$lib/service/Auth/TryLater.svelte";
 
 import { invoke } from '@tauri-apps/api/core';
 
@@ -21,7 +24,7 @@ import { invoke } from '@tauri-apps/api/core';
 class SvelteAuthStep {
     private _step = $state<AuthStep>({
         Loading: { 
-            text: "Страница загружается, подождите пожалуйста. В случае зависания попробуйте обновить или перезагрузить приложение"
+            text: "LoadingInfo"
         }
     });
 
@@ -30,7 +33,7 @@ class SvelteAuthStep {
 	set step(nextStep: AuthStep) {
 		if (AuthStepType.SuccessShort in nextStep) {
 			this.data.password.value = "";
-			const nextStep: AuthStep = {Loading: {text: 'Страница загружается, подождите пожалуйста. В случае зависания попробуйте обновить или перезагрузить приложение'}}
+			const nextStep: AuthStep = {Loading: {text: 'LoadingInfo'}}
             this._step = nextStep;
 			pageManager.Page = null;
 			return;
@@ -40,7 +43,7 @@ class SvelteAuthStep {
 	}
 
     reset() {
-        const nextStep: AuthStep = {Loading: {text: 'Страница загружается, подождите пожалуйста. В случае зависания попробуйте обновить или перезагрузить приложение'}}
+        const nextStep: AuthStep = {Loading: {text: 'LoadingInfo'}}
         this.step = nextStep; 
     }
 
@@ -65,14 +68,14 @@ class SvelteAuthStep {
 
     get currentText(): string {
 		const key = Object.keys(this._step)[0];
-		return (this._step as any)[key]?.text ?? '';
+		const info: AuthInfo = (this._step as any)[key]?.text ?? 'Nothing';
+		return authDict[pageManager.lang][info] ?? '';
 	}
 
-	set currentText(value: string) {
+	set currentText(value: AuthInfo) {
 		const key = Object.keys(this._step)[0];
 		if (!key) return;
 
-		// Перезаписываем объект целиком, чтобы Svelte 5 увидел реактивность
 		this._step = { 
 			...this._step, 
 			[key]: { 
@@ -116,7 +119,7 @@ class SvelteAuthStep {
 
         } catch (error) {
             console.error("Ошибка инициализации в синглтоне:", error);
-			const nextStep: AuthStep = {TryLater: { text: "Критическая ошибка в работе программы на устройстве пользователя, попробуйте обновить или перезагрузить приложение" }}
+			const nextStep: AuthStep = {TryLater: { text: "ClientApiSystemError" }}
             this.step = nextStep;
         }
     }
@@ -144,7 +147,7 @@ class SvelteAuthStep {
 				this.data.email.asyncSet("Oreolkazan@gmail.com"),
 			])
 		} catch(err) {
-			let err_step: AuthStep = {TryLater: {text: "Критическая ошибка в работе программы на устройстве пользователя, попробуйте обновить или перезагрузить приложение"}};
+			let err_step: AuthStep = {TryLater: {text: "ClientApiSystemError"}};
 			console.error("operStep.loadUser1 FAILED, err = ", err);
 			currAuthStep.step = err_step;	
 		}
@@ -164,7 +167,7 @@ class SvelteAuthStep {
 				this.data.email.asyncSet("Oreolkazan@gmail.com"),
 			])
 		} catch(err) {
-			let err_step: AuthStep = {TryLater: {text: "Критическая ошибка в работе программы на устройстве пользователя, попробуйте обновить или перезагрузить приложение"}};
+			let err_step: AuthStep = {TryLater: {text: "ClientApiSystemError"}};
 			console.error("operStep.loadUser1 FAILED, err = ", err);
 			currAuthStep.step = err_step;	
 		}

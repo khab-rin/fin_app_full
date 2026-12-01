@@ -71,7 +71,7 @@
 		} catch(err) {
 			isCmdMakeFnsReportFilesPushed = false;
 			console.error("cmdMakeFnsReportFiles FAILED, err = ", err);
-			const nextStep: ReportStep = {TryLater: {text: 'Критическая ошибка на устройстве...'}};
+			const nextStep: ReportStep = {TryLater: {text: "ClientServiceError"}};
 			reportManager.step = nextStep;
 		}
 	}

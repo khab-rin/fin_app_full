@@ -3,12 +3,12 @@
 	import type { ReportStep } from '$lib/models/rustModels/ReportStep';
 
 	function goToFnsReports() {
-		const nextStep: ReportStep = {FnsReports: {text: 'Выберите тип отчета в налоговую и период'}};
+		const nextStep: ReportStep = {FnsReports: {text: 'FnsReports'}};
 		reportManager.step = nextStep;
 	}
 
 	function goToHomeReports() {
-		const nextStep: ReportStep = {HomeReports: {text: 'Выберите тип управленческого отчета и период'}};
+		const nextStep: ReportStep = {HomeReports: {text: 'HomeReports'}};
 		reportManager.step = nextStep;
 	}
 

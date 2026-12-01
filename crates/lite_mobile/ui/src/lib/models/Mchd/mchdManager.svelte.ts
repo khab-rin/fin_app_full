@@ -2,26 +2,30 @@ import { invoke } from "@tauri-apps/api/core";
 
 import { FieldValidator } from "../Auth/FieldValidator.svelte";
 import { MchdStepType } from "./MchdValues";
+import { mchdDict } from "./MchdLang";
 
 import type {MchdStep} from "$lib/models/rustModels/MchdStep";
+import type {MchdInfo} from "$lib/models/rustModels/MchdInfo";
 import type {HomePowerInfo} from "$lib/models/rustModels/HomePowerInfo";
 import type { HomeMchdPower } from "../rustModels/HomeMchdPower";
 
-import BTBMchd from "$lib/service/mchd/BTBMchd.svelte"; 
-import FnsMchd from "$lib/service/mchd/FnsMchd.svelte";
-import HomeMchd from "$lib/service/mchd/HomeMchd.svelte";
-import LendMchd from "$lib/service/mchd/LendMchd.svelte";
-import Loading from "$lib/service/mchd/Loading.svelte";
-import SaveXmlDocFiles from "$lib/service/mchd/SaveXmlDocFiles.svelte";
-import ShowPowers from "$lib/service/mchd/ShowPowers.svelte";
-import SuccessRegisterMchd from "$lib/service/mchd/SuccessRegisterMchd.svelte";
-import TryLater from "$lib/service/mchd/TryLater.svelte";
-import WrongData from "$lib/service/mchd/WrongData.svelte";
+import { pageManager } from "../MainManager/MainManager.svelte";
+
+import BTBMchd from "$lib/service/Mchd/BTBMchd.svelte"; 
+import FnsMchd from "$lib/service/Mchd/FnsMchd.svelte";
+import HomeMchd from "$lib/service/Mchd/HomeMchd.svelte";
+import LendMchd from "$lib/service/Mchd/LendMchd.svelte";
+import Loading from "$lib/service/Mchd/Loading.svelte";
+import SaveXmlDocFiles from "$lib/service/Mchd/SaveXmlDocFiles.svelte";
+import ShowPowers from "$lib/service/Mchd/ShowPowers.svelte";
+import SuccessRegisterMchd from "$lib/service/Mchd/SuccessRegisterMchd.svelte";
+import TryLater from "$lib/service/Mchd/TryLater.svelte";
+import WrongData from "$lib/service/Mchd/WrongData.svelte";
 
 
 class MchdManager {
     private _step = $state<MchdStep>({
-        Loading: {text: "Выберите действие с машиночитаемыми доверенностями. Вы можете создать и зарегистрировать МЧД на любое физ. лицо от имени организации указанной при регистрации в приложении"}
+        Loading: {text: "Loading"}
     });
 
 	get step() {return this._step}
@@ -59,10 +63,11 @@ class MchdManager {
 
     get currentText(): string {
 		const key = Object.keys(this._step)[0];
-		return (this._step as any)[key]?.text ?? '';
+		const info: MchdInfo = (this._step as any)[key]?.text ?? 'Nothing';
+		return mchdDict[pageManager.lang][info] ?? '';
 	}
 
-	set currentText(value: string) {
+	set currentText(value: MchdInfo) {
 		const key = Object.keys(this._step)[0];
 		if (!key) return;
 
@@ -111,7 +116,7 @@ class MchdManager {
     }
 
 	reload() {
-		this.step = {Loading: {text: "Выберите действие с машиночитаемыми доверенностями. Вы можете создать и зарегистрировать МЧД на любое физ. лицо от имени организации указанной при регистрации в приложении"}};
+		this.step = {Loading: {text: "Loading"}};
 	}
 
 	async loadUser1() {
@@ -145,7 +150,7 @@ class MchdManager {
 
 			])
 		} catch(err) {
-			let err_step: MchdStep = {TryLater: {text: "Критическая ошибка на устройстве..."}};
+			let err_step: MchdStep = {TryLater: {text: "ClientServiceError"}};
 			console.error("operStep.loadUser1 FAILED, err = ", err);
 			currentMchdStep.step = err_step;	
 		}

@@ -5,12 +5,12 @@
 	import type {ReportStep} from '$lib/models/rustModels/ReportStep';
 
 	function goToLoading() {
-		const nextStep: ReportStep = {Loading: {text: 'Выберите функционал для работы с отчетами'}};
+		const nextStep: ReportStep = {Loading: {text: 'Loading'}};
         reportManager.step = nextStep;
 	}
 
 	function closeReport() {
-		const nextStep: ReportStep = {Loading: {text: 'Выберите функционал для работы с отчетами'}};
+		const nextStep: ReportStep = {Loading: {text: 'Loading'}};
         reportManager.step = nextStep;
 		pageManager.Page = null;
 	}

@@ -1,5 +1,10 @@
-import type { ReportStep } from "../rustModels/ReportStep";
 import { ReportType } from "./ReportValues";
+import { reportDict } from "./ReportLang";
+
+import type { ReportStep } from "../rustModels/ReportStep";
+import type { ReportInfo } from "../rustModels/ReportInfo";
+
+import { pageManager } from "../MainManager/MainManager.svelte";
 
 
 import FnsReports from "$lib/service/Reports/FnsReports.svelte";
@@ -10,7 +15,7 @@ import Trylater from "$lib/service/Reports/Trylater.svelte";
 
 class ReportManager {
 	private _step = $state<ReportStep>({
-		Loading: {text: 'Выберите функционал для работы с отчетами'}
+		Loading: {text: 'Loading'}
 	});
 
 	get step() {return this._step;}
@@ -31,7 +36,8 @@ class ReportManager {
 			'text' in currentStepObj &&
 			typeof (currentStepObj as {text: unknown}).text === 'string'
 		) {
-			return (currentStepObj as {text:string}).text;
+			const info: ReportInfo = (currentStepObj as {text: ReportInfo}).text;
+			return reportDict[pageManager.lang][info] ?? '';
 		}
 		return '';
 	}
@@ -51,7 +57,7 @@ class ReportManager {
 	}
 
 	reload() {
-		this.step = { Loading: {text: 'Выберите функционал для работы с отчетами'}};
+		this.step = { Loading: {text: 'Loading'}};
 	}
 
 }

@@ -1,21 +1,25 @@
 import {OperationType} from '$lib/models/Operation/OperationValues';
+import { operationDict } from '$lib/models/Operation/OperationLang';
+
 import type {OperationStep} from '$lib/models/rustModels/OperationStep';
 import type { OperationInfo } from '../rustModels/OperationInfo';
 
+import { pageManager } from '../MainManager/MainManager.svelte';
 
-import AccInput from '$lib/service/operation/AccInput.svelte';
-import Loading from '$lib/service/operation/Loading.svelte';
-import ManualInput from '$lib/service/operation/ManualInput.svelte';
-import ProcessSuccess from '$lib/service/operation/ProcessSuccess.svelte';
-import StatementLoader from '$lib/service/operation/StatementLoader.svelte';
-import StatementSuccess from '$lib/service/operation/StatementSuccess.svelte';
-import TryLater from '$lib/service/operation/TryLater.svelte';
+
+import AccInput from '$lib/service/Operation/AccInput.svelte';
+import Loading from '$lib/service/Operation/Loading.svelte';
+import ManualInput from '$lib/service/Operation/ManualInput.svelte';
+import ProcessSuccess from '$lib/service/Operation/ProcessSuccess.svelte';
+import StatementLoader from '$lib/service/Operation/StatementLoader.svelte';
+import StatementSuccess from '$lib/service/Operation/StatementSuccess.svelte';
+import TryLater from '$lib/service/Operation/TryLater.svelte';
 
 
 
 class OperationManager {
     private _step = $state<OperationStep>({
-        Loading: {text: "Выберите функционал работы с проводками"}
+        Loading: {text: "InitInfo"}
     });
 
 	get step() {
@@ -28,10 +32,11 @@ class OperationManager {
 
 	get currentText(): string {
 		const key = Object.keys(this._step)[0];
-		return (this._step as any)[key]?.text ?? '';
+		const info: OperationInfo = (this._step as any)[key]?.text ?? 'Nothing';
+		return operationDict[pageManager.lang][info] ?? '';
 	}
 
-	set currentText(value: string) {
+	set currentText(value: OperationInfo) {
 		const key = Object.keys(this._step)[0];
 		if (!key) return;
 
@@ -65,7 +70,7 @@ class OperationManager {
     }
 
 	reload() {
-		this.step = {Loading: {text: "Выберите функционал работы с проводками"}};
+		this.step = {Loading: {text: "LoadingInfo"}};
 	}
 }
 

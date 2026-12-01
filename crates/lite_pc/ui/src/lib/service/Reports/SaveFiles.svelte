@@ -46,7 +46,7 @@
         } catch(err) {
             console.error("XML FILE SAVING ERROR: ", err);
             xmlSavePushed = false;
-            const nextStep: ReportStep = {TryLater: {text: "Критическая ошибка на устройстве..."}};
+            const nextStep: ReportStep = {TryLater: {text: "ClientServiceError"}};
             reportManager.step = nextStep;
         }
     }
@@ -75,7 +75,7 @@
         } catch(err) {
             console.error("XML FILE SAVING ERROR: ", err);
             xmlSavePushed = false;
-            const nextStep: ReportStep = {TryLater: {text: "Критическая ошибка на устройстве..."}};
+            const nextStep: ReportStep = {TryLater: {text: "ClientServiceError"}};
             reportManager.step = nextStep;
         }
     }
@@ -87,7 +87,7 @@
 			pdfName = reportManager.step.SaveFiles.pdf_name;
 			pdfFile = new Uint8Array(reportManager.step.SaveFiles.pdf_file);
 		} else {
-			const nextStep: ReportStep = {TryLater: {text:'Критическая ошибка на устройстве...'}};
+			const nextStep: ReportStep = {TryLater: {text: "ClientServiceError"}};
 			console.error("LogicError in Reports save files");
 			reportManager.step = nextStep;
 		}

@@ -5,10 +5,10 @@ import {invoke} from '@tauri-apps/api/core';
 import {PageType} from "$lib/models/MainManager/PageValues";
 import { currAuthStep } from '$lib/models/Auth/AuthStep.svelte';
 
-import AuthManager from "$lib/service/auth_service/AuthManager.svelte";
-import DbMain from '$lib/service/DataBase/DbMain.svelte';
-import MchdManager from "$lib/service/mchd/MchdManager.svelte";
-import OperationManager from "$lib/service/operation/OperationManager.svelte";
+import AuthManager from "$lib/service/Auth/AuthManager.svelte";
+import DbMain from '$lib/service/DB/DbMain.svelte';
+import MchdManager from "$lib/service/Mchd/MchdManager.svelte";
+import OperationManager from "$lib/service/Operation/OperationManager.svelte";
 import ReportManager from "$lib/service/Reports/ReportManager.svelte";
 
 class PageManager {

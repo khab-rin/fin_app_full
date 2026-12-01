@@ -18,10 +18,16 @@
 </div>
 
 <div class='w-v25'>
-	<button class="but-footer"
+	<button 
+		class="but-footer"
+		onclick={()=>pageManager.toggleLang()}
 	>
 		<span class="bar-icon">📊</span>
-		<span class="bar-label">Статистика</span>
+		{#if pageManager.lang == 'En'}
+			<span class='bar-label>'>Русский</span>
+		{:else}
+			<span class='bar-label>'>English</span>
+		{/if}
 	</button>
 </div>
 

@@ -1,4 +1,4 @@
-use shared_lib::{Status, ClientState, ProcessError};
+use shared_lib::{Status, ClientState, ProcessError, LL};
 use shared_lib::service::auth_service::implements::{
     AuthInfo, AuthStep, PasswordDataClientShort, RegFilesPathData, RegInitData
 };
@@ -85,6 +85,8 @@ pub async  fn cmd_register_step1(
     state: tauri::State<'_, ClientState>,
     data: RegInitData
 ) -> Result<AuthStep, Status> {
+
+	Status::log(LL::Debug, &format!("data = {:?}", data));
 
     register_step1(&state, &data).await
 

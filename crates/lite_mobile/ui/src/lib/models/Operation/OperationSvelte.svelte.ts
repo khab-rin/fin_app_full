@@ -371,7 +371,7 @@ export class OperationSvelte {
 			'cmd_get_comp_by_inn_kpp', data
 		);
 		if (newCompany == null) {
-			operStep.currentText = "Контрагент с указанными реквизитами не найден"
+			operStep.currentText = "CtrPtyNotFound"
 		}
 		
 		await this.selectCtrPty(newCompany);

@@ -6,8 +6,8 @@ import type { DatabaseInfo } from '$lib/models/rustModels/DatabaseInfo';
 import {dbDict} from '$lib/models/DataBase/DbLang';
 import {DbStepValues} from '$lib/models/DataBase/DbValues';
 
-import DbLoading from '$lib/service/DataBase/DbLoading.svelte';
-import DbTryLater from '$lib/service/DataBase/DbTryLater.svelte';
+import DbLoading from '$lib/service/DB/DbLoading.svelte';
+import DbTryLater from '$lib/service/DB/DbTryLater.svelte';
 import {pageManager} from '$lib/models/MainManager/MainManager.svelte';
 
 
@@ -28,7 +28,7 @@ class DbManager {
 		return dbDict[pageManager.lang][info] ?? '';
 	}
 
-	set currentText(value: string) {
+	set currentText(value: DatabaseInfo) {
 		const key = Object.keys(this._step)[0];
 		if (!key) return;
 

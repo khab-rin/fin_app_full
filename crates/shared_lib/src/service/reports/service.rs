@@ -27,46 +27,32 @@ pub enum ReportStep {
 
 #[derive(Serialize, Deserialize, Debug, ts_rs::TS)]
 pub enum ReportInfo {
-	#[serde(rename = "Критическая ошибка на серверной части приложения...")]
     BackApiError,
 
-	#[serde(rename = "Критическая ошибка на устройстве...")]
     ClientServiceError,
 
-	#[serde(rename = "Проблема соединения, попробуйте выключить ВПН")]
 	ConnectionError,
 
-	#[serde(rename="База данных успешно синхронизирована")]
 	DataBaseSyncSuccess,
 
-	#[serde(rename = "Выберите тип управленческого отчета и период")]
 	HomeReports,
 
-	#[serde(rename = "Выберите тип отчета в налоговую и период")]
 	FnsReports,
 
-	#[serde(rename = "Выберите функционал для работы с отчетами")]
 	Loading,
 
-	#[serde(rename = "Отсутствуют полномочия для выполнения этой операции")]
 	MissPower,
 
-	#[serde(rename = "Отсутствуют привязанная к пользователю организация")]
 	MissUser,
 
-	#[serde(rename = "")]
 	Notning,
 
-	#[serde(rename = "Файлы успешно сгенерированы, сохраните их в формате xls и pdf")]
 	SaveFiles,
 
-	#[serde(rename = "База данных успешно сихнронизирована")]
 	SqlSyncSuccess,
 
-	#[serde(rename = "Ошибка! Требуется синхронизация базы данных")]
 	SqlNeedSync,
 
-	#[serde(rename = "Был введен некоректный год")]
 	WrongYear
 }
 
