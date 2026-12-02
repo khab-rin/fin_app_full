@@ -2,6 +2,7 @@
     import {operStep} from '$lib/models/Operation/OperationManager.svelte';
     import {pageManager} from '$lib/models/MainManager/MainManager.svelte';
     import type {OperationStep} from '$lib/models/rustModels/OperationStep';
+	import {t} from '$lib/models/Lang';
 
     function closeOper() {
 		const next_step: OperationStep = {Loading:{text: "LoadingInfo"}};
@@ -15,7 +16,7 @@
 	}
 </script>
 
-<section class='w-100'>
+<section class="w-100">
 	<h4 class="t-fill w-g100 x-ce">
 		{operStep.currentText}
 	</h4>
@@ -25,19 +26,19 @@
 {#if operStep.getPage}
     <svelte:component this={operStep.getPage} />
 {:else}
-    <p>Загрузка или ошибка...</p>
+    <p>{t('Ope_OpeMan_0')}</p>
 {/if}
 
 
-<div class='w-40'>
-	<div class='w-v100'>
+<div class="w-40">
+	<div class="w-v100">
 		<button
-			type='button'
-			class='but-bl'
+			type="button"
+			class="but-bl"
 			onclick={goToLoading}
 		>
 			<span class="but-bl-span">
-				Меню операций
+				{t('Ope_OpeMan_1')}
 			</span>
 		</button>
 	</div>

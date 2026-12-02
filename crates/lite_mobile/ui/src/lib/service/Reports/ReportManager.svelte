@@ -18,8 +18,8 @@
 </script>
 
 {#if reportManager.currentText}
-	<div class='w-100'>
-		<span class='x-self-c x-cont-c with-info'>
+	<div class="w-100">
+		<span class="x-self-c x-cont-c with-info">
 			{reportManager.currentText}
 		</span>
 	</div>
@@ -29,27 +29,27 @@
 <svelte:component this={reportManager.getPage}/>
 
 
-<section class='w-100'>
-	<div class='w-v50'>
+<section class="w-100">
+	<div class="w-v50">
 		<button
 			type="button"
 			class="but-pu"
 			onclick={goToLoading}
 			>
 			<span>
-				Меню отчетов
+				{t('Rep_RepMan_0')}
 			</span>
 		</button>
 	</div>
 
-	<div class='w-v50'>
+	<div class="w-v50">
 		<button
 			type="button"
 			class="but-pu"
 			onclick={closeReport}
 			>
 			<span>
-				Основной экран
+				{t('Rep_RepMan_1')}
 			</span>
 		</button>
 	</div>

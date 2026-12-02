@@ -3,6 +3,7 @@
     import {AuthStepType} from "$lib/models/Auth/AuthValues";
 
     import type { AuthStep } from "$lib/models/rustModels/AuthStep";
+	import {t} from "$lib/models/Lang";
 
     let isPassword = $derived(AuthStepType.Password in currAuthStep.step);
     let isRegistrerStep1 = $derived(AuthStepType.RegisterStep1 in currAuthStep.step);
@@ -30,7 +31,7 @@
     }
 </script>
 
-<div class='w-100'>
+<div class="w-100">
 	<p class="x-cont-c x-self-c with-info">
 		{currAuthStep.currentText}
 	</p>
@@ -41,12 +42,12 @@
     {@const ChosenPage = currAuthStep.getPage}
     <ChosenPage />
 {:else}
-    <p>Загрузка или ошибка...</p>
+    <p>{t('Aut_AutMan_0')}</p>
 {/if}
 
 
-<div class='w-100'>
-	<h6 class="x-self-c x-cont-c"> Навигация по авторизации </h6>
+<div class="w-100">
+	<h6 class="x-self-c x-cont-c"> {t('Aut_AutMan_1')} </h6>
 </div>
 
 
@@ -58,8 +59,8 @@
 			hidden={isPassword}
 			onclick={goToPassword}
 		>
-			<span class='t-carry-cut'>
-				Вход по паролю
+			<span class="t-carry-cut">
+				{t('Aut_AutMan_2')}
 			</span>
 		</button>
 	</div>
@@ -71,8 +72,8 @@
 			hidden={isRegistrerStep1}
 			onclick={goToRegisterStep1}
 		>	
-			<span class='t-carry-cut'>
-				Регистрация шаг 1
+			<span class="t-carry-cut">
+				{t('Aut_AutMan_3')}
 			</span>
 		</button>
 	</div>
@@ -86,8 +87,8 @@
 			hidden={isRegistrerStep2}
 			onclick={goToRegisterStep2}
 		>
-			<span class='t-carry-cut'>
-				Регистрация шаг 2
+			<span class="t-carry-cut">
+				{t('Aut_AutMan_4')}
 			</span>
 			
 		</button>
@@ -100,8 +101,8 @@
 			hidden={isNickName}
 			onclick={goToNickName}
 		>
-			<span class='t-carry-cut'>
-				Войти как
+			<span class="t-carry-cut">
+				{t('Aut_AutMan_5')}
 			</span>
 		</button>
 	</div>

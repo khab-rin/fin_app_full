@@ -32,9 +32,9 @@
 	
 	function bankAccStr(bankAcc: RasBicAcc | null) {
 		if (bankAcc == null) {
-			return t('Ope_StaLoa_0')
+			return "Счет не выбран"
 		} else {
-			return `${t('Ope_StaLoa_16')} ${bankAcc.bic}${t('Ope_StaLoa_17')} ${bankAcc.ras_acc}`
+			return `бик ${bankAcc.bic}, счет ${bankAcc.ras_acc}`
 		}
 	}
 
@@ -68,8 +68,8 @@
             const selected = await OpenFileDialog({
                 multiple: false,
                 directory: false,
-                title: t('Ope_StaLoa_1'),
-                filters: [{name: t('Ope_StaLoa_2'), extensions: ["txt"]}]
+                title: "Выберите банковскую выписку",
+                filters: [{name: "документ txt", extensions: ["txt"]}]
             });
 
             if (selected) {
@@ -109,8 +109,6 @@
                 rasAcc: rasAcc.value
             };
             bankAccounts = await invoke<RasBicAcc[]>('cmd_add_comp_bank_acc', data);
-			bic.value = "";
-			rasAcc.value = "";
             isPushAddAcc= false;
 
         } catch (err) {
@@ -155,16 +153,17 @@
 
 </script>
 
+
 <dialog 
     bind:this={dialogRef} 
     class="dial-top-l"
     onclick={(e) => { if (e.target === dialogRef) closeAccModal(); }}
 >
-    <h5>{t('Ope_StaLoa_3')}</h5>
+    <h5>{t('Ope_StaLoa_0')}</h5>
 	{#if bankAccounts.length > 0}
 		{#each bankAccounts as acc (acc)}
-			<section class='w-100'>
-				<div class='w-v100'>
+			<section class="w-100">
+				<div class="w-v100">
 					<button 
 						type="button" 
 						class="but-ye"
@@ -179,48 +178,48 @@
 		{/each}
 		
 	{:else}
-		<p>{t('Ope_StaLoa_4')}</p>
+		<p>{t('Ope_StaLoa_1')}</p>
 	{/if}
-	<section class='w-100'>
-		<div class='w-v100'>
+	<section class="w-100">
+		<div class="w-v100">
 			<button class="but-ye"
 				type="button"
 				onclick={closeAccModal}
 				>	
 				<span>
-					{t('Ope_StaLoa_5')}
+					{t('Ope_StaLoa_2')}
 				</span>
 			</button>
 		</div>
 	</section>
 </dialog>
 
-<section class='w-40'>
-    <div class='w-v100'>
+<section class="w-40">
+    <div class="w-v100">
         <label class="label-close" for="statementPath">
-            {t('Ope_StaLoa_6')}
+            {t('Ope_StaLoa_3')}
         </label>
         <input
-            type='text'
-            id='statementPath'
+            type="text"
+            id="statementPath"
             value={path}
-            class='input-gr'
+            class="input-gr"
 
         />
 		<button
-			type='button'
-			id='statementPathButton'
-			class='but-gr'
+			type="button"
+			id="statementPathButton"
+			class="but-gr"
 			onclick={selectFile}
 			disabled={isPushFileLoad}
 		>
-			{t('Ope_StaLoa_7')}
+			{t('Ope_StaLoa_4')}
 		</button>
 	</div>
 </section>
  
-<section class='w-40'>
-	<div class='w-g100'>
+<section class="w-40">
+	<div class="w-g100">
 		<button
 			type="button"
 			class="but-gr"
@@ -237,75 +236,60 @@
 </section>
 	
 
-<section class='w-40'>
-	<div class='w-g100'>
+<section class="w-40">
+	<div class="w-g100">
 		<button
-			type='button'
-			class='but-gr'
+			type="button"
+			class="but-gr"
 			disabled={parseStatementDisabled}
 			onclick ={parseStatement}
-		>	
-			{#if isPushParseStatement}
-				<span class="loading-content">
-					<span class="loading-spinner"></span>
-					{t('Ope_StaLoa_8')}
-				</span>
-			{:else}
-				{t('Ope_StaLoa_9')}
-			{/if}
-			
+		>
+			{t('Ope_StaLoa_5')}
 		</button>
 	</div>
 </section>
 
 
 
-<section class='w-40'>
-    <div class='w-v25'>
-        <label class='label-close' for='inputBic'>
-            {t('Ope_StaLoa_10')}
+<section class="w-40">
+    <div class="w-v25">
+        <label class="label-close" for="inputBic">
+            {t('Ope_StaLoa_6')}
         </label>
         <input
-            type='text'
-            id='inputBic'
+            type="text"
+            id="inputBic"
             bind:value={bic.value}
             disabled={isPushAddAcc}
-            placeholder="{t('Ope_StaLoa_11')}"
-            class='input-ye'
+            placeholder={t('Ope_StaLoa_7')}
+            class="input-ye"
             class:input-error={!bic.isValid}
         />
     </div>
 
-    <div class='w-v40'>
-        <label class='label-close' for='operStateLoaderRassAcc'>
-            {t('Ope_StaLoa_12')}
+    <div class="w-v40">
+        <label class="label-close" for="operStateLoaderRassAcc">
+            {t('Ope_StaLoa_8')}
         </label>
         <input
-            type='text'
-            id='operStateLoaderRassAcc'
+            type="text"
+            id="operStateLoaderRassAcc"
             bind:value={rasAcc.value}
             disabled={isPushAddAcc}
-            placeholder="{t('Ope_StaLoa_13')}"
-            class='input-ye'
+            placeholder={t('Ope_StaLoa_9')}
+            class="input-ye"
             class:input-error={!rasAcc.isValid}
         />
     </div>
 
-	<div class='w-v35'>
+	<div class="w-v35">
 		<button
-			type='button'
-			class='but-gr'
+			type="button"
+			class="but-gr"
 			disabled={isPushAddAcc || bankAccReady}
 			onclick ={addAcc}
-		>	
-			{#if isPushAddAcc}
-				<span class="loading-content">
-					<span class="loading-spinner"></span>
-					{t('Ope_StaLoa_14')}
-				</span>
-			{:else}
-				{t('Ope_StaLoa_15')}
-			{/if}
+		>
+			{t('Ope_StaLoa_10')}
 		</button>
 	</div>
 </section>

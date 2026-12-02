@@ -3,7 +3,7 @@
     import {invoke} from "@tauri-apps/api/core";
 	import type { MchdStep } from "$lib/models/rustModels/MchdStep";
 	import { currentMchdStep } from "$lib/models/Mchd/mchdManager.svelte";
-
+	import {t} from "$lib/models/Lang";
     let isLoadXmlFilePushed = $state(false);
     let isLoadSigFilePushed = $state(false);
     let isLendMchdPushed = $state(false);
@@ -89,9 +89,9 @@
 </script>
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <label class="label-close" for="xmlFileInput">
-            Загрузите путь до XML файла доверенности
+            {t('Mch_LenMch_0')}
         </label>
         <input
             type="text"
@@ -106,16 +106,16 @@
             onclick={getXmlFilePath}
             disabled={isLoadXmlFilePushed}
             >
-            Загрузите xml файл
+            {t('Mch_LenMch_1')}
         </button>
 
     </div>
 </div>
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <label class="label-close" for="sigFileInput">
-            Загрузите путь до файла ЭЦП
+            {t('Mch_LenMch_2')}
         </label>
   
         <input
@@ -131,27 +131,27 @@
             onclick={getSigFilePath}
             disabled={isLoadSigFilePushed}
             >
-            Загрузите файл подписи
+            {t('Mch_LenMch_3')}
         </button>
 
     </div>
 </div>
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
 		<button
 			type="button"
-			id='lendMchdButton'
-			class='but-bl'
+			id="lendMchdButton"
+			class="but-bl"
 			disabled={isLendMchdPushed || isDataReady}
 			onclick={LendMchd}
 			>
 				{#if isLendMchdPushed}
-					<span class='loading-content'>
-						<span class='loading-spinner'></span>
+					<span class="loading-content">
+						<span class="loading-spinner"></span>
 					</span>
 				{:else}
-					Отправить файлы на регистрацию
+					{t('Mch_LenMch_4')}
 				{/if}
 		</button>
 	</div>

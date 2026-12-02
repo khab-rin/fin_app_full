@@ -169,34 +169,34 @@
 
 {#if firstStep}
 	<section class="w-40">
-		<div class='w-v50'>
-			<label class="label-close" for="PoaNumber">Внутренний номер доверенности организации</label>
+		<div class="w-v50">
+			<label class="label-close" for="PoaNumber">{t('Mch_HomMch_0')}</label>
 			<input
 				id="PoaNumber"
 				type="text"
 				bind:value={currentMchdStep.data.PoaNumber.value}
 				disabled={isMainPushed}
-				placeholder="строка до 50 знаков"
+				placeholder={t('Mch_HomMch_1')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.PoaNumber.isValid}
 			/>
 		</div>
 
-		<div class='w-v50'>
-			<label class="label-close" for="PoaEndDate">Дата до которой действует доверенность</label>
+		<div class="w-v50">
+			<label class="label-close" for="PoaEndDate">{t('Mch_HomMch_2')}</label>
 			<input
 				id="PoaEndDate"
 				type="text"
 				bind:value={currentMchdStep.data.PoaEndDate.value}
 				disabled={isMainPushed}
-				placeholder="Введите дату в формаде дд.мм.гггг"
+				placeholder={t('Mch_HomMch_3')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.PoaEndDate.isValid}
 			/>
 		</div>
 	</section>
 
-	<div class='w-40'>
+	<div class="w-40">
 		<button
 			type="button"
 			onclick={switchSecondStep}
@@ -206,7 +206,7 @@
 			
 		>
 			<span>
-				Завершить 1 этап
+				{t('Mch_HomMch_4')}
 			</span>
 		</button>
 	</div>
@@ -214,80 +214,80 @@
 {/if}
 
 {#if secondStep}
-	<section class='w-66 x-self-l'>
-		<h5 class='w-v100 x-self-c x-ce t-fill'>
-			Заполните данные лица с правом действия без доверенности
+	<section class="w-66 x-self-l">
+		<h5 class="w-v100 x-self-c x-ce t-fill">
+			{t('Mch_HomMch_5')}
 		</h5>
 	</section>
 
-	<section class='w-60'>
-		<div class='v-v33'>
-			<label class="label-close" for="mamagerSurName">Фамилия лица действующего без доверенности (руководителя организации)</label>
+	<section class="w-60">
+		<div class="v-v33">
+			<label class="label-close" for="mamagerSurName">{t('Mch_HomMch_6')}</label>
 			<input
 				id="mamagerSurName"
 				type="text"
 				bind:value={currentMchdStep.data.managerSurName.value}
 				disabled={isMainPushed}
-				placeholder="Иванов"
+				placeholder={t('Mch_HomMch_7')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerSurName.isValid}
 			/>
 		</div>
 
-		<div class='v-v33'>
-			<label class="label-close" for="mamagerFirstName">Имя лица действующего без доверенности (руководителя организации)</label>
+		<div class="v-v33">
+			<label class="label-close" for="mamagerFirstName">{t('Mch_HomMch_8')}</label>
 			<input
 				id="mamagerFirstName"
 				type="text"
 				bind:value={currentMchdStep.data.managerFirstName.value}
 				disabled={isMainPushed}
-				placeholder="Иван"
+				placeholder={t('Mch_HomMch_9')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerFirstName.isValid}
 			/>
 		</div>
 
-		<div class='v-v33'>
-			<label class="label-close" for="managerMidName">Отчество  лица действующего без доверенности (руководителя организации)</label>
+		<div class="v-v33">
+			<label class="label-close" for="managerMidName">{t('Mch_HomMch_10')}</label>
 			<input
 				id="managerMidName"
 				type="text"
 				bind:value={currentMchdStep.data.managerMidName.value}
 				disabled={isMainPushed}
-				placeholder="Иванович"
+				placeholder={t('Mch_HomMch_11')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerMidName.isValid}
 			/>
 		</div>
 	</section>
 
-	<section class='w-60'>
-		<div class='w-v33'>
-			<label class="label-close" for="managerBirthDay">Дата рождения лица действующего без доверенности (руководителя организации)</label>
+	<section class="w-60">
+		<div class="w-v33">
+			<label class="label-close" for="managerBirthDay">{t('Mch_HomMch_12')}</label>
 			<input
 				id="managerBirthDay"
 				type="text"
 				bind:value={currentMchdStep.data.managerBirthDay.value}
 				disabled={isMainPushed}
-				placeholder="дд.мм.гггг"
+				placeholder={t('Mch_HomMch_13')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerBirthDay.isValid}
 			/>
 		</div>
-		<div class='w-v33'>
-			<label class="label-close" for="managerTitle">Должность лица действующего без доверенности (руководителя организации)</label>
+		<div class="w-v33">
+			<label class="label-close" for="managerTitle">{t('Mch_HomMch_14')}</label>
 			<input
 				id="managerTitle"
 				type="text"
 				bind:value={currentMchdStep.data.managerTitle.value}
 				disabled={isMainPushed}
-				placeholder="Например: Директор"
+				placeholder={t('Mch_HomMch_15')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerTitle.isValid}
 			/>
 		</div>
-		<div class='w-v33'>
-			<label class="label-close" for="userIsCitizen">Гражданство</label>
+		<div class="w-v33">
+			<label class="label-close" for="userIsCitizen">{t('Mch_HomMch_16')}</label>
 			<select
 				id="userIsCitizen"
 				bind:value={currentMchdStep.data.managerIsCitizen.value}
@@ -295,17 +295,17 @@
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerIsCitizen.value}
 			>
-				<option value="" disabled selected>Выберите статус гражданства</option>
-				<option value="1">1 — Гражданин РФ</option>
-				<option value="2">2 — Иностранный гражданин</option>
-				<option value="3">3 — Лицо без гражданства</option>
+				<option value="" disabled selected>{t('Mch_HomMch_17')}</option>
+				<option value="1">{t('Mch_HomMch_18')}</option>
+				<option value="2">{t('Mch_HomMch_19')}</option>
+				<option value="3">{t('Mch_HomMch_20')}</option>
 			</select>
 		</div>
 	</section>
 
 	<section class="w-40">
-		<div class='w-v50'>
-			<label class="label-close" for="managerSnils">СНИЛС лица действующего без доверенности (руководителя организации)</label>
+		<div class="w-v50">
+			<label class="label-close" for="managerSnils">{t('Mch_HomMch_21')}</label>
 			<input
 				id="managerSnils"
 				type="text"
@@ -317,21 +317,21 @@
 			/>
 		</div>
 
-		<div class='w-v50'>
-			<label class="label-close" for="managerInn">ИНН физического лица действующего без доверенности (руководителя организации)</label>
+		<div class="w-v50">
+			<label class="label-close" for="managerInn">{t('Mch_HomMch_22')}</label>
 			<input
 				id="managerInn"
 				type="text"
 				bind:value={currentMchdStep.data.managerInn.value}
 				disabled={isMainPushed}
-				placeholder="12 цифр"
+				placeholder={t('Mch_HomMch_23')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerInn.isValid}
 			/>
 		</div>	
 	</section>
 
-	<section class='w-40'>
+	<section class="w-40">
 		<button
 			type="button"
 			onclick={switchThirdStep}
@@ -340,7 +340,7 @@
 			id="mchd-tax-secondStep-button"
 		>
 			<span>
-				Завершить 2 этап
+				{t('Mch_HomMch_24')}
 			</span>
 		</button>
 	</section>
@@ -348,45 +348,45 @@
 {/if}
 
 {#if thirdStep}
-	<section class='w-60 s-self-l'>
-		<h4 class='w-v100 t-fill x-self-c x-ce'>
-			Заполните данные доверителя
+	<section class="w-60 s-self-l">
+		<h4 class="w-v100 t-fill x-self-c x-ce">
+			{t('Mch_HomMch_25')}
 		</h4>
 	</section>
 
 	<section class="w-60">
-		<div class='w-v33'>
-			<label class="label-close" for="userSurName">Фамилия пользователя</label>
+		<div class="w-v33">
+			<label class="label-close" for="userSurName">{t('Mch_HomMch_26')}</label>
 			<input
 				id="userSurName"
 				type="text"
 				bind:value={currentMchdStep.data.userSurName.value}
 				disabled={isMainPushed}
-				placeholder="Иванов"
+				placeholder={t('Mch_HomMch_27')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userSurName.isValid}
 			/>
 		</div>
-		<div class='w-v33'>
-			<label class="label-close" for="userFirstName">Имя пользователя</label>
+		<div class="w-v33">
+			<label class="label-close" for="userFirstName">{t('Mch_HomMch_28')}</label>
 			<input
 				id="userFirstName"
 				type="text"
 				bind:value={currentMchdStep.data.userFirstName.value}
 				disabled={isMainPushed}
-				placeholder="Иван"
+				placeholder={t('Mch_HomMch_29')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userFirstName.isValid}
 			/>
 		</div>
-		<div class='w-v33'>
-			<label class="label-close" for="userMidName">Отчество пользователя</label>
+		<div class="w-v33">
+			<label class="label-close" for="userMidName">{t('Mch_HomMch_30')}</label>
 			<input
 				id="userMidName"
 				type="text"
 				bind:value={currentMchdStep.data.userMidName.value}
 				disabled={isMainPushed}
-				placeholder="Иванович"
+				placeholder={t('Mch_HomMch_31')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userMidName.isValid}
 			/>
@@ -394,21 +394,21 @@
 	</section>
 
 	<section class="w-40">
-		<div class='w-v33'>
-			<label class="label-close" for="userBirthDay">Дата рождения пользователя</label>
+		<div class="w-v33">
+			<label class="label-close" for="userBirthDay">{t('Mch_HomMch_32')}</label>
 			<input
 				id="userBirthDay"
 				type="text"
 				bind:value={currentMchdStep.data.userBirthDay.value}
 				disabled={isMainPushed}
-				placeholder="дд.мм.гггг"
+				placeholder={t('Mch_HomMch_33')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userBirthDay.isValid}
 			/>
 		</div>
 
-		<div class='w-v33'>
-			<label class="label-close" for="userGender">Пол пользователя</label>
+		<div class="w-v33">
+			<label class="label-close" for="userGender">{t('Mch_HomMch_34')}</label>
 			<select 
 				id="userGender"
 				bind:value={currentMchdStep.data.userGender.value}
@@ -416,14 +416,14 @@
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userGender.isValid}
 			>
-				<option value="" disabled selected>Выберите пол</option>
-				<option value="1">1 — Мужской</option>
-				<option value="2">2 — Женский</option>
+				<option value="" disabled selected>{t('Mch_HomMch_35')}</option>
+				<option value="1">{t('Mch_HomMch_36')}</option>
+				<option value="2">{t('Mch_HomMch_37')}</option>
 			</select>
 		</div>
 
-		<div class='w-v33'>
-			<label class="label-close" for="userIsCitizen">Гражданство</label>
+		<div class="w-v33">
+			<label class="label-close" for="userIsCitizen">{t('Mch_HomMch_38')}</label>
 			<select
 				id="userIsCitizen"
 				bind:value={currentMchdStep.data.userIsCitizen.value}
@@ -431,18 +431,18 @@
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userIsCitizen.value}
 			>
-				<option value="" disabled selected>Выберите статус гражданства</option>
-				<option value="1">1 — Гражданин РФ</option>
-				<option value="2">2 — Иностранный гражданин</option>
-				<option value="3">3 — Лицо без гражданства</option>
+				<option value="" disabled selected>{t('Mch_HomMch_39')}</option>
+				<option value="1">{t('Mch_HomMch_40')}</option>
+				<option value="2">{t('Mch_HomMch_41')}</option>
+				<option value="3">{t('Mch_HomMch_42')}</option>
 			</select>
 		</div>
 	</section>
 
 
 	<section class="w-40">
-		<div class='w-v50'>
-			<label class="label-close" for="userSnils">СНИЛС пользователя</label>
+		<div class="w-v50">
+			<label class="label-close" for="userSnils">{t('Mch_HomMch_43')}</label>
 			<input
 				id="userSnils"
 				type="text"
@@ -454,14 +454,14 @@
 			/>
 		</div>
 
-		<div class='w-v50'>
-			<label class="label-close" for="userInn">ИНН пользователя</label>
+		<div class="w-v50">
+			<label class="label-close" for="userInn">{t('Mch_HomMch_44')}</label>
 			<input
 				id="userInn"
 				type="text"
 				bind:value={currentMchdStep.data.userInn.value}
 				disabled={isMainPushed}
-				placeholder="12 цифр"
+				placeholder={t('Mch_HomMch_45')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userInn.isValid}
 			/>
@@ -469,8 +469,8 @@
 	</section>
 
 	<section class="w-40">
-		<div class='w-v33'>
-			<label class="label-close" for="userPassportNumber">Серия и номер паспорта</label>
+		<div class="w-v33">
+			<label class="label-close" for="userPassportNumber">{t('Mch_HomMch_46')}</label>
 			<input
 				id="userPassportNumber"
 				type="text"
@@ -482,8 +482,8 @@
 			/>
 		</div>
 
-		<div class='w-v33'>
-			<label class="label-close" for="userPassportNumber">Дата выдачи пасспорта</label>
+		<div class="w-v33">
+			<label class="label-close" for="userPassportNumber">{t('Mch_HomMch_47')}</label>
 			<input
 				id="userPassportNumber"
 				type="text"
@@ -495,8 +495,8 @@
 			/>
 		</div>
 
-		<div class='w-v33'>
-			<label class="label-close" for="userPassportUssuerCode">Код подразделения</label>
+		<div class="w-v33">
+			<label class="label-close" for="userPassportUssuerCode">{t('Mch_HomMch_48')}</label>
 			<input
 				id="userPassportUssuerCode"
 				type="text"
@@ -510,14 +510,14 @@
 	</section>
 
 	<section class="w-60">
-		<div class='w-v100'>
-			<label class="label-close" for="userPassportIssueer">Кем выдан пасорт  пользователя</label>
+		<div class="w-v100">
+			<label class="label-close" for="userPassportIssueer">{t('Mch_HomMch_49')}</label>
 			<input
 				id="userPassportIssueer"
 				type="text"
 				bind:value={currentMchdStep.data.userPassportIssueer.value}
 				disabled={isMainPushed}
-				placeholder="Наименование органа"
+				placeholder={t('Mch_HomMch_50')}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userPassportIssueer.isValid}
 			/>
@@ -525,7 +525,7 @@
 		</div>
 	</section>
 
-	<section class='w-40'>
+	<section class="w-40">
 		<button
 			type="button"
 			onclick={ switchForthStep }
@@ -533,37 +533,37 @@
 			class="but-gr"
 		>
 			<span>
-				Завершить 3 этап
+				{t('Mch_HomMch_51')}
 			</span>
 		</button>
 	</section>
 {/if}
 
 {#if forthStep}
-	<section class='w-100'>
-		<h4 class='w-v100 t-fill x-self-c x-ce'>
-			Выберите полномочия
+	<section class="w-100">
+		<h4 class="w-v100 t-fill x-self-c x-ce">
+			{t('Mch_HomMch_52')}
 		</h4>
 	</section>
 
 	<section class="w-100">
 		<input
 			type="checkbox"
-			class='w-g5 x-self-c y-self-c'
+			class="w-g5 x-self-c y-self-c"
 			checked={allPowersSelected}
 			onchange={() => selectAllPowers()}
 		/>
 		<button
 			type="button"
-			class='but-bl'
+			class="but-bl"
 			onclick={() => selectAllPowers()}
 			style={allPowersSelected 
 				? "background-color: #15803d !important; border-color: #166534 !important; color: #ffffff !important;" 
 				: ""
 			}
 		>
-			<span class='t-fill w-g100 x-st'>
-				Выбрать все полномочия для операций в системе
+			<span class="t-fill w-g100 x-st">
+				{t('Mch_HomMch_53')}
 			</span>
 		</button>
 		
@@ -571,29 +571,29 @@
 
 	{#each allPowers as power (power)}
 
-		<section class='w-100 y-ce'>
+		<section class="w-100 y-ce">
 			<input 
-				type='checkbox'
-				class='w-v5'
+				type="checkbox"
+				class="w-v5"
 				checked={selectedPowers.has(power)}
 				onchange={()=>togglePower(power)}
 			>
 			<button
 				type="button"
-				class='but-gr'
+				class="but-gr"
 				onclick={()=>togglePower(power)}
 				style={selectedPowers.has(power) 
 					? "background-color: #15803d !important; border-color: #166534 !important; color: #ffffff !important;" 
 					: ""
 				}
 			>
-				<span class='t-fill w-g100 x-st'>
+				<span class="t-fill w-g100 x-st">
 					{#await currentMchdStep.get_power_info(power)}
-						Загрузка
+						{t('Mch_HomMch_54')}
 					{:then info} 
 						{info?.code} - {info?.name}
 					{:catch error}
-						ошибка - {error}
+						{t('Mch_HomMch_55')} {error}
 					{/await}
 				</span>
 
@@ -604,8 +604,8 @@
 
 
 
-<section class='w-40'>
-    <div class='w-v50'>
+<section class="w-40">
+    <div class="w-v50">
         <button
             class="but-pu"
             type="button"
@@ -613,12 +613,12 @@
             onclick={switchFirstStep}
         >
             <span class="but-pu-span">
-                Этап 1
+                {t('Mch_HomMch_56')}
             </span>
         </button>
     </div>
 
-    <div class='w-v50'>
+    <div class="w-v50">
         <button
             class="but-pu"
             type="button"
@@ -626,13 +626,13 @@
             onclick={switchSecondStep}
         >
             <span class="but-pu-span">
-                Этап 2
+                {t('Mch_HomMch_57')}
             </span>
         </button>
     </div>
 </section>
-<section class='w-40'>
-    <div class='w-v50'>
+<section class="w-40">
+    <div class="w-v50">
         <button
             class="but-pu"
             type="button"
@@ -640,12 +640,12 @@
             onclick={switchThirdStep}
         >
             <span class="but-pu-span">
-                Этап 3
+                {t('Mch_HomMch_58')}
             </span>
         </button>
     </div>
 
-    <div class='w-v50'>
+    <div class="w-v50">
         <button
             class="but-pu"
             type="button"
@@ -653,15 +653,15 @@
             onclick={switchForthStep}
         >
             <span class="but-pu-span">
-                Этап 4
+                {t('Mch_HomMch_59')}
             </span>
         </button>
     </div>
 </section>
 
 
-<section class='w-40'>
-	<div class='w-v50'>
+<section class="w-40">
+	<div class="w-v50">
 		<button
 			type="button"
 			id="MchdBtbMchdBtbLendBut"
@@ -671,23 +671,23 @@
 			{#if isMainPushed}
 				<span class="loading-content">
 					<span class="loading-spinner"></span>
-					Регистрация доверенности
+					{t('Mch_HomMch_60')}
 				</span>
 			{:else}
 				<span class=main-batton-span>
-					Зарегистрировать доверенность
+					{t('Mch_HomMch_61')}
 				</span>
 			{/if}
 		</button>
 	</div>
-	<div class='w-v50'>
+	<div class="w-v50">
         <button
             class="but-pu"
             type="button"
             onclick={()=>currentMchdStep.loadUser1()}
         >
             <span class="text-cut">
-                Автозаполнение
+                {t('Mch_HomMch_62')}
             </span>
         </button>
     </div>

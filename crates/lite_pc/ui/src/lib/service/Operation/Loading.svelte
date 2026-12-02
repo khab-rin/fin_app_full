@@ -32,11 +32,11 @@
 	}
 </script>
 
-<div class='w-40'>
-	<div class='w-v100'>
+<div class="w-40">
+	<div class="w-v100">
 		<button
-			type='button'
-			class='but-gr'
+			type="button"
+			class="but-gr"
 			onclick={goToStatementParser}
 			disabled={isPushedStatementParser}
 		>
@@ -47,11 +47,11 @@
 	</div>
 </div>
 
-<div class='w-40'>
-	<div class='w-v100'>
+<div class="w-40">
+	<div class="w-v100">
 		<button
-			type='button'
-			class='but-gr'
+			type="button"
+			class="but-gr"
 			onclick={goToManualInput}
 			disabled={isPushedManualInput}
 		>
@@ -62,11 +62,11 @@
 	</div>
 </div>
 
-<div class='w-40'>
-	<div class='w-v100'>
+<div class="w-40">
+	<div class="w-v100">
 		<button
-			type='button'
-			class='but-gr'
+			type="button"
+			class="but-gr"
 			onclick={goToNewBankAcc}
 			disabled={isPushedManualInput}
 		>
@@ -76,17 +76,3 @@
 		</button>
 	</div>
 </div>
-
-
-	
-	
-
-
-	
-
-
-
-
-
-
-

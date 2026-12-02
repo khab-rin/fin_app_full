@@ -1,6 +1,7 @@
 <script lang='ts'>
 	import { pageManager } from "$lib/models/MainManager/MainManager.svelte";
 	import { PageType } from "$lib/models/MainManager/PageValues";
+	import {t} from "$lib/models/Lang";
 
 	import {dbStep} from '$lib/models/DataBase/DbManager.svelte';
 	import {operStep} from '$lib/models/Operation/OperationManager.svelte';
@@ -32,64 +33,64 @@
 
 </script>
 
-<div class='w-100'>
-	<div class='w-v100'>
-		<label class='label-close' for='mainGoToOper'>
-			Раздел проводок и операций
+<div class="w-100">
+	<div class="w-v100">
+		<label class="label-close" for="mainGoToOper">
+			{t('LayOut_Page_1')}
 		</label>
 		<button 
-			class='but-bl'
-			id='mainGoToOper'
+			class="but-bl"
+			id="mainGoToOper"
 			onclick={goToOper}
 		>
-			Оперции
+			{t('LayOut_Page_2')}
 		</button>
 	</div>
 </div>
 
 
-<div class='w-100'>
-	<div class='w-v100'>
-		<label class='label-close' for='mainGoToReport'>
-			Раздел отчетов
+<div class="w-100">
+	<div class="w-v100">
+		<label class="label-close" for="mainGoToReport">
+			{t('LayOut_Page_3')}
 		</label>
 		<button 
-			class='but-bl'
-			id='mainGoToReport'
+			class="but-bl"
+			id="mainGoToReport"
 			onclick={goToReport}
 		
 		>
-			Отчеты
+			{t('LayOut_Page_4')}
 		</button>
 	</div>
 </div>
 
-<div class='w-100'>
-	<div class='w-v100'>
-		<label class='label-close' for='maingoToMchd'>
-			Раздел электронных доверенностей
+<div class="w-100">
+	<div class="w-v100">
+		<label class="label-close" for="maingoToMchd">
+			{t('LayOut_Page_5')}
 		</label>
 		<button 
-			class='but-bl'
-			id='maingoToMchd'
+			class="but-bl"
+			id="maingoToMchd"
 			onclick={goToMchd}
 		>
-			Доверенности
+			{t('LayOut_Page_6')}
 		</button>
 	</div>
 </div>
 
-<div class='w-100'>
-	<div class='w-v100'>
-		<label class='label-close' for='maingoToMchd'>
-			Действия с базой данных
+<div class="w-100">
+	<div class="w-v100">
+		<label class="label-close" for="maingoToMchd">
+			{t('LayOut_Page_7')}
 		</label>
 		<button 
-			class='but-bl'
-			id='maingoToMchd'
+			class="but-bl"
+			id="maingoToMchd"
 			onclick={goToDb}
 		>
-			База данных
+			{t('LayOut_Page_8')}
 		</button>
 	</div>
 </div>

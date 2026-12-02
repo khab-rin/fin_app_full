@@ -1,6 +1,7 @@
 <script lang='ts'>
 	import { reportManager } from '$lib/models/Reports/ReportsManager.svelte';
 	import type { ReportStep } from '$lib/models/rustModels/ReportStep';
+	import {t} from '$lib/models/Lang';
 
 	function goToFnsReports() {
 		const nextStep: ReportStep = {FnsReports: {text: 'FnsReports'}};
@@ -15,25 +16,25 @@
 
 </script>
 
-<section class='w-40'>
+<section class="w-40">
 	<button
-		class='but-gr'
-		type='button'
+		class="but-gr"
+		type="button"
 		disabled={false}
 		onclick={goToFnsReports}
 	>
-		Отчеты для налоговой
+		{t('Rep_Loa_0')}
 	</button>
 </section>
 
-<section class='w-40'>
+<section class="w-40">
 	<button
-		class='but-gr'
-		type='button'
+		class="but-gr"
+		type="button"
 		disabled={false}
 		onclick={goToHomeReports}
 	>
-		Внутренние управленческие отчеты
+		{t('Rep_Loa_1')}
 	</button>
 </section>
 

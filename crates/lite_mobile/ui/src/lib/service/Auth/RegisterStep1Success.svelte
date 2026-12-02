@@ -7,6 +7,7 @@
 
     import type {AuthStep} from "$lib/models/rustModels/AuthStep";
     import { AuthStepType } from "$lib/models/Auth/AuthValues";
+	import {t} from "$lib/models/Lang";
 
 
     let isSaved = $state({
@@ -78,43 +79,43 @@
 
 </script>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for='docFile'>
-            Сохранить файл в формате doc
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="docFile">
+            {t('Aut_RegSte1Suc_0')}
         </label>
         <input
-            id='docFile'
-            type='text'
+            id="docFile"
+            type="text"
             value={filePath.doc}
-            class='input-gr'
+            class="input-gr"
         >
 
         <button
-            type='button'
-            class='but-gr'
-            onclick={() => saveDoc(docFileBytesArray, 'doc')}
-            disabled={isSaved['doc']}
+            type="button"
+            class="but-gr"
+            onclick={() => saveDoc(docFileBytesArray, "doc")}
+            disabled={isSaved["doc"]}
         >
-            Сохранить
+            {t('Aut_RegSte1Suc_1')}
         </button>
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for='jsonFile'>
-            Сохранить файл в формате json
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="jsonFile">
+            {t('Aut_RegSte1Suc_2')}
         </label>
 
 
         <button
-            type='button'
-            class='but-gr'
-            onclick={() => saveDoc(jsonFileByteArray, 'json')}
-            disabled={isSaved['json']}
+            type="button"
+            class="but-gr"
+            onclick={() => saveDoc(jsonFileByteArray, "json")}
+            disabled={isSaved["json"]}
         >
-            Сохранить
+            {t('Aut_RegSte1Suc_3')}
         </button>
     </div>
 

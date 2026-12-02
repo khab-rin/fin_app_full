@@ -6,7 +6,7 @@
 
     import type {AuthStep} from '$lib/models/rustModels/AuthStep';
     import type {RegFilesPathData} from '$lib/models/rustModels/RegFilesPathData';
-
+	import {t} from "$lib/models/Lang";
 
     let isPushedRegister = $state(false);
     let isLoadJsonFile = $state(false);
@@ -106,9 +106,9 @@
 
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <label class="label-close" for="jsonFilePath">
-            Загрузите путь до json файла
+            {t('Aut_RegSte2_0')}
         </label>
         <input
             type="text"
@@ -124,16 +124,16 @@
             onclick={getJsonFilePath}
             disabled={isLoadJsonFile}
         >
-            Загрузите xml файл
+            {t('Aut_RegSte2_1')}
         </button>
 
     </div>
 </div>
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <label class="label-close" for="signFilePath">
-            Загрузите путь до файла ЭЦП
+            {t('Aut_RegSte2_2')}
         </label>
   
         <input
@@ -150,7 +150,7 @@
             onclick={getSignFilePath}
             disabled={isLoadSignFile}
         >
-            Загрузите файл подписи
+            {t('Aut_RegSte2_3')}
         </button>
 
     </div>
@@ -158,21 +158,21 @@
 
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
 		<button
 			type="button"
-			id='Register'
-			class='but-gr'
+			id="Register"
+			class="but-gr"
 			disabled={isPushedRegister || IsDataReady}
 			onclick={register}
 		>	
 			{#if isPushedRegister}
 				<span class="loading-content">
 					<span class="loading-spinner"></span>
-					Регистрация...
+					{t('Aut_RegSte2_4')}
 				</span>
 			{:else}
-				<span class='but-gr-span'>Отправить файлы на регистрацию</span>
+				<span class="but-gr-span">{t('Aut_RegSte2_5')}</span>
 			{/if}
 		</button>
 	</div>

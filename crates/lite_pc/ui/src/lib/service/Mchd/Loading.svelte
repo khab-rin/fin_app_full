@@ -1,7 +1,6 @@
 <script lang='ts'>
     import {invoke} from "@tauri-apps/api/core"
 
-
     import type {MchdStep} from "$lib/models/rustModels/MchdStep";
     import {currentMchdStep} from "$lib/models/Mchd/mchdManager.svelte";
 	import {t} from '$lib/models/Lang';
@@ -58,7 +57,7 @@
 
 
 <section class="w-40">
-    <div class='w-v100'>
+    <div class="w-v100">
         <button
             type="button"
             class="but-gr"
@@ -66,14 +65,14 @@
             disabled={isBTBPushed}
         >
             <span class="span-fill">
-                {t('Mch_Loa_5')}
+                {t('Mch_Loa_0')}
             </span>
         </button>
     </div>
 </section>
 
 <section class="w-40">
-    <div class='w-v100'>
+    <div class="w-v100">
         <button
             type="button"
             class="but-gr"
@@ -81,14 +80,14 @@
             disabled={isFnsPushed}
         >
             <span class="span-fill">
-                {t('Mch_Loa_6')}
+                {t('Mch_Loa_1')}
             </span>
         </button>
     </div>
 </section>
 
 <section class="w-40">
-    <div class='w-v100'>
+    <div class="w-v100">
         <button
             type="button"
             class="but-gr"
@@ -96,14 +95,14 @@
             disabled={isHomePushed}
         >
             <span class="span-fill">
-                {t('Mch_Loa_7')}
+                {t('Mch_Loa_2')}
             </span>
         </button>
     </div>
 </section>
 
 <section class="w-40">
-    <div class='w-v100'>
+    <div class="w-v100">
         <button
             type="button"
             class="but-gr"
@@ -111,15 +110,15 @@
             disabled={isLendPushed}
 
             >
-            <span class='span-fill'>
-                {t('Mch_Loa_8')}
+            <span class="span-fill">
+                {t('Mch_Loa_3')}
             </span>
         </button>
     </div>
 </section>
 
 <section class="w-40">
-    <div class='w-v100'>
+    <div class="w-v100">
         <button
             type="button"
             class="but-gr"
@@ -129,22 +128,17 @@
 				{#if isShowPowersPushed}
 					<span class="loading-content">
 						<span class="loading-spinner"></span>
-						{t('Mch_Loa_9')}
+						{t('Mch_Loa_4')}
 					</span>
 				{:else}
-					<span class='span-fill'>
-						{t('Mch_Loa_10')}
+					<span class="span-fill">
+						{t('Mch_Loa_5')}
 					</span>
 				{/if}
         </button>
     </div>
 
 </section>
-
-
-
-
-    
 
 
 

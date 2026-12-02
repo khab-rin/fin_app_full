@@ -7,6 +7,7 @@
 
     import type {RegInitData} from "$lib/models/rustModels/RegInitData";
     import type {BoxUuid} from "$lib/models/rustModels/BoxUuid";
+	import {t} from "$lib/models/Lang";
 
     
     let isPushedMakeDocs = $state(false);
@@ -72,57 +73,57 @@
 
 </script>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="surName">
-			Фамилия
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="surName">
+			{t('Aut_RegSte1_0')}
 		</label>
         <input 
             id="surName" 
             type="text" 
             bind:value={currAuthStep.data.surName.value} 
             disabled={isPushedMakeDocs}
-            placeholder="Только русские буквы"
+            placeholder={t('Aut_RegSte1_1')}
             class="input-gr"
             class:input-error={!currAuthStep.data.surName.isValid}
         />
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="firstName">Имя</label>
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="firstName">{t('Aut_RegSte1_2')}</label>
         <input 
             id="firstName" 
             type="text" 
             bind:value={currAuthStep.data.firstName.value} 
             disabled={isPushedMakeDocs}
-            placeholder="Только русские буквы"
+            placeholder={t('Aut_RegSte1_3')}
             class="input-gr"
             class:input-error={!currAuthStep.data.firstName.isValid}
         />
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="midName">Отчество (при наличии)</label>
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="midName">{t('Aut_RegSte1_4')}</label>
         <input 
             id="midName" 
             type="text" 
             bind:value={currAuthStep.data.midName.value} 
             disabled={isPushedMakeDocs}
-            placeholder="Только русские буквы"
+            placeholder={t('Aut_RegSte1_5')}
             class="input-gr"
             class:input-error={!currAuthStep.data.midName.isValid}
         />
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="persInn">
-			Личный ИНН
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="persInn">
+			{t('Aut_RegSte1_6')}
 			<span class="input-tool" data-input-tool="Валидаця по алгоритму ФНС">?</span>
 		</label>
         <input 
@@ -130,17 +131,17 @@
             type="text" 
             bind:value={currAuthStep.data.persInn.value} 
             disabled={isPushedMakeDocs}
-            placeholder="12 цифр"
+            placeholder={t('Aut_RegSte1_7')}
             class="input-gr"
             class:input-error={!currAuthStep.data.persInn.isValid}
         />
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="snils">
-			СНИЛС
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="snils">
+			{t('Aut_RegSte1_8')}
 			<span class="input-tool" data-input-tool="Валидаця по алгоритму ФНС">?</span>
 		</label>
         <input 
@@ -148,17 +149,17 @@
             type="text" 
             bind:value={currAuthStep.data.snils.value} 
             disabled={isPushedMakeDocs}
-            placeholder="Формат: 000-000-000 00"
+            placeholder={t('Aut_RegSte1_9')}
             class="input-gr"
             class:input-error={!currAuthStep.data.snils.isValid}
         />
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="compInn">
-			ИНН Организации
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="compInn">
+			{t('Aut_RegSte1_10')}
 			<span class="input-tool" data-input-tool="Валидаця по алгоритму ФНС">?</span>
 		</label>
         <input 
@@ -166,34 +167,34 @@
             type="text" 
             bind:value={currAuthStep.data.compInn.value} 
             disabled={isPushedMakeDocs}
-            placeholder="10 цифр"
+            placeholder={t('Aut_RegSte1_11')}
             class="input-gr"
             class:input-error={!currAuthStep.data.compInn.isValid}
         />
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="kpp">
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="kpp">
 			<span class="input-tool" data-input-tool="Валидаця по алгоритму ФНС, [_, 0] для ИП">?</span>
-			КПП
+			{t('Aut_RegSte1_12')}
 		</label>
         <input 
             id="kpp" 
             type="text" 
             bind:value={currAuthStep.data.kpp.value} 
             disabled={isPushedMakeDocs}
-            placeholder="9 цифр"
+            placeholder={t('Aut_RegSte1_13')}
             class="input-gr"
             class:input-error={!currAuthStep.data.kpp.isValid}
         />
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="phone">Номер телефона</label>
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="phone">{t('Aut_RegSte1_14')}</label>
         <input 
             id="phone" 
             type="tel" 
@@ -206,25 +207,25 @@
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="email">Электронная почта</label>
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="email">{t('Aut_RegSte1_15')}</label>
         <input 
             id="email" 
             type="email" 
             bind:value={currAuthStep.data.email.value} 
             disabled={isPushedMakeDocs}
-            placeholder="example@mail.ru"
+            placeholder={t('Aut_RegSte1_16')}
             class="input-gr"
             class:input-error={!currAuthStep.data.email.isValid}
         />
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="password">
-			Придумайте пароль приложения
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="password">
+			{t('Aut_RegSte1_17')}
 			<span class="input-tool" data-input-tool="Минимум 8 любым символов">?</span>
 		</label>
         <input 
@@ -232,17 +233,17 @@
             type="password" 
             bind:value={currAuthStep.data.password.value} 
             disabled={isPushedMakeDocs}
-            placeholder="Минимум 6 символов"
+            placeholder={t('Aut_RegSte1_18')}
             class="input-gr"
             class:input-error={!currAuthStep.data.password.isValid}
         />
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for="passwordRepeat">
-			Повторите пароль
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="passwordRepeat">
+			{t('Aut_RegSte1_19')}
 			<span class="input-tool" data-input-tool="Совпадение с предыдущим вводом">?</span>
 		</label>
         <input 
@@ -250,15 +251,15 @@
             type="password" 
             bind:value={passwordRepeat} 
             disabled={isPushedMakeDocs}
-            placeholder="Введите пароль еще раз"
+            placeholder={t('Aut_RegSte1_20')}
             class="input-gr"
-            class:input-error={currAuthStep.data.password.value !== passwordRepeat && passwordRepeat !== ''}
+            class:input-error={currAuthStep.data.password.value !== passwordRepeat && passwordRepeat !== ""}
         />
     </div>
 </div>
 
-<div class='w-100'>
-	<div class='w-v100'>
+<div class="w-100">
+	<div class="w-v100">
 		<button 
 			type="button" 
 			onclick={finishStep1}
@@ -269,17 +270,17 @@
 			{#if isPushedMakeDocs}
 				<span class="loading-content">
 					<span class="loading-spinner"></span>
-					Формирование файлов...
+					{t('Aut_RegSte1_22')}
 				</span>
 			{:else}
-				Сформировать файлы
+				{t('Aut_RegSte1_21')}
 			{/if}
 		</button>
 	</div>
 </div>
 
-<div class='w-100'>
-	<div class='w-v50'>
+<div class="w-100">
+	<div class="w-v50">
 		<button 
 			type="button" 
 			onclick={()=>{
@@ -288,13 +289,13 @@
 			class="but-gr"
 		>
 			<span class="t-cut">
-				Автозаполнение руководитель
+				{t('Aut_RegSte1_23')}
 			</span>
 			
 		</button>
 	</div>
 
-	<div class='w-v50'>
+	<div class="w-v50">
 		<button 
 			type="button" 
 			onclick={()=>{
@@ -303,7 +304,7 @@
 			class="but-gr"
 		>	
 			<span class="t-cut">
-				Автозаполнение сотрудник
+				{t('Aut_RegSte1_24')}
 			</span>
 		</button>
 	</div>

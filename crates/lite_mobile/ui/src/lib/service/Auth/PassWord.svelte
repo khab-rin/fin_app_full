@@ -3,7 +3,9 @@
     import { currAuthStep } from "$lib/models/Auth/AuthStep.svelte";
     import type { AuthStep } from '$lib/models/rustModels/AuthStep';
     import type {PasswordDataClientShort} from "$lib/models/rustModels/PasswordDataClientShort"
+	import {t} from "$lib/models/Lang";
 
+	
     let isPushed = $state(false);
 
     async function handleAuthSubmit() {
@@ -44,10 +46,10 @@
 </script>
 
 <div class="w-100">
-	<div class='w-v100'>
-		<label class='label-close' for="persInn">
-			ИНН физического лица
-			<span class='input-tool' data-input-tool="Валидация по алгоритму ФНС">?</span>
+	<div class="w-v100">
+		<label class="label-close" for="persInn">
+			{t('Aut_PasWor_0')}
+			<span class="input-tool" data-input-tool="Валидация по алгоритму ФНС">?</span>
 		</label>
 		<input 
 			id="persInn"
@@ -55,7 +57,7 @@
 			type="text" 
 			bind:value={currAuthStep.data.persInn.value} 
 			disabled={isPushed}
-			placeholder="12 цифр ИНН ФЛ"
+			placeholder={t('Aut_PasWor_1')}
 			class:input-error={!currAuthStep.data.persInn.isValid}
 		/>
 	</div>
@@ -63,10 +65,10 @@
 
 <div class="w-100">
 
-	<div class='w-v100'>
-		<label class='label-close' for="compInn">
-			ИНН организации
-			<span class='input-tool' data-input-tool="Валидация по алгоритму ФНС">?</span>
+	<div class="w-v100">
+		<label class="label-close" for="compInn">
+			{t('Aut_PasWor_2')}
+			<span class="input-tool" data-input-tool="Валидация по алгоритму ФНС">?</span>
 		</label>
 		<input 
 			class="input-gr"
@@ -74,17 +76,17 @@
 			type="text" 
 			bind:value={currAuthStep.data.compInn.value}
 			disabled={isPushed}
-			placeholder="10 цифр ИНН ЮЛ"
+			placeholder={t('Aut_PasWor_3')}
 			class:input-error={!currAuthStep.data.compInn.isValid}/>
 	</div>
 </div>
 
 
 <div class="w-100">
-	<div class='w-v100'>
-		<label class='label-close' for="kpp">
-			КПП организации
-			<span class='input-tool' data-input-tool="Валидация по алгоритму ФНС, для ип - [0, _]">?</span>
+	<div class="w-v100">
+		<label class="label-close" for="kpp">
+			{t('Aut_PasWor_4')}
+			<span class="input-tool" data-input-tool="Валидация по алгоритму ФНС, для ип - [0, _]">?</span>
 		</label>
 		<input 
 			class="input-gr"
@@ -92,17 +94,17 @@
 			type="text" 
 			bind:value={currAuthStep.data.kpp.value}
 			disabled={isPushed} 
-			placeholder="9 знаков КПП"
+			placeholder={t('Aut_PasWor_5')}
 			class:input-error={!currAuthStep.data.kpp.isValid}/>
 	</div>
 </div>
 
 
 <div class="w-100">
-	<div class='w-v100'>
-		<label class='label-close' for="password">
-			Пароль
-			<span class='input-tool' data-input-tool="Не менее 8 символов">?</span>
+	<div class="w-v100">
+		<label class="label-close" for="password">
+			{t('Aut_PasWor_6')}
+			<span class="input-tool" data-input-tool="Не менее 8 символов">?</span>
 		</label>
 		<input 
 			id="password" 
@@ -110,7 +112,7 @@
 			type="password" 
 			bind:value={currAuthStep.data.password.value}
 			disabled={isPushed} 
-			placeholder="Введите пароль"
+			placeholder={t('Aut_PasWor_7')}
 			
 			class:input-error={!currAuthStep.data.password.isValid}/>
 	</div>
@@ -135,10 +137,10 @@
 		{#if isPushed}
 			<span class="loading-content">
 				<span class="loading-spinner"></span>
-				Авторизация...
+				{t('Aut_PasWor_9')}
 			</span>
 		{:else}
-			Авторизоваться
+			{t('Aut_PasWor_8')}
 		{/if}
 	</button>
 

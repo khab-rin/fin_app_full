@@ -2,6 +2,7 @@
     import {onMount} from 'svelte';
     import {currentMchdStep} from '$lib/models/Mchd/mchdManager.svelte';
 
+	import {t} from "$lib/models/Lang";
     import type {HomeMchdPower} from '$lib/models/rustModels/HomeMchdPower';
     import {MchdStepType} from '$lib/models/Mchd/MchdValues';
 	import type { MchdStep } from '$lib/models/rustModels/MchdStep';
@@ -23,60 +24,60 @@
     });
 </script>
 
-<section class='w-100'>
-    <h3 class='t-fill w-g100 x-ce'> Полномочия для доступа к разделам системы </h3>
+<section class="w-100">
+    <h3 class="t-fill w-g100 x-ce"> {t('Mch_ShoPow_0')} </h3>
 </section>
 
 
 {#each homePowers as power (power)}
 	<div class="w-100">
-		<span class='w-g100 x-le'>
+		<span class="w-g100 x-le">
 			{#await currentMchdStep.get_power_info(power)}
-				Загрузка...
+				{t('Mch_ShoPow_1')}
 			{:then info} 
 				{info?.code} - {info?.name}
 			{:catch error}
-				Ошибка
+				{t('Mch_ShoPow_2')}
 			{/await}
 		</span>
 		
 	</div>
 {/each}
 
-<section class='w-100'>
-    <h3 class='t-fill w-g100 x-ce'> Полномочия для ЭДО с контрагентами </h3>
+<section class="w-100">
+    <h3 class="t-fill w-g100 x-ce"> {t('Mch_ShoPow_3')} </h3>
 </section>
 
 
 {#each btbPowers as power (power)}
 	<div class="w-100">
-		<span class='w-g100 x-le'>
+		<span class="w-g100 x-le">
 			{#await currentMchdStep.get_power_info(power)}
-				Загрузка...
+				{t('Mch_ShoPow_4')}
 			{:then info} 
 				{info?.code} - {info?.name}
 			{:catch error}
-				Ошибка
+				{t('Mch_ShoPow_5')}
 			{/await}
 		</span>
 		
 	</div>
 {/each}
 
-<section class='w-100'>
-    <h3 class='t-fill w-g100 x-ce'> Полномочия для отчетности в ФНС </h3>
+<section class="w-100">
+    <h3 class="t-fill w-g100 x-ce"> {t('Mch_ShoPow_6')} </h3>
 </section>
 
 
 {#each fnsPowers as power (power)}
 	<div class="w-100">
-		<span class='w-g100 x-le'>
+		<span class="w-g100 x-le">
 			{#await currentMchdStep.get_power_info(power)}
-				Загрузка...
+				{t('Mch_ShoPow_7')}
 			{:then info} 
 				{info?.code} - {info?.name}
 			{:catch error}
-				Ошибка
+				{t('Mch_ShoPow_8')}
 			{/await}
 		</span>
 		

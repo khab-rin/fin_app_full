@@ -4,6 +4,7 @@
 	import type { OperationStep } from "$lib/models/rustModels/OperationStep";
 	import { OperationType } from "$lib/models/Operation/OperationValues";
 	import { operStep } from "$lib/models/Operation/OperationManager.svelte";
+	import {t} from '$lib/models/Lang';
 
 	let count = 0;
 
@@ -18,5 +19,5 @@
 </script>
 
 <span>
-	Успешно обработано - {count} операций
+	{t('Ope_ProSuc_0')} {count} {t('Ope_ProSuc_1')}
 </span>

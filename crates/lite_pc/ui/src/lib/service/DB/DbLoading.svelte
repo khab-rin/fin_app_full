@@ -1,11 +1,11 @@
 <script lang='ts'>
+    import { t } from '$lib/models/Lang';
 	import {invoke} from '@tauri-apps/api/core'
 	import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 	import { dbStep } from '$lib/models/DataBase/DbManager.svelte';
 	import type {DatabaseStep} from '$lib/models/rustModels/DatabaseStep';
 	import type {ProgressBar} from '$lib/models/rustModels/ProgressBar';
 	import { event } from '@tauri-apps/api';
-	import {t} from '$lib/models/Lang';
 
 
 	let isFullSyncPushed = $state(false);
@@ -40,30 +40,27 @@
 	}
 </script>
 
-<div class='w-40'>
-	<div class='w-v100'>
-		<label class='label-close' for='DbMainSync'>
-			{t('DbS_DbLoa_1')}
+<div class="w-40">
+	<div class="w-v100">
+		<label class="label-close" for="DbMainSync">
+			{t("DB_DbLoa_0")}
 		</label>
 		<button
-			class='but-gr'
-			type='button'
+			class="but-gr"
+			type="button"
 			disabled={isFullSyncPushed}
 			onclick={syncDataBase}
-			id='DbMainSync'
+			id="DbMainSync"
 		>
 			{#if isFullSyncPushed}
-				<span class='loading-content'><span class='loading-spinner'></span>{t('DbS_DbLoa_2')}</span>
+				<span class="loading-content"><span class="loading-spinner"></span>{t('DB_DbLoa_1')}</span>
 			{:else}
-				{t('DbS_DbLoa_3')}
+				{t('DB_DbLoa_0')}
 			{/if}
 		
 		</button>
 	</div>
 </div>
-
-
-
 
 
 {#if isFullSyncPushed}
@@ -78,4 +75,3 @@
 		</div>
 	</div>
 {/if}
-

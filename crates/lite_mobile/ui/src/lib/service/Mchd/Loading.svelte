@@ -1,6 +1,6 @@
 <script lang='ts'>
     import {invoke} from "@tauri-apps/api/core"
-
+	import {t} from "$lib/models/Lang";
 
     import type {MchdStep} from "$lib/models/rustModels/MchdStep";
     import {currentMchdStep} from "$lib/models/Mchd/mchdManager.svelte";
@@ -57,7 +57,7 @@
 
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <button
             type="button"
             class="but-bl"
@@ -65,14 +65,14 @@
             disabled={isBTBPushed}
         >
             <span>
-                Создать B2B МЧД
+                {t('Mch_Loa_0')}
             </span>
         </button>
     </div>
 </div>
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <button
             type="button"
             class="but-bl"
@@ -80,14 +80,14 @@
             disabled={isFnsPushed}
         >
             <span>
-                Создать МЧД для отчетности
+                {t('Mch_Loa_1')}
             </span>
         </button>
     </div>
 </div>
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <button
             type="button"
             class="but-bl"
@@ -95,14 +95,14 @@
             disabled={isHomePushed}
         >
             <span>
-                Создать МЧД для работы в системе
+                {t('Mch_Loa_2')}
             </span>
         </button>
     </div>
 </div>
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <button
             type="button"
             class="but-bl"
@@ -111,14 +111,14 @@
 
             >
             <span>
-                Отправить подписанный МЧД
+                {t('Mch_Loa_3')}
             </span>
         </button>
     </div>
 </div>
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <button
             type="button"
             class="but-bl"
@@ -126,7 +126,7 @@
             onclick={goToShowPowers}
             >
             <span>
-                Посмотреть текущие полномочия
+                {t('Mch_Loa_4')}
             </span>
         </button>
     </div>

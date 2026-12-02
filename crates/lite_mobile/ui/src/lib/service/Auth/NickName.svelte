@@ -7,6 +7,7 @@
 	import { pageManager } from "$lib/models/MainManager/MainManager.svelte";
     import { currAuthStep } from "$lib/models/Auth/AuthStep.svelte";
     import type { AuthStep } from '$lib/models/rustModels/AuthStep';
+	import {t} from "$lib/models/Lang";
 
 	import {fitText} from '$lib/rules/text';
 
@@ -61,26 +62,26 @@
 
 
 <dialog
-	class='dial-t-l'
-	id='AuthNickNames'
+	class="dial-t-l"
+	id="AuthNickNames"
 	onclick={dialogBackdrop}
 >
-	<div class='w-100'>
-		<span class='v-w100 x-self-c x-cont-ce'>
-			Выберите пользователя
+	<div class="w-100">
+		<span class="v-w100 x-self-c x-cont-ce">
+			{t('Aut_NicNam_0')}
 		</span>
 	</div>
 	{#if currAuthStep.nick_names.length > 0}
 		{#each currAuthStep.nick_names as nickName}
-			<div class='w100'>
+			<div class="w100">
 				<button
-					class='but-ye'
+					class="but-ye"
 					type="button"
 					disabled={false}
 					onclick={()=> {currNick=selectElem("AuthNickNames", nickName)}}
 				>
 					<span
-						class='x-self-c t-fill' use:fitText
+						class="x-self-c t-fill" use:fitText
 					>
 						{nickName}
 					</span>
@@ -88,21 +89,21 @@
 			</div>
 		{/each}	
 	{:else}
-		<div class='w-100'>
-			<p>На этом устройстве еще нет сохраненных аккаунтов</p>
+		<div class="w-100">
+			<p>{t('Aut_NicNam_1')}</p>
 		</div>
 	{/if}
 
-	<div class='w-100'>
-		<div class='w-v100'>
+	<div class="w-100">
+		<div class="w-v100">
 			<button
-				type='button'
-				class='but-ye'
+				type="button"
+				class="but-ye"
 				onclick={()=> {
-					selectElem('AuthNickNames', '')
+					selectElem("AuthNickNames", "")
 				}}
 			>
-				Отмена
+				{t('Aut_NicNam_2')}
 			</button>
 		</div>
 	</div>
@@ -120,9 +121,9 @@
 
         <span class="x-self-c text-fill">
             {#if currNick}
-				Текущий выбор - {currNick}
+				{t('Aut_NicNam_3')} {currNick}
 			{:else}
-				Выберите пользователя
+				{t('Aut_NicNam_4')}
 			{/if}
         </span>
     </button>
@@ -139,10 +140,10 @@
 		{#if IsPushed}
 			<span class="loading-content">
 				<span class="loading-spinner"></span>
-				Подключение...
+				{t('Aut_NicNam_5')}
 			</span>
 		{:else}
-			<span class="x-self-c">Войти как {currNick}</span>
+			<span class="x-self-c">{t('Aut_NicNam_6')} {currNick}</span>
 		{/if}
 	</button>
 </div>

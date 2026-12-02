@@ -2,6 +2,7 @@
 	import '$lib/style/global.css'
     import favicon from '$lib/assets/favicon.svg';
 	import {pageManager} from "$lib/models/MainManager/MainManager.svelte";
+	import {t} from "$lib/models/Lang";
 
 	import MainFooter from '$lib/service/MainFooter.svelte';
 
@@ -15,24 +16,24 @@
 
 
 <header>
-	<div class='w-g10'>
-		<link rel='icon' href={favicon}/>
+	<div class="w-g10">
+		<link rel="icon" href={favicon}/>
 	</div>
-	<div class='w-g90'>
-		<span class='t-cut'>
+	<div class="w-g90">
+		<span class="t-cut">
 			{pageManager.compName}
 		</span>
 		
 	</div>
-	<div class='w-g15'>
+	<div class="w-g15">
 		<button
-			class='but-top'
-			type='button'
+			class="but-top"
+			type="button"
 			disabled={pageManager.totalOff}
 			onclick={logOut}
 		>
-			<span class='t-cut'>
-				Выход
+			<span class="t-cut">
+				{t('LayOut_Page_0')}
 			</span>
 		</button>
 	</div>

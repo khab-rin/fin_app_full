@@ -6,6 +6,7 @@
     import {AuthStepType} from "$lib/models/Auth/AuthValues";
     import type {AuthStep} from "$lib/models/rustModels/AuthStep";
 	import { pageManager } from "$lib/models/MainManager/MainManager.svelte";
+	import {t} from "$lib/models/Lang";
     
     let isPolling = $state(false);
     
@@ -64,16 +65,16 @@
 <div class="pooling-section">
     <div class="pooling-active">
         <span class="pooling-dot"></span>
-        Автоматический мониторинг: Активен
+        {t('Aut_CalIn_0')}
     </div>
 
     <div>
-        <p> Совершите бесплатный звонок по указанному номеру </p>
+        <p> {t('Aut_CalIn_1')} </p>
         <span class="pooling-info-span">
             {phone}
         </span>
     </div>
     <div class="pooling-timestamp">
-        Следующая проверка через: <strong>{countdown} сек</strong>
+        {t('Aut_CalIn_2')} <strong>{countdown} {t('Aut_CalIn_3')}</strong>
     </div>
 </div>

@@ -10,6 +10,7 @@
     import type {OperationStep} from '$lib/models/rustModels/OperationStep';
     import type {RasBicAcc} from '$lib/models/rustModels/RasBicAcc';
 	import { operStep } from '$lib/models/Operation/OperationManager.svelte';
+	import {t} from "$lib/models/Lang";
 
     let path = $state('');
     let selectedBankAcc = $state<RasBicAcc | null>(null);
@@ -150,16 +151,16 @@
 	onclick={dialogBackdrop}
     id="OperStatProcBankAccs" 
 >
-	<div class='w-100'>
-		<p class= 'x-self-c x-cont-c'>
-			Выбор счета
+	<div class="w-100">
+		<p class= "x-self-c x-cont-c">
+			{t('Ope_StaLoa_0')}
 		</p>
 	</div>
 
 	{#if bankAccounts.length > 0}
 		{#each bankAccounts as acc (acc)}
-			<div class='w-100'>
-				<div class='w-v100'>
+			<div class="w-100">
+				<div class="w-v100">
 					<button 
 						type="button" 
 						class="but-ye"
@@ -173,23 +174,23 @@
 			</div>
 		{/each}
 
-		<div class='w-100'>
-			<div class='w-v100'>
+		<div class="w-100">
+			<div class="w-v100">
 				<button 
 					class="but-ye"
 					type="button"
 					onclick={()=>closeModal("OperStatProcBankAccs")}
 					>			
 					<span>
-						Отмена
+						{t('Ope_StaLoa_1')}
 					</span>
 				</button>
 			</div>
 		</div>
 	{:else}
-		<div class='w-100'>
-			<p class= 'x-self-c, x-cont-c'>
-				На этом устройстве еще нет сохраненных счетов
+		<div class="w-100">
+			<p class= "x-self-c, x-cont-c">
+				{t('Ope_StaLoa_2')}
 			</p>
 		</div>
 	{/if}
@@ -197,36 +198,36 @@
 
 
 
-<div class='w-100'>
-    <div class='w-v100'>
+<div class="w-100">
+    <div class="w-v100">
         <label class="label-close" for="statementPath">
-            Укажите путь до файла выписки
+            {t('Ope_StaLoa_3')}
         </label>
         <input
-            type='text'
-            id='statementPath'
+            type="text"
+            id="statementPath"
             value={path}
-            class='input-gr'
+            class="input-gr"
         />
 	</div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
+<div class="w-100">
+    <div class="w-v100">
 		<button
-			type='button'
-			id='statementPathButton'
-			class='but-gr'
+			type="button"
+			id="statementPathButton"
+			class="but-gr"
 			onclick={selectFile}
 			disabled={isPushFileLoad}
 		>
-			Выбрать файл выписки
+			{t('Ope_StaLoa_4')}
 		</button>
 	</div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>	
+<div class="w-100">
+    <div class="w-v100">	
 		<button
 			type="button"
 			class="but-gr"
@@ -241,76 +242,76 @@
 	</div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
+<div class="w-100">
+    <div class="w-v100">
 		<button
-			type='button'
-			class='but-gr'
+			type="button"
+			class="but-gr"
 			disabled={parseStatementDisabled}
 			onclick ={parseStatement}
 		>	
 			{#if isPushParseStatement}
 				<span class="loading-content">
 					<span class="loading-spinner"></span>
-					Обработка...
+					{t('Ope_StaLoa_6')}
 				</span>
 			{:else}
-				Загрузить выписку
+				{t('Ope_StaLoa_5')}
 			{/if}
 
 		</button>
 	</div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for='inputBic'>
-            Введите бик Вашего банка
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="inputBic">
+            {t('Ope_StaLoa_7')}
         </label>
         <input
-            type='text'
-            id='inputBic'
+            type="text"
+            id="inputBic"
             bind:value={bic.value}
             disabled={isPushAddAcc}
-            placeholder="9 цифр"
-            class='input-ye'
+            placeholder={t('Ope_StaLoa_8')}
+            class="input-ye"
             class:input-error={!bic.isValid}
         />
 	</div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
-        <label class='label-close' for='operStateLoaderRassAcc'>
-            Введите номер расчетного счета
+<div class="w-100">
+    <div class="w-v100">
+        <label class="label-close" for="operStateLoaderRassAcc">
+            {t('Ope_StaLoa_9')}
         </label>
         <input
-            type='text'
-            id='operStateLoaderRassAcc'
+            type="text"
+            id="operStateLoaderRassAcc"
             bind:value={rasAcc.value}
             disabled={isPushAddAcc}
-            placeholder="20 цифр"
-            class='input-ye'
+            placeholder={t('Ope_StaLoa_10')}
+            class="input-ye"
             class:input-error={!rasAcc.isValid}
         />
 	</div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
+<div class="w-100">
+    <div class="w-v100">
 		<button
-			type='button'
-			class='but-gr'
+			type="button"
+			class="but-gr"
 			disabled={isPushAddAcc || bankAccReady}
 			onclick ={addAcc}
 		>	
 			{#if isPushAddAcc}
 				<span class="loading-content">
 					<span class="loading-spinner"></span>
-					Добавление...
+					{t('Ope_StaLoa_12')}
 				</span>
 			{:else}
-				Добавить расчетный счет
+				{t('Ope_StaLoa_11')}
 			{/if}
 		</button>
 	</div>

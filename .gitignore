@@ -49,3 +49,10 @@ crates/back_api/mock_storage/mchd/storage.json
 # Windows NTFS alternate data stream metadata
 resourses/*:Zone.Identifier
 resourses/*\:Zone.Identifier
+
+
+# Локальные скрипты и временные файлы локализации
+lang_exec.py
+lang_exec.svelte
+lang_exec_dict*.json
+.clineignore

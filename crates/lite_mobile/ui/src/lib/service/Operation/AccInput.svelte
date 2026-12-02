@@ -3,6 +3,7 @@
 
 	import {FieldValidator} from '$lib/models/Auth/FieldValidator.svelte';
 	import { operStep } from '$lib/models/Operation/OperationManager.svelte';
+	import {t} from "$lib/models/Lang";
 
 	import type { OperationStep } from '$lib/models/rustModels/OperationStep';
 
@@ -37,53 +38,53 @@
 </script>
 
 
-<div class='w-100'>
-	<div class='w-v30'>
-		<label class='label-close' for='operAccBic'>
-			Введите БИК
+<div class="w-100">
+	<div class="w-v30">
+		<label class="label-close" for="operAccBic">
+			{t('Ope_AccInp_0')}
 		</label>
 		<input
-			type='text'
-			class='input-gr'
-			id='operAccBic'
+			type="text"
+			class="input-gr"
+			id="operAccBic"
 			disabled={false}
 			bind:value={bic.value}
-			placeholder="9 цифр"
+			placeholder={t('Ope_AccInp_1')}
 			class:input-error={!bic.isValid}
 		/>
 	</div>
 		
-	<div class='w-v70'>
-		<label class='label-close' for='operAccInn'>
-			Введите номер расчетного счета
+	<div class="w-v70">
+		<label class="label-close" for="operAccInn">
+			{t('Ope_AccInp_2')}
 		</label>
 		<input
-			type='text'
-			class='input-gr'
-			id='operAccInn'
+			type="text"
+			class="input-gr"
+			id="operAccInn"
 			disabled={false}
 			bind:value={rasAcc.value}
-			placeholder="20 цифр"
+			placeholder={t('Ope_AccInp_3')}
 			class:input-error={!rasAcc.isValid}
 		/>
 	</div>
 
 </div>
 
-<div class='w-100'>
+<div class="w-100">
 	<button
-        type='button'
-        class='but-gr'
+        type="button"
+        class="but-gr"
         disabled={!bic.isValid || !rasAcc.isValid || isNewAccPushed}
         onclick ={addAcc}
     >	
 		{#if isNewAccPushed}
 			<span class="loading-content">
 				<span class="loading-spinner"></span>
-				Добавление...
+				{t('Ope_AccInp_5')}
 			</span>
 		{:else}
-			Добавить расчетный счет
+			{t('Ope_AccInp_4')}
 		{/if}
     </button>
 </div>

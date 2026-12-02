@@ -1,5 +1,9 @@
+<script lang='ts'>
+	import {t} from "$lib/models/Lang";
+</script>
+
 <div>
     <p>
-        страница ошибки
+        {t('Mch_TryLat_0')}
     </p>
 </div>

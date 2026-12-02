@@ -16,28 +16,28 @@
 
 </script>
 
-<div class='w-100'>
-	<div class='w-v100'>
+<div class="w-100">
+	<div class="w-v100">
 		<button
-			class='but-bl'
-			type='button'
+			class="but-bl"
+			type="button"
 			disabled={false}
 			onclick={goToFnsReports}
 		>
-			Отчеты для налоговой
+			{t('Rep_Loa_0')}
 		</button>
 	</div>
 </div>
 
-<div class='w-100'>
-	<div class='w-v100'>
+<div class="w-100">
+	<div class="w-v100">
 		<button
-			class='but-bl'
-			type='button'
+			class="but-bl"
+			type="button"
 			disabled={false}
 			onclick={goToHomeReports}
 		>
-			Внутренние управленческие отчеты
+			{t('Rep_Loa_1')}
 		</button>
 	</div>
 </div>

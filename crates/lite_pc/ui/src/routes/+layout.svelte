@@ -3,7 +3,8 @@
 	import {nulls} from '$lib/rules/nulls.svelte';
 	import { onMount } from 'svelte';
 
-	import {pageManager} from '$lib/models/MainManager/MainManager.svelte'
+	import {pageManager} from '$lib/models/MainManager/MainManager.svelte';
+	import {t} from "$lib/models/Lang";
 
 	let { children } = $props();
 	
@@ -22,35 +23,35 @@
 
 <header>
 	
-	<div class='w-100'>
+	<div class="w-100">
 		<div class="w-v90">
 			<span>{pageManager.compName}</span>
 		</div>
 
-		<div class='w-v5 x-ce'>
+		<div class="w-v5 x-ce">
 			<button
 				class="but-header" 
 				onclick={()=>pageManager.toggleLang()}
 				disabled={false}
 			>
 				{#if pageManager.lang=="Ru"}
-					<span class='x-self-c'>
-						English
+					<span class="x-self-c">
+						{t('LayOut_Page_8')}
 					</span>
 				{:else}
-					<span class='x-self-c'>
-						Русский
+					<span class="x-self-c">
+						{t('LayOut_Page_9')}
 					</span>
 				{/if}
 			</button>
 		</div>
 
-		<div class='w-v5 x-ce'>
+		<div class="w-v5 x-ce">
 			<button 
 				class="but-header" 
 				onclick={logOut}
 				disabled={pageManager.totalOff}> 
-					выход
+					{t('LayOut_Page_10')}
 			</button>
 		</div>
 

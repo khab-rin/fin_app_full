@@ -3,6 +3,7 @@
     import {pageManager} from "$lib/models/MainManager/MainManager.svelte";
 
     import type {MchdStep} from "$lib/models/rustModels/MchdStep";
+	import {t} from "$lib/models/Lang";
 
 	function goToLoading() {
 		const nextStep: MchdStep = {Loading: {text: "Nothing"}};
@@ -18,7 +19,7 @@
 
 
 <div class="w-100">
-	<h4 class='w-g100 x-self-c x-ce t-fill'>
+	<h4 class="w-g100 x-self-c x-ce t-fill">
 		{currentMchdStep.currentText}
 	</h4>
 </div>
@@ -28,7 +29,7 @@
 {#if currentMchdStep.getPage}
     <svelte:component this={currentMchdStep.getPage} />
 {:else}
-    <p>Загрузка или ошибка...</p>
+    <p>{t('Mch_MchMan_0')}</p>
 {/if}
 
 
@@ -40,7 +41,7 @@
 		onclick={goToLoading}
 		>
 		<span class="span-fill">
-			Меню доверенностей
+			{t('Mch_MchMan_1')}
 		</span>
 	</button>
 </section>

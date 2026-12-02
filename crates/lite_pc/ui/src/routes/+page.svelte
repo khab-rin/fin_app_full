@@ -6,7 +6,8 @@
 	import { operStep } from '$lib/models/Operation/OperationManager.svelte';
 	import {currentMchdStep} from '$lib/models/Mchd/mchdManager.svelte';
 	import {reportManager} from '$lib/models/Reports/ReportsManager.svelte';
-	import { dbStep } from '$lib/models/DataBase/DbManager.svelte'
+	import { dbStep } from '$lib/models/DataBase/DbManager.svelte';
+	import {t} from "$lib/models/Lang";
 
 	function goToOperation() {
 		pageManager.Page = PageType.Operation;
@@ -36,90 +37,90 @@
 
 
 {#if !pageManager.totalOff}
-	<div class='w-100'>
-		<div class='w-v100'>
+	<div class="w-100">
+		<div class="w-v100">
 			<label
-				class='label-close x-self-l'
-				for='mainOperationButton'
+				class="label-close x-self-l"
+				for="mainOperationButton"
 			>
-				Раздел операций
+				{t('LayOut_Page_0')}
 			</label>
 			<button
-				type='button'
-				class='but-bl'
-				id='mainOperationButton'
+				type="button"
+				class="but-bl"
+				id="mainOperationButton"
 				disabled={pageManager.totalOff}
 				onclick={goToOperation}
 			>
-				<span class='t-base x-self-c  t-bold'>
-					Операции
+				<span class="t-base x-self-c  t-bold">
+					{t('LayOut_Page_1')}
 				</span>
 			</button>
 		</div>
 	</div>
 
-	<div class='w-100'>
+	<div class="w-100">
 
-		<div class='w-v100'>
+		<div class="w-v100">
 			<label
-				class='label-close x-self-l'
-				for='mainReportsButton'
+				class="label-close x-self-l"
+				for="mainReportsButton"
 			>
-				Раздел отчетов
+				{t('LayOut_Page_2')}
 			</label>
 			<button
-				type='button'
-				class='but-bl'
-				id='mainReportsButton'
+				type="button"
+				class="but-bl"
+				id="mainReportsButton"
 				disabled={pageManager.totalOff}
 				onclick={goToReports}
 			>
-				<span class='t-base x-self-c t-bold'>
-					Отчеты
+				<span class="t-base x-self-c t-bold">
+					{t('LayOut_Page_3')}
 				</span>
 			</button>
 		</div>
 	</div>
 
-	<div class='w-100'>
-		<div class='w-v100'>
+	<div class="w-100">
+		<div class="w-v100">
 			<label
-				class='label-close x-self-l'
-				for='mainMchdButton'
+				class="label-close x-self-l"
+				for="mainMchdButton"
 			>
-				Раздел доверенностей
+				{t('LayOut_Page_4')}
 			</label>
 			<button
-				type='button'
-				class='but-bl'
-				id='mainMchdButton'
+				type="button"
+				class="but-bl"
+				id="mainMchdButton"
 				disabled={pageManager.totalOff}
 				onclick={goToMchd}
 			>
-				<span class='t-base x-self-c t-bold'>
-					Доверенности
+				<span class="t-base x-self-c t-bold">
+					{t('LayOut_Page_5')}
 				</span>
 			</button>
 		</div>
 	</div>
 
-	<div class='w-100'>
-		<div class='w-v100'>
+	<div class="w-100">
+		<div class="w-v100">
 			<label
-				class='label-close x-self-l'
-				for='mainDataBase'
+				class="label-close x-self-l"
+				for="mainDataBase"
 			>
-				Действия с базой данных
+				{t('LayOut_Page_6')}
 			</label>
 			<button
-				type='button'
-				class='but-bl'
-				id='mainMchdButton'
+				type="button"
+				class="but-bl"
+				id="mainMchdButton"
 				disabled={pageManager.totalOff}
 				onclick={goToDb}
 			>
-				<span class='t-base x-self-c t-bold'>
-					База данных
+				<span class="t-base x-self-c t-bold">
+					{t('LayOut_Page_7')}
 				</span>
 			</button>
 		</div>

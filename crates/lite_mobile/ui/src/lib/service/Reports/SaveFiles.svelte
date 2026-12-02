@@ -97,9 +97,9 @@
 
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <label class="label-close" for="xlsFile">
-            Сохранить XML файл
+            {t('Rep_SavFil_0')}
         </label>
         <input
             id="xlsFile"
@@ -113,16 +113,16 @@
             onclick={save_xml_file}
             disabled={xmlSavePushed}
             >
-            Сохранить
+            {t('Rep_SavFil_1')}
         </button>
 
     </div>
 </div>
 
-<div class='w-100'>
-    <div class='w-v100'>
+<div class="w-100">
+    <div class="w-v100">
         <label class="label-close" for="xlsFile">
-            Сохранить PDF файл
+            {t('Rep_SavFil_2')}
         </label>
   
         <input
@@ -137,7 +137,7 @@
             onclick={save_pdf_file}
             disabled={pdfSavePushed}
             >
-            Сохранить
+            {t('Rep_SavFil_3')}
         </button>
     </div>
 </div>

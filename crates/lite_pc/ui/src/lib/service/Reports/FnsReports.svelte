@@ -6,6 +6,7 @@
 	import type { ReportStep } from '$lib/models/rustModels/ReportStep';
 	import { reportManager } from '$lib/models/Reports/ReportsManager.svelte';
 	import { FieldValidator } from '$lib/models/Auth/FieldValidator.svelte';
+	import {t} from '$lib/models/Lang';
 
 	let allTypes = $state<FnsReportType[]>([]);
 	let curType = $state<FnsReportType | null>(null);
@@ -90,20 +91,20 @@
 </script>
 
 <dialog
-	class='dial-top-l'
-	id='reportsFnsAllTypes'
+	class="dial-top-l"
+	id="reportsFnsAllTypes"
 	onclick={dialogBackdrop}
 >	
-	<h4 class='t-bl t-fill w-g100 x-ce'>
-		Выберите отчет в налоговую
+	<h4 class="t-bl t-fill w-g100 x-ce">
+		{t('Rep_FnsRep_0')}
 	</h4>
 
 
 	{#each allTypes as repType}
-		<div class='w-100'>
+		<div class="w-100">
 			<button
-				type='button'
-				class='but-ye'
+				type="button"
+				class="but-ye"
 				onclick={() => selectType(repType)}
 			>
 				{repType}
@@ -115,14 +116,14 @@
 
 <dialog
 	class="dial-gor"
-	id='reportsFnsQuates'
+	id="reportsFnsQuates"
 	onclick={dialogBackdrop}
 >
 	{#each quats as quat}
 		<div>
 			<button
-				type='button'
-				class='but-ye'
+				type="button"
+				class="but-ye"
 				onclick={()=>selectQuat(quat)}
 			>	
 				{quat}
@@ -132,57 +133,57 @@
 </dialog>
 
 
-<section class='w-40'>
+<section class="w-40">
 	<div class=w-v100>
-		<label class='label-close' for='ReportFnsSelectedType'>
-			Выбранные тип отчета
+		<label class="label-close" for="ReportFnsSelectedType">
+			{t('Rep_FnsRep_1')}
 		</label>
 		<input
-			type='text'
-			class='input-gr'
-			id='ReportFnsSelectedType'
+			type="text"
+			class="input-gr"
+			id="ReportFnsSelectedType"
 			disabled={true}
 			bind:value={curType}
-			placeholder='Тип отчета не выбран'
+			placeholder={t('Rep_FnsRep_2')}
 		/>
 		<button
-			type='button'
-			class='but-gr'
+			type="button"
+			class="but-gr"
 			disabled={false}
-			onclick={()=>(document.getElementById('reportsFnsAllTypes') as HTMLDialogElement)?.showModal()}
+			onclick={()=>(document.getElementById("reportsFnsAllTypes") as HTMLDialogElement)?.showModal()}
 		>
-			Открыть список
+			{t('Rep_FnsRep_3')}
 		</button>
 	</div>
 </section>
 
-<section class='w-40'>
-	<div class='w-v33'>
-		<label class='label-close' for='ReportFnsYear'>
-			Введите год
+<section class="w-40">
+	<div class="w-v33">
+		<label class="label-close" for="ReportFnsYear">
+			{t('Rep_FnsRep_4')}
 		</label>
 		<input
-			type='number'
-			class='input-gr'
-			id='ReportFnsYear'
+			type="number"
+			class="input-gr"
+			id="ReportFnsYear"
 			bind:value={selectedYear}
-			placeholder='0000'
+			placeholder="0000"
 			class:input-error={!isYearValid}
 		/>
 	</div>
 
-	<div class='w-v33'>
-		<label class='label-close' for='ReportFnsSelectedQuat'>
-			Выберите квартал
+	<div class="w-v33">
+		<label class="label-close" for="ReportFnsSelectedQuat">
+			{t('Rep_FnsRep_5')}
 		</label>
 		<select
-			id='ReportFnsSelectedQuat'
-			class='input-gr'
+			id="ReportFnsSelectedQuat"
+			class="input-gr"
 			bind:value={selectedQuat}
 			disabled={false}
 			class:input-error={selectedQuat==null}
 		>
-			<option value={null} disabled selected>Выберите период</option>
+			<option value={null} disabled selected>{t('Rep_FnsRep_6')}</option>
 			{#each quats as quat}
 				<option value={quat}>
 					{quat}
@@ -191,38 +192,38 @@
 		
 		</select>
 	</div>
-	<div class='w-v33'>
+	<div class="w-v33">
 		<label class="label-close" for="taxOrgIdent">
-            4-значный номер налоговой
-            <span class='input-tool' data-input-tool="если вы уверены что не меняли место регистрации организации и в вашей налоговой не происходило слияний\разделений с момента регистрации вашей организации (ип), то это первые 4 цифры инн. В противном случае посмотрите этот код в сданной отчетности">?</span>
+            {t('Rep_FnsRep_7')}
+            <span class="input-tool" data-input-tool="если вы уверены что не меняли место регистрации организации и в вашей налоговой не происходило слияний\разделений с момента регистрации вашей организации (ип), то это первые 4 цифры инн. В противном случае посмотрите этот код в сданной отчетности">?</span>
         </label>
         <input
             id="taxOrgIdent"
             type="text"
             bind:value={fnsCode.value}
             disabled={false}
-            placeholder="Введите 4-значный номер налоговой в которой Вы подаете отчетность"
+            placeholder={t('Rep_FnsRep_8')}
             class="input-gr"
             class:input-error={!fnsCode.isValid}
         />
 	</div>
 </section>
 
-<section class='w-40'>
-	<div class='w-v100'>
+<section class="w-40">
+	<div class="w-v100">
 		<button
-			type='button'
-			class='but-bl'
+			type="button"
+			class="but-bl"
 			disabled={!isValid || isCmdMakeFnsReportFilesPushed}
 			onclick={cmdMakeFnsReportFiles}
 		>	
 			{#if isCmdMakeFnsReportFilesPushed}
-				<span class='loading-content'>
-					<span class='loading-spinnet'></span>
-					формирование отчета
+				<span class="loading-content">
+					<span class="loading-spinnet"></span>
+					{t('Rep_FnsRep_10')}
 				</span>
 			{:else}
-				Сформировать отчет
+				{t('Rep_FnsRep_9')}
 			{/if}
 			
 			

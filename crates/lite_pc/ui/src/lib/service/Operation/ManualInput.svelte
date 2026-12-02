@@ -5,7 +5,6 @@
 	import { FieldValidator } from '$lib/models/Auth/FieldValidator.svelte';
 	import { OperationSvelte } from '$lib/models/Operation/OperationSvelte.svelte';
 	import {operStep} from '$lib/models/Operation/OperationManager.svelte';
-	import type { Operation } from '$lib/models/rustModels/Operation';
 	import type { OperationStep } from '$lib/models/rustModels/OperationStep';
 	import type { Company } from '$lib/models/rustModels/Company';
 	import type {Contract} from '$lib/models/rustModels/Contract';
@@ -136,111 +135,109 @@
 			operStep.step = nextStep;
 		}
 	});
-
-
-	
 </script>
 
-<section class='w-50'>
-	<div class='w-v40'>
+
+<section class="w-50">
+	<div class="w-v40">
 		<div>
-			<label class='label-close' for='operManualCtrPtyName'>
-				{t('Ope_ManIn_0')}
+			<label class="label-close" for="operManualCtrPtyName">
+				{t('Ope_ManInp_0')}
 			</label>
 			<input
-				id='operManualCtrPtyName'
-				class='input-gr'
-				type='text'
+				id="operManualCtrPtyName"
+				class="input-gr"
+				type="text"
 				disabled={true}
-				placeholder='{t('Ope_ManIn_1')}'
-				value={curOper.ctrPty?.metadata.comp_name?.short_egrul_name ?? ''}
+				placeholder={t('Ope_ManInp_1')}
+				value={curOper.ctrPty?.metadata.comp_name?.short_egrul_name ?? ""}
 			/>
 		</div>
 	</div>
-	<div class='w-v30'>
+	<div class="w-v30">
 		<button
-			type='button'
-			class='but-ye'
+			type="button"
+			class="but-ye"
 			disabled={false}
-			onclick={(e)=>openDialogRight(e, 'OperManualNewCtrptyDialog')}
+			onclick={(e)=>openDialogRight(e, "OperManualNewCtrptyDialog")}
 		>
-			<span class='t-fill' use:fitText>
-				{t('Ope_ManIn_2')}
+			<span class="t-fill" use:fitText>
+				{t('Ope_ManInp_2')}
 			</span>
 			
 		</button>
 	</div>
-	<div class='w-v30'>
+	<div class="w-v30">
 		<button
-			type='button'
-			class='but-ye'
+			type="button"
+			class="but-ye"
 			disabled={false}
 			onclick={(e) => openDialogRight(e, "operManualAllCompanys")}
 		>	
-			<span class='t-fill' use:fitText>
-				{t('Ope_ManIn_3')}
+			<span class="t-fill" use:fitText>
+				{t('Ope_ManInp_3')}
 			</span>
 		</button>
 	</div>
 </section>
 
-<section class='w-50'>
-	<div class='w-v30'>
-		<label class='label-close' for='operManualDebet'>
-			{t('Ope_ManIn_4')} {curOper.debetStr}
+<section class="w-50">
+	<div class="w-v30">
+		<label class="label-close" for="operManualDebet">
+			{t('Ope_ManInp_4')} {curOper.debetStr}
 		</label>
 		<input
-			class ='input-gr'
-			type='text'
-			id='operManualDebet'
+			class ="input-gr"
+			type="text"
+			id="operManualDebet"
 			bind:value={curOper.data.debet.value}
 			disabled={false}
-			placeholder='Номер счета'
+			placeholder={t('Ope_ManInp_5')}
 			class:input-error={!curOper.data.debet.isValid}
 		/>
 	</div>
 
-	<div class='w-v30'>
-		<label class='label-close' for='operManualCred'>
-			{t('Ope_ManIn_6')} {curOper.creditStr}
+	<div class="w-v30">
+		<label class="label-close" for="operManualCred">
+			{t('Ope_ManInp_6')} {curOper.creditStr}
 		</label>
 		<input
-			class ='input-gr'
-			type='text'
-			id='operManualCred'
+			class ="input-gr"
+			type="text"
+			id="operManualCred"
 			bind:value={curOper.data.credit.value}
 			disabled={false}
-			placeholder='Номер счета'
+			placeholder={t('Ope_ManInp_7')}
 			class:input-error={!curOper.data.credit.isValid}
 		/>
 	</div>
 
-	<div class='w-v20'>
-		<label class='label-close' for='operManualAmnt'>
-			{t('Ope_ManIn_13')}
+	<div class="w-v20">
+		<label class="label-close" for="operManualAmnt">
+			{t('Ope_ManInp_8')}
 		</label>
 		<input
-			class ='input-gr'
-			type='text'
-			id='operManualAmnt'
+			class ="input-gr"
+			type="text"
+			id="operManualAmnt"
 			bind:value={curOper.data.amount.value}
 			disabled={false}
-			placeholder={t('Ope_ManIn_14')}
+			placeholder={t('Ope_ManInp_9')}
 			class:input-error={!curOper.data.amount.isValid}
 		/>
 	</div>
-	<div class='w-v20'>
+	<div class="w-v20">
 		<label
-			class='label-close' 
-			for='OperManualOperDate'
+			class="label-close" 
+			for="OperManualOperDate"
 		>
-			Дата операции
+			{t('Ope_ManInp_10')}
 		</label>
 		<input
-			type='text'
-			class='input-gr'
-			id='OperManualOperDate'
-			placeholder='00.00.0000'
+			type="text"
+			class="input-gr"
+			id="OperManualOperDate"
+			placeholder="00.00.0000"
 			bind:value={curOper.data.operDate.value}
 			class:input-error={!curOper.data.operDate.isValid}
 		/>
@@ -248,89 +245,89 @@
 </section>
 
 
-<div class='w-50'>
-	<div class='w-v50'>
-		<label class='label-close' for='operManualContrInfo'>Информация о договоре</label>
+<div class="w-50">
+	<div class="w-v50">
+		<label class="label-close" for="operManualContrInfo">{t('Ope_ManInp_11')}</label>
 		<input
-			class='input-gr'
-			type='text'
-			id='operManualContrInfo'
+			class="input-gr"
+			type="text"
+			id="operManualContrInfo"
 			disabled={true}
-			placeholder='без договора'
+			placeholder={t('Ope_ManInp_12')}
 			bind:value={curOper.contrStr}
 		/>
 	</div>
 
-	<div class='w-v25'>
+	<div class="w-v25">
 		<button
-			type='button'
-			class='but-ye'
+			type="button"
+			class="but-ye"
 			disabled={false}
-			onclick={(e)=>openDialogRight(e, 'OperManualAllContracts')}
+			onclick={(e)=>openDialogRight(e, "OperManualAllContracts")}
 		>
-			Список договоров
+			{t('Ope_ManInp_13')}
 		</button>
 	</div>
 
-	<div class='w-v25'>
+	<div class="w-v25">
 		<button
-			type='button'
-			class='but-ye'
+			type="button"
+			class="but-ye"
 			disabled={false}
-			onclick={(e)=> openDialogRight(e, 'OperManualNewContractDialgo')}
+			onclick={(e)=> openDialogRight(e, "OperManualNewContractDialgo")}
 		>
-			Создать договор
+			{t('Ope_ManInp_14')}
 		</button>
 	</div>
 </div>
 
-<div class='w-50'>
-	<div class='w-v50'>
+<div class="w-50">
+	<div class="w-v50">
 		<label
-			class='label-close' 
-			for='OperManuelDocType'
+			class="label-close" 
+			for="OperManuelDocType"
 		>
-			Тип первичного документа
+			{t('Ope_ManInp_15')}
 		</label>
 		<input
-			type='text'
-			class='input-gr'
-			id='OperManuelDocType'
-			placeholder='строка до 50 знаков'
+			type="text"
+			class="input-gr"
+			id="OperManuelDocType"
+			placeholder={t('Ope_ManInp_16')}
 			bind:value={curOper.data.docType.value}
 			class:input-error={!curOper.data.docType.isValid}
 		/>
 	</div>
 
-	<div class='w-v25'>
+	<div class="w-v25">
 		<label
-			class='label-close' 
-			for='OperManuelDocNum'
+			class="label-close" 
+			for="OperManuelDocNum"
 		>
-			Номер первичного документа
+			{t('Ope_ManInp_17')}
 		</label>
 		<input
-			type='text'
-			class='input-gr'
-			id='OperManuelDocNum'
-			placeholder='строка до 50 знаков'
+			type="text"
+			class="input-gr"
+			id="OperManuelDocNum"
+			placeholder={t('Ope_ManInp_18')}
 			bind:value={curOper.data.docNum.value}
 			class:input-error={!curOper.data.docNum.isValid}
 		/>
 	</div>
 
-	<div class='w-v25'>
+	<div class="w-v25">
 		<label
-			class='label-close' 
-			for='OperManuelDocDate'
+			class="label-close" 
+			for="OperManuelDocDate"
 		>
-			Дата первичного документа
+			{t('Ope_ManInp_19')}
 		</label>
 		<input
-			type='text'
-			class='input-gr'
-			id='OperManuelDocDate'
-			placeholder='00.00.0000'
+			type="text"
+			class="input-gr"
+			id="OperManuelDocDate"
+			placeholder="00.00.0000"
 			bind:value={curOper.data.docDate.value}
 			class:input-error={!curOper.data.docDate.isValid}
 		/>
@@ -338,15 +335,15 @@
 
 </div>
 
-<div class='w-25'>
-	<div class='w-v100'>
-		<label for='OperManualIsDupl'>
-			Признак дупликата
+<div class="w-25">
+	<div class="w-v100">
+		<label for="OperManualIsDupl">
+			{t('Ope_ManInp_20')}
 		</label>
 		<input
-			class='input-gr'
-			type='text'
-			id='OperManualIsDupl'
+			class="input-gr"
+			type="text"
+			id="OperManualIsDupl"
 			bind:value={curOper.isDuplicateStr}
 			disabled={true}
 		/>
@@ -354,54 +351,54 @@
 	</div>
 </div>
 
-<section class='w-50'>
-	<div class='w-v50'>
+<section class="w-50">
+	<div class="w-v50">
 		<button
-			type='button'
-			class='but-bl'
+			type="button"
+			class="but-bl"
 			disabled={!curOper.isValid || isAddOperationPushed}	
 			onclick={addOperation}
 		>
-			сформировать операцию
+			{t('Ope_ManInp_21')}
 		</button>
 	</div>
 
-	<div class='w-v50'>
+	<div class="w-v50">
 		<button
-			type='button'
-			class='but-bl'
+			type="button"
+			class="but-bl"
 			disabled={false}	
 			onclick={cmdProcessOperations}
 		>
-			Загрузить операции
+			{t('Ope_ManInp_22')}
 		</button>
 	</div>
 </section>
 
 
 <dialog 
-	class='dial-ver'
-	id='operManualAllCompanys'
+	class="dial-ver"
+	id="operManualAllCompanys"
 >
-	<section class='w-100'>
-		<div class='w-v100'>
-			<h4 class='t-fill w-g100 x-ce'>
-				Выберите контрагента
+	<section class="w-100">
+		<div class="w-v100">
+			<h4 class="t-fill w-g100 x-ce">
+				{t('Ope_ManInp_23')}
 			</h4>
 		</div>
 	</section>
 
 	{#each curOper.allCtrPtys as ctrPty}
-		<section class='w-100'>
-			<div class='w-v100'>
+		<section class="w-100">
+			<div class="w-v100">
 				<button
-					type='button'
-					class='but-ye'
+					type="button"
+					class="but-ye"
 					disabled={false}
 					onclick={()=> selectCtrPty(ctrPty)}
 
 				>
-					<span class='t-fill' use:fitText>
+					<span class="t-fill" use:fitText>
 						{ctrPty.metadata.comp_name?.short_egrul_name ?? ""}
 					</span>
 					
@@ -410,15 +407,15 @@
 		</section>	
 	{/each}
 
-	<section class='w-100'>
-		<div class='w-v100'>
+	<section class="w-100">
+		<div class="w-v100">
 			<button
-				type='button'
-				class='but-bl'
+				type="button"
+				class="but-bl"
 				disabled={false}
-				onclick={()=>(document.getElementById('operManualAllCompanys') as HTMLDialogElement)?.close()}
+				onclick={()=>(document.getElementById("operManualAllCompanys") as HTMLDialogElement)?.close()}
 			>
-				Закрыть окно
+				{t('Ope_ManInp_24')}
 			</button>
 		</div>
 	</section>
@@ -426,66 +423,66 @@
 
 
 <dialog
-	class='dial-gor'
-	id='OperManualNewCtrptyDialog'
+	class="dial-gor"
+	id="OperManualNewCtrptyDialog"
 >
-	<div class='w-v40'>
-		<label class='label-close' for='operManualNewCtrPryInn'>
-			Инн организации
+	<div class="w-v40">
+		<label class="label-close" for="operManualNewCtrPryInn">
+			{t('Ope_ManInp_25')}
 		</label>
 		<input
-			class='input-ye'
-			id='operManualNewCtrPryInn'
-			type='text'
-			placeholder='10 | 12 цифр'
+			class="input-ye"
+			id="operManualNewCtrPryInn"
+			type="text"
+			placeholder={t('Ope_ManInp_26')}
 			bind:value={compInn.value}
 			class:input-error={!compInn.isValid}
 		/>
 	</div>
 
-	<div class='w-v40'>
-		<label class='label-close' for='operManualNewCtrPryKpp'>
-			Кпп орназизации
+	<div class="w-v40">
+		<label class="label-close" for="operManualNewCtrPryKpp">
+			{t('Ope_ManInp_27')}
 		</label>
 		<input
-			class='input-ye'
-			id='operManualNewCtrPryKpp'
-			type='text'
-			placeholder='10 | 12 цифр'
+			class="input-ye"
+			id="operManualNewCtrPryKpp"
+			type="text"
+			placeholder={t('Ope_ManInp_28')}
 			bind:value={kpp.value}
 			class:input-error={!kpp.isValid}
 		/>
 	</div>
 
-	<div class='w-v20'>
+	<div class="w-v20">
 		<button
-			type='button'
-			class='but-ye'
+			type="button"
+			class="but-ye"
 			disabled={!compInn.isValid || !kpp.isValid}
 			onclick={changeCtrpty}
 		>
-			Добавить нового контрагента
+			{t('Ope_ManInp_29')}
 		</button>
 	</div>
 </dialog>
 
 
 <dialog 
-	class='dial-ver'
-	id='OperManualAllContracts'
+	class="dial-ver"
+	id="OperManualAllContracts"
 >
-	<section class='w-100'>
-		<span class='w-v100 t-fill x-ce'>Выберите договор</span>
+	<section class="w-100">
+		<span class="w-v100 t-fill x-ce">{t('Ope_ManInp_30')}</span>
 	</section>
 	{#each curOper.allPossContracts as contract}
-		<section class='w-100'>
-			<div class='w-g100'>
+		<section class="w-100">
+			<div class="w-g100">
 				<button
-					type='button'
-					class='but-ye'
+					type="button"
+					class="but-ye"
 					onclick={()=>changeContract(contract)}
 				>
-					<span class='t-fill x-ce' use:fitText></span>
+					<span class="t-fill x-ce" use:fitText></span>
 					{curOper.anyContractStr(contract)}
 				</button>
 			</div>
@@ -495,161 +492,161 @@
 </dialog>
 
 <dialog
-	class='dial-ver'
-	id='OperManualNewContractDialgo'
+	class="dial-ver"
+	id="OperManualNewContractDialgo"
 >
-	<div class='w-100'>
-		<g4 class='w-g100 t-fill x-ce'>Введите данные нового договора</g4>
+	<div class="w-100">
+		<g4 class="w-g100 t-fill x-ce">Введите данные нового договора</g4>
 	</div>
 	
-	<div class='w-100'>
-		<div class='w-v100'>
-			<label class='label-close' for='OperManualNewContrNum'>
-				Номер договора
+	<div class="w-100">
+		<div class="w-v100">
+			<label class="label-close" for="OperManualNewContrNum">
+				{t('Ope_ManInp_31')}
 			</label>
 			<input
-				type='text'
-				class='input-ye'
-				id='OperManualNewContrNum'
+				type="text"
+				class="input-ye"
+				id="OperManualNewContrNum"
 				bind:value={curOper.newContrData.contractNum.value}
-				placeholder='Строка до 50 знаков'
+				placeholder={t('Ope_ManInp_32')}
 				class:input-error={!curOper.newContrData.contractNum.isValid}
 			/>
 		</div>
 	</div>
-	<div class='w-100'>
-		<div class='w-v100'>
-			<label class='label-close' for='OperManualNewContrDate'>
-				Дата договора
+	<div class="w-100">
+		<div class="w-v100">
+			<label class="label-close" for="OperManualNewContrDate">
+				{t('Ope_ManInp_33')}
 			</label>
 			<input
-				type='text'
-				class='input-ye'
-				id='OperManualNewContrDate'
+				type="text"
+				class="input-ye"
+				id="OperManualNewContrDate"
 				bind:value={curOper.newContrData.contractDate.value}
-				placeholder='00.00.0000'
+				placeholder="00.00.0000"
 				class:input-error={!curOper.newContrData.contractDate.isValid}
 			/>
 		</div>
 	</div>
-	<div class='w-100'>
-		<div class='w-v100'>
-			<label class='label-close' for='OperManualNewContrTittle'>
-				Название договора
+	<div class="w-100">
+		<div class="w-v100">
+			<label class="label-close" for="OperManualNewContrTittle">
+				{t('Ope_ManInp_34')}
 			</label>
 			<input
-				type='text'
-				class='input-ye'
-				id='OperManualNewContrTittle'
+				type="text"
+				class="input-ye"
+				id="OperManualNewContrTittle"
 				bind:value={curOper.newContrData.contractTitle.value}
-				placeholder='Строка до 50 знаков'
+				placeholder={t('Ope_ManInp_35')}
 				class:input-error={!curOper.newContrData.contractTitle.isValid}
 			/>
 		</div>
 	</div>
-	<div class='w-100'>
-		<div class='w-v100'>
-			<label class='label-close' for='OperManualNewContrStFDate'>
-				Дата начала
+	<div class="w-100">
+		<div class="w-v100">
+			<label class="label-close" for="OperManualNewContrStFDate">
+				{t('Ope_ManInp_36')}
 			</label>
 			<input
-				type='text'
-				class='input-ye'
-				id='OperManualNewContrStFDate'
+				type="text"
+				class="input-ye"
+				id="OperManualNewContrStFDate"
 				bind:value={curOper.newContrData.contractStDate.value}
-				placeholder='00.00.0000'
+				placeholder="00.00.0000"
 				class:input-error={!curOper.newContrData.contractStDate.isValid}
 			/>
 		</div>
 	</div>
-	<div class='w-100'>
-		<div class='w-v100'>
-			<label class='label-close' for='OperManualNewContrEndFDate'>
-				Дата окончания
+	<div class="w-100">
+		<div class="w-v100">
+			<label class="label-close" for="OperManualNewContrEndFDate">
+				{t('Ope_ManInp_37')}
 			</label>
 			<input
-				type='text'
-				class='input-ye'
-				id='OperManualNewContrEndFDate'
+				type="text"
+				class="input-ye"
+				id="OperManualNewContrEndFDate"
 				bind:value={curOper.newContrData.contractEndDate.value}
-				placeholder='00.00.0000'
+				placeholder="00.00.0000"
 				class:input-error={!curOper.newContrData.contractEndDate.isValid}
 			/>
 		</div>
 	</div>
-	<div class='w-100'>
-		<div class='w-v100'>
-			<label class='label-close' for='OperManualNewContrCurrency'>
-				Валюта договора
+	<div class="w-100">
+		<div class="w-v100">
+			<label class="label-close" for="OperManualNewContrCurrency">
+				{t('Ope_ManInp_38')}
 			</label>
 			<input
-				type='text'
-				class='input-ye'
-				id='OperManualNewContrCurrency'
+				type="text"
+				class="input-ye"
+				id="OperManualNewContrCurrency"
 				bind:value={curOper.newContrData.contractCurrency.value}
-				placeholder='РУБ'
+				placeholder={t('Ope_ManInp_39')}
 				class:input-error={!curOper.newContrData.contractCurrency.isValid}
 			/>
 		</div>
 	</div>
 
-	<div class='w-100'>
-		<div class='w-v100'>
-			<label class='label-close' for='OperManualNewContramnt'>
-				Сумма договора
+	<div class="w-100">
+		<div class="w-v100">
+			<label class="label-close" for="OperManualNewContramnt">
+				{t('Ope_ManInp_40')}
 			</label>
 			<input
-				type='text'
-				class='input-ye'
-				id='OperManualNewContramnt'
+				type="text"
+				class="input-ye"
+				id="OperManualNewContramnt"
 				bind:value={curOper.newContrData.contractTotAmnt.value}
-				placeholder='Сумма в валюте договора'
+				placeholder={t('Ope_ManInp_41')}
 				class:input-error={!curOper.newContrData.contractTotAmnt.isValid}
 			/>
 		</div>
 	</div>
 
-	<div class='w-100'>
-		<div class='w-v100'>
-			<label class='label-close' for='OperManualNewContrDeffDays'>
-				Рассрочка в днях
+	<div class="w-100">
+		<div class="w-v100">
+			<label class="label-close" for="OperManualNewContrDeffDays">
+				{t('Ope_ManInp_42')}
 			</label>
 			<input
-				type='text'
-				class='input-ye'
-				id='OperManualNewContrDeffDays'
+				type="text"
+				class="input-ye"
+				id="OperManualNewContrDeffDays"
 				bind:value={curOper.newContrData.contractDefDays.value}
-				placeholder='Количество дней'
+				placeholder={t('Ope_ManInp_43')}
 				class:input-error={!curOper.newContrData.contractDefDays.isValid}
 			/>
 		</div>
 	</div>
 
-	<div class='w-100'>
-		<div class='w-v100'>
-			<label class='label-close' for='OperManualNewContrDescr'>
-				Описание договора
+	<div class="w-100">
+		<div class="w-v100">
+			<label class="label-close" for="OperManualNewContrDescr">
+				{t('Ope_ManInp_44')}
 			</label>
 			<input
-				type='text'
-				class='input-ye'
-				id='OperManualNewContrDescr'
+				type="text"
+				class="input-ye"
+				id="OperManualNewContrDescr"
 				bind:value={curOper.newContrData.contractDescr.value}
-				placeholder='Количество дней'
+				placeholder={t('Ope_ManInp_45')}
 				class:input-error={!curOper.newContrData.contractDescr.isValid}
 			/>
 		</div>
 	</div>
 
-	<div class='w-100'>
-		<div class='w-v100'>
+	<div class="w-100">
+		<div class="w-v100">
 			<button 
-				class='but-ye'
-				type='button'
+				class="but-ye"
+				type="button"
 				onclick={cmdAddNewContract}
 				disabled={!curOper.isNewContractValid || isNewContractPushed}
 			>
-				Добавить договор
+				{t('Ope_ManInp_46')}
 			</button>
 		</div>
 	</div>

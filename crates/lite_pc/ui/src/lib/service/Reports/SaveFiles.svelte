@@ -2,6 +2,7 @@
     import { save } from "@tauri-apps/plugin-dialog";
     import { writeFile } from "@tauri-apps/plugin-fs";
 	import {onMount} from 'svelte';
+	import {t} from '$lib/models/Lang';
 
     import {reportManager} from '$lib/models/Reports/ReportsManager.svelte'
 	import {ReportType} from '$lib/models/Reports/ReportValues';
@@ -97,9 +98,9 @@
 
 
 <section class="w-40">
-    <div class='w-v100'>
+    <div class="w-v100">
         <label class="label-close" for="xlsFile">
-            Сохранить XML файл
+            {t('Rep_SavFil_0')}
         </label>
   
         <input
@@ -114,7 +115,7 @@
             onclick={save_xml_file}
             disabled={xmlSavePushed}
             >
-            Сохранить
+            {t('Rep_SavFil_1')}
         </button>
 
     </div>
@@ -122,9 +123,9 @@
 
 
 <section class="w-40">
-    <div class='w-v100'>
+    <div class="w-v100">
         <label class="label-close" for="xlsFile">
-            Сохранить PDF файл
+            {t('Rep_SavFil_2')}
         </label>
   
         <input
@@ -139,7 +140,7 @@
             onclick={save_pdf_file}
             disabled={pdfSavePushed}
             >
-            Сохранить
+            {t('Rep_SavFil_3')}
         </button>
     </div>
 </section>

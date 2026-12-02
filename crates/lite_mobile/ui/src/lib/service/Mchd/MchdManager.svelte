@@ -1,7 +1,7 @@
 <script lang='ts'>
     import {currentMchdStep} from "$lib/models/Mchd/mchdManager.svelte";
     import {pageManager} from "$lib/models/MainManager/MainManager.svelte";
-
+	import {t} from "$lib/models/Lang";
     import type {MchdStep} from "$lib/models/rustModels/MchdStep";
 
 	function goToLoading() {
@@ -17,7 +17,7 @@
 </script>
 
 {#if currentMchdStep.currentText}
-	<div class='w-100'>
+	<div class="w-100">
 		<p class="x-self-c x-cont-c with-info">{currentMchdStep.currentText}</p>
 	</div>
 {/if}
@@ -28,32 +28,32 @@
         {@const CurrentPage = currentMchdStep.getPage}
         <CurrentPage />
     {:else}
-        <p>Загрузка или ошибка...</p>
+        <p>{t('Mch_MchMan_0')}</p>
     {/if}
 {/key}
 
 
 <div class="w-100">
-	<div class='w-v50'>
+	<div class="w-v50">
 		<button
 			type="button"
 			class="but-pu"
 			onclick={goToLoading}
 			>
 			<span>
-				Меню доверенностей
+				{t('Mch_MchMan_1')}
 			</span>
 		</button>
 	</div>
 
-	<div class='w-v50'>
+	<div class="w-v50">
 		<button
 			type="button"
 			class="but-pu"
 			onclick={closeMchd}
 			>
 			<span>
-				Основной экран
+				{t('Mch_MchMan_2')}
 			</span>
 		</button>
 	</div>

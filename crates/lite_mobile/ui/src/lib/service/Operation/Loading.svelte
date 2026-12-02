@@ -1,7 +1,8 @@
 <script lang='ts'>
     import {operStep} from '$lib/models/Operation/OperationManager.svelte';
     import type {OperationStep} from '$lib/models/rustModels/OperationStep';
-
+	import {t} from "$lib/models/Lang";
+	
     let isPushedStatementParser = $state(false);
     let isPushedManualInput = $state(false);
 	let isPushedNewBankAcc = $state(false);
@@ -32,46 +33,46 @@
 </script>
 
 
-<div class='w-100'>
-	<div class='w-v100'>
+<div class="w-100">
+	<div class="w-v100">
 		<button
-			type='button'
-			class='but-bl'
+			type="button"
+			class="but-bl"
 			onclick={goToStatementParser}
 			disabled={isPushedStatementParser}
 		>
 			<span>
-				Загрзить проводки из банковской выписки
+				{t('Ope_Loa_0')}
 			</span>
 		</button>
 	</div>
 </div>
 
-<div class='w-100'>
-	<div class='w-v100'>
+<div class="w-100">
+	<div class="w-v100">
 		<button
-			type='button'
-			class='but-bl'
+			type="button"
+			class="but-bl"
 			onclick={goToManualInput}
 			disabled={isPushedManualInput}
 		>
 			<span>
-				Создать проводки вручную
+				{t('Ope_Loa_1')}
 			</span>
 		</button>
 	</div>
 </div>
 
-<div class='w-100'>
-	<div class='w-v100'>
+<div class="w-100">
+	<div class="w-v100">
 		<button
-			type='button'
-			class='but-bl'
+			type="button"
+			class="but-bl"
 			onclick={goToNewBankAcc}
 			disabled={isPushedManualInput}
 		>
 			<span>
-				Добавить расчетный счет
+				{t('Ope_Loa_2')}
 			</span>
 		</button>
 	</div>

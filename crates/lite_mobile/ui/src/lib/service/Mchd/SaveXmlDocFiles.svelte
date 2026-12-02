@@ -1,7 +1,7 @@
 <script lang='ts'>
     import { save } from "@tauri-apps/plugin-dialog";
     import { writeFile } from "@tauri-apps/plugin-fs";
-
+	import {t} from "$lib/models/Lang";
     import type { MchdStep } from "$lib/models/rustModels/MchdStep";
     import {MchdStepType} from "$lib/models/Mchd/MchdValues";
     import {currentMchdStep} from "$lib/models/Mchd/mchdManager.svelte";
@@ -86,9 +86,9 @@
 
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <label class="input-gr-label" for="xlsFile">
-            Сохранить XML файл
+            {t('Mch_SavXmlDocFil_0')}
         </label>
   
         <input
@@ -103,16 +103,16 @@
             onclick={save_xml_file}
             disabled={xmlSavePushed}
             >
-            Сохранить
+            {t('Mch_SavXmlDocFil_1')}
         </button>
 
     </div>
 </div>
 
 <div class="w-100">
-    <div class='w-v100'>
+    <div class="w-v100">
         <label class="label-close" for="xlsFile">
-            Сохранить DOC файл
+            {t('Mch_SavXmlDocFil_2')}
         </label>
   
         <input
@@ -127,7 +127,7 @@
             onclick={save_doc_file}
             disabled={docSavePushed}
             >
-            Сохранить
+            {t('Mch_SavXmlDocFil_3')}
         </button>
     </div>
 </div>
