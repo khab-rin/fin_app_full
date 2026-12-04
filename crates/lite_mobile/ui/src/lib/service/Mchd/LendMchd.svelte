@@ -20,8 +20,8 @@
             const selected = await openFileDialog({
                 multiple: false,
                 directory: false,
-                title: "Выберите XML файл доверенности",
-                filters: [{name: 'документ xml', extensions: ['xml']}]
+                title: t('Mch_Loa_5'),
+                filters: [{name: t('Mch_Loa_6'), extensions: ['xml']}]
             });
 
             if (selected && typeof selected === 'string') {
@@ -46,7 +46,7 @@
 			const selected = await openFileDialog({
 				multiple: false,
 				directory: false,
-				title: "Выберите отсоединенный файл подписи"
+				title: t('Mch_Loa_7')
 			});
 
 			if (selected && typeof selected === 'string') {

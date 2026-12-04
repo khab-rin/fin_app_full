@@ -4,7 +4,6 @@
 	import type { MchdStep } from "$lib/models/rustModels/MchdStep";
 	import { currentMchdStep } from "$lib/models/Mchd/mchdManager.svelte";
 	import {t} from "$lib/models/Lang";
-
     let isLoadXmlFilePushed = $state(false);
     let isLoadSigFilePushed = $state(false);
     let isLendMchdPushed = $state(false);
@@ -15,37 +14,57 @@
     let isDataReady = $derived(xmlFilePath.length == 0 || sigFilePath.length == 0);
 
     async function getXmlFilePath() {
+		if (isLoadXmlFilePushed) {return;}
+		isLoadXmlFilePushed = true;
         try {
             const selected = await openFileDialog({
                 multiple: false,
                 directory: false,
-                title: "Выберите XML файл доверенности",
-                filters: [{name: 'документ xml', extensions: ['xml']}]
+                title: t('Mch_LenMch_6'),
+                filters: [{name: t('Mch_LenMch_7'), extensions: ['xml']}]
             });
 
             if (selected && typeof selected === 'string') {
                 xmlFilePath = selected
             }
+			isLoadXmlFilePushed = false;
         } catch (err) {
-            console.error("Ошибка при выборе файла доверенности:", err);
+            const nextStep: MchdStep = {
+				TryLater: {
+					text: "ClientServiceError"
+				}
+			};
+
+			isLoadXmlFilePushed = false;
+			currentMchdStep.step = nextStep;
         }
     }
 
     async function getSigFilePath() {
+		if (isLoadSigFilePushed) { return;}
         try {
-            const selected = await openFileDialog({
-                multiple: false,
-                directory: false,
-                title: "Выберите файл доверенности подписи",
-                filters: [{name: 'документ подписи', extensions: ['sig', 'p7s']}]
-            });
+			const selected = await openFileDialog({
+				multiple: false,
+				directory: false,
+				title: t('Mch_LenMch_8')
+			});
 
-            if (selected && typeof selected === 'string') {
-                sigFilePath = selected
-            }
-        } catch (err) {
-            console.error("Ошибка при выборе файла доверенности:", err);
-        }
+			if (selected && typeof selected === 'string') {
+				sigFilePath = selected;
+			}
+			isLoadSigFilePushed = false;
+		} catch (err) {
+			console.error("GET FILE PATH FAILED, ERROR = ", err);
+
+			const nextStep: MchdStep = {
+				TryLater: {
+					text: "ClientServiceError"
+				}
+			};
+
+			isLoadSigFilePushed = false;
+			currentMchdStep.step = nextStep;
+		}
     }
 
     async function LendMchd() {

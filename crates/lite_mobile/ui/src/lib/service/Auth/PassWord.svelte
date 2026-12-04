@@ -48,8 +48,8 @@
 <div class="w-100">
 	<div class="w-v100">
 		<label class="label-close" for="persInn">
-			{t('Aut_PasWor_0')}
-			<span class="input-tool" data-input-tool="Валидация по алгоритму ФНС">?</span>
+			{t("Aut_PasWor_0")}
+			<span class="input-tool" data-input-tool={t('Aut_PasWor_10')}>?</span>
 		</label>
 		<input 
 			id="persInn"
@@ -57,7 +57,7 @@
 			type="text" 
 			bind:value={currAuthStep.data.persInn.value} 
 			disabled={isPushed}
-			placeholder={t('Aut_PasWor_1')}
+			placeholder={t("Aut_PasWor_1")}
 			class:input-error={!currAuthStep.data.persInn.isValid}
 		/>
 	</div>
@@ -67,8 +67,8 @@
 
 	<div class="w-v100">
 		<label class="label-close" for="compInn">
-			{t('Aut_PasWor_2')}
-			<span class="input-tool" data-input-tool="Валидация по алгоритму ФНС">?</span>
+			{t("Aut_PasWor_2")}
+			<span class="input-tool" data-input-tool={t('Aut_PasWor_11')}>?</span>
 		</label>
 		<input 
 			class="input-gr"
@@ -76,7 +76,7 @@
 			type="text" 
 			bind:value={currAuthStep.data.compInn.value}
 			disabled={isPushed}
-			placeholder={t('Aut_PasWor_3')}
+			placeholder={t("Aut_PasWor_3")}
 			class:input-error={!currAuthStep.data.compInn.isValid}/>
 	</div>
 </div>
@@ -85,8 +85,8 @@
 <div class="w-100">
 	<div class="w-v100">
 		<label class="label-close" for="kpp">
-			{t('Aut_PasWor_4')}
-			<span class="input-tool" data-input-tool="Валидация по алгоритму ФНС, для ип - [0, _]">?</span>
+			{t("Aut_PasWor_4")}
+			<span class="input-tool" data-input-tool={t('Aut_PasWor_12')}>?</span>
 		</label>
 		<input 
 			class="input-gr"
@@ -94,7 +94,7 @@
 			type="text" 
 			bind:value={currAuthStep.data.kpp.value}
 			disabled={isPushed} 
-			placeholder={t('Aut_PasWor_5')}
+			placeholder={t("Aut_PasWor_5")}
 			class:input-error={!currAuthStep.data.kpp.isValid}/>
 	</div>
 </div>
@@ -103,8 +103,8 @@
 <div class="w-100">
 	<div class="w-v100">
 		<label class="label-close" for="password">
-			{t('Aut_PasWor_6')}
-			<span class="input-tool" data-input-tool="Не менее 8 символов">?</span>
+			{t("Aut_PasWor_6")}
+			<span class="input-tool" data-input-tool={t('Aut_PasWor_13')}>?</span>
 		</label>
 		<input 
 			id="password" 
@@ -112,7 +112,7 @@
 			type="password" 
 			bind:value={currAuthStep.data.password.value}
 			disabled={isPushed} 
-			placeholder={t('Aut_PasWor_7')}
+			placeholder={t("Aut_PasWor_7")}
 			
 			class:input-error={!currAuthStep.data.password.isValid}/>
 	</div>
@@ -137,10 +137,10 @@
 		{#if isPushed}
 			<span class="loading-content">
 				<span class="loading-spinner"></span>
-				{t('Aut_PasWor_9')}
+				{t("Aut_PasWor_9")}
 			</span>
 		{:else}
-			{t('Aut_PasWor_8')}
+			{t("Aut_PasWor_8")}
 		{/if}
 	</button>
 

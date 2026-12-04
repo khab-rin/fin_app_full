@@ -61,33 +61,28 @@
     }
 
     async function selectFile() {
-        if (isPushFileLoad) return;
-        isPushFileLoad = true;
+		if (isPushFileLoad) return;
+		isPushFileLoad = true;
 
-        try {
-            const selected = await OpenFileDialog({
-                multiple: false,
-                directory: false,
-                title: "Выберите банковскую выписку",
-                filters: [{name: "документ txt", extensions: ["txt"]}]
-            });
+		try {
+			const selected = await OpenFileDialog({
+				multiple: false,
+				directory: false,
+				title: t('Ope_StaLoa_DialogTitle'),
+				filters: [{ name: t('Ope_StaLoa_FilterTxt'), extensions: ["txt"] }]
+			});
 
-            if (selected) {
-                if (typeof selected === 'string') {
-                    path = selected;
-                    isPushFileLoad = false;
-                } else {
-                    isPushFileLoad = false;
-                }
-            } else {
-                isPushFileLoad = false;
-            }
-        } catch(err) {
-            const next_step: OperationStep = {TryLater: {text: "ClientApiSystemError"}};
-            console.error("get_own_bank_accs FAILED BY PATH LOAD, err = ", err);
-            operStep.step = next_step;
-        }
-    }
+			if (selected && typeof selected === 'string') {
+				path = selected;
+			}
+		} catch(err) {
+			const next_step: OperationStep = { TryLater: { text: "ClientApiSystemError" } };
+			console.error("get_own_bank_accs FAILED BY PATH LOAD, err = ", err);
+			operStep.step = next_step;
+		} finally {
+			isPushFileLoad = false;
+		}
+	}
 
     async function freshAccs() {
         try {

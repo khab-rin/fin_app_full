@@ -4,11 +4,9 @@
 	import {pageManager} from '$lib/models/MainManager/MainManager.svelte';
     import {currAuthStep} from '$lib/models/Auth/AuthStep.svelte';
 
-	import {t} from '$lib/models/Lang';
-
     import type {AuthStep} from '$lib/models/rustModels/AuthStep';
     import type {RegFilesPathData} from '$lib/models/rustModels/RegFilesPathData';
-
+	import {t} from "$lib/models/Lang";
 
     let isPushedRegister = $state(false);
     let isLoadJsonFile = $state(false);
@@ -30,8 +28,8 @@
             const selected = await openFileDialog({
                 multiple: false,
                 directory: false,
-                title: "Выберите ранее созданный json файл регистрации",
-                filters: [{name: 'документ json', extensions: ['json']}]
+                title: t('Aut_RegSte1Suc_6'),
+                filters: [{name: t('Aut_RegSte1Suc_7'), extensions: ['json']}]
             });
 
             if (selected) {
@@ -59,8 +57,8 @@
             const selected = await openFileDialog({
                 multiple: false,
                 directory: false,
-                title: "Выберите отсоединенный файл подписи",
-                filters: [{name: 'документ подписи', extensions: ['sig', 'p7s']}]
+                title: t('Aut_RegSte1Suc_8'),
+                filters: [{name: t('Aut_RegSte1Suc_9'), extensions: ['sig', 'p7s']}]
             });
 
             if (selected) {

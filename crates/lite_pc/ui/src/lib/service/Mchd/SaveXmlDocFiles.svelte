@@ -1,7 +1,6 @@
 <script lang='ts'>
     import { save } from "@tauri-apps/plugin-dialog";
     import { writeFile } from "@tauri-apps/plugin-fs";
-
 	import {t} from "$lib/models/Lang";
     import type { MchdStep } from "$lib/models/rustModels/MchdStep";
     import {MchdStepType} from "$lib/models/Mchd/MchdValues";
@@ -31,9 +30,9 @@
         try {
             xmlSavePushed = true;
             const docPath = await save({
-                title: "Сохранить файл",
+                title: t('Mch_SavXmlDocFil_4'),
                 defaultPath: xmlName,
-                filters: [{name: "Документы xml", extensions: ["xml"]}]
+                filters: [{name: t('Mch_SavXmlDocFil_5'), extensions: ["xml"]}]
             });
 
             if (docPath) {
@@ -59,9 +58,9 @@
         try {
             docSavePushed = true;
             const docPath = await save({
-                title: "Сохранить файл",
+                title: t('Mch_SavXmlDocFil_6'),
                 defaultPath: doc_name,
-                filters: [{name: "Документы doc", extensions: ["doc"]}]
+                filters: [{name: t('Mch_SavXmlDocFil_7'), extensions: ["doc"]}]
             });
 
             if (docPath) {

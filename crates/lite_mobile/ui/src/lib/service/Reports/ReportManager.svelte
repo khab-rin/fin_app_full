@@ -1,7 +1,7 @@
 <script lang='ts'>
 	import {reportManager} from '$lib/models/Reports/ReportsManager.svelte';
 	import {pageManager} from '$lib/models/MainManager/MainManager.svelte';
-
+	import {t} from "$lib/models/Lang";
 	import type {ReportStep} from '$lib/models/rustModels/ReportStep';
 
 	function goToLoading() {

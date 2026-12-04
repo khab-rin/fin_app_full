@@ -6,6 +6,7 @@
 	import type { ReportStep } from '$lib/models/rustModels/ReportStep';
 	import { reportManager } from '$lib/models/Reports/ReportsManager.svelte';
 	import { FieldValidator } from '$lib/models/Auth/FieldValidator.svelte';
+	import {t} from "$lib/models/Lang";
 
 	let allTypes = $state<FnsReportType[]>([]);
 	let curType = $state<FnsReportType | null>(null);
@@ -96,7 +97,7 @@
 >	
 	<div class="w-100">
 		<span class="x-self-c x-cont-c with-info">
-			{t('Rep_FnsRep_0')}
+			{t("Rep_FnsRep_0")}
 		</span>
 	</div>
 	
@@ -123,7 +124,7 @@
 >
 	<div class="w-100">
 		<span class="x-self-c x-cont-c with-info">
-			{t('Rep_FnsRep_1')}
+			{t("Rep_FnsRep_1")}
 		</span>
 	</div>
 
@@ -144,7 +145,7 @@
 <section class="w-100">
 	<div class=w-v100>
 		<label class="label-close" for="ReportFnsSelectedType">
-			{t('Rep_FnsRep_2')}
+			{t("Rep_FnsRep_2")}
 		</label>
 		<input
 			type="text"
@@ -152,7 +153,7 @@
 			id="ReportFnsSelectedType"
 			disabled={true}
 			bind:value={curType}
-			placeholder={t('Rep_FnsRep_3')}
+			placeholder={t("Rep_FnsRep_3")}
 		/>
 		<button
 			type="button"
@@ -160,7 +161,7 @@
 			disabled={false}
 			onclick={()=>(document.getElementById("reportsFnsAllTypes") as HTMLDialogElement)?.showModal()}
 		>
-			{t('Rep_FnsRep_4')}
+			{t("Rep_FnsRep_4")}
 		</button>
 	</div>
 </section>
@@ -168,7 +169,7 @@
 <section class="w-100">
 	<div class="w-v33">
 		<label class="label-close" for="ReportFnsYear">
-			{t('Rep_FnsRep_5')}
+			{t("Rep_FnsRep_5")}
 		</label>
 		<input
 			type="number"
@@ -182,7 +183,7 @@
 
 	<div class="w-v33">
 		<label class="label-close" for="ReportFnsSelectedQuat">
-			{t('Rep_FnsRep_6')}
+			{t("Rep_FnsRep_6")}
 		</label>
 		<select
 			id="ReportFnsSelectedQuat"
@@ -191,7 +192,7 @@
 			disabled={false}
 			class:input-error={selectedQuat==null}
 		>
-			<option value={null} disabled selected>{t('Rep_FnsRep_7')}</option>
+			<option value={null} disabled selected>{t("Rep_FnsRep_7")}</option>
 			{#each quats as quat}
 				<option value={quat}>
 					{quat}
@@ -202,15 +203,15 @@
 	</div>
 	<div class="w-v33">
 		<label class="label-close" for="taxOrgIdent">
-            {t('Rep_FnsRep_8')}
-            <span class="input-tool" data-input-tool="если вы уверены что не меняли место регистрации организации и в вашей налоговой не происходило слияний\разделений с момента регистрации вашей организации (ип), то это первые 4 цифры инн. В противном случае посмотрите этот код в сданной отчетности">?</span>
+            {t("Rep_FnsRep_8")}
+            <span class="input-tool" data-input-tool={t('Rep_FnsRep_12')}>?</span>
         </label>
         <input
             id="taxOrgIdent"
             type="text"
             bind:value={fnsCode.value}
             disabled={false}
-            placeholder={t('Rep_FnsRep_9')}
+            placeholder={t("Rep_FnsRep_9")}
             class="input-gr"
             class:input-error={!fnsCode.isValid}
         />
@@ -228,10 +229,10 @@
 			{#if isCmdMakeFnsReportFilesPushed}
 				<span class="loading-content">
 					<span class="loading-spinnet"></span>
-					{t('Rep_FnsRep_11')}
+					{t("Rep_FnsRep_11")}
 				</span>
 			{:else}
-				{t('Rep_FnsRep_10')}
+				{t("Rep_FnsRep_10")}
 			{/if}
 		</button>
 	</div>

@@ -391,4 +391,5 @@ impl HomeMchdPower {
 pub struct HomePowerInfo {
     pub code: &'static str,
     pub name: &'static str,
+	pub name_en: &'static str
 }

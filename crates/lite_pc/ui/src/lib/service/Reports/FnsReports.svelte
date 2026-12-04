@@ -195,7 +195,7 @@
 	<div class="w-v33">
 		<label class="label-close" for="taxOrgIdent">
             {t('Rep_FnsRep_7')}
-            <span class="input-tool" data-input-tool="если вы уверены что не меняли место регистрации организации и в вашей налоговой не происходило слияний\разделений с момента регистрации вашей организации (ип), то это первые 4 цифры инн. В противном случае посмотрите этот код в сданной отчетности">?</span>
+            <span class="input-tool" data-input-tool={t('Rep_FnsRep_12')}>?</span>
         </label>
         <input
             id="taxOrgIdent"

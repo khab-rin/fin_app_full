@@ -2,7 +2,7 @@
     import { save } from "@tauri-apps/plugin-dialog";
     import { writeFile } from "@tauri-apps/plugin-fs";
 	import {onMount} from 'svelte';
-
+	import {t} from "$lib/models/Lang";
     import {reportManager} from '$lib/models/Reports/ReportsManager.svelte'
 	import {ReportType} from '$lib/models/Reports/ReportValues';
 	import type {ReportStep} from '$lib/models/rustModels/ReportStep';
@@ -27,9 +27,9 @@
         try {
             xmlSavePushed = true;
             const docPath = await save({
-                title: "Сохранить файл",
+                title: t('Rep_SavFil_4'),
                 defaultPath: xmlName,
-                filters: [{name: "Документы xml", extensions: ["xml"]}]
+                filters: [{name: t('Rep_SavFil_5'), extensions: ["xml"]}]
             });
 
             if (docPath) {
@@ -57,9 +57,9 @@
         try {
             pdfSavePushed = true;
             const docPath = await save({
-                title: "Сохранить файл",
+                title: t('Rep_SavFil_6'),
                 defaultPath: pdfName,
-                filters: [{name: "Документы pdf", extensions: ["pdf"]}]
+                filters: [{name: t('Rep_SavFil_7'), extensions: ["pdf"]}]
             });
 
             if (docPath) {

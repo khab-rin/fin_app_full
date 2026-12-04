@@ -76,14 +76,14 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="surName">
-			{t('Aut_RegSte1_0')}
+			{t("Aut_RegSte1_0")}
 		</label>
         <input 
             id="surName" 
             type="text" 
             bind:value={currAuthStep.data.surName.value} 
             disabled={isPushedMakeDocs}
-            placeholder={t('Aut_RegSte1_1')}
+            placeholder={t("Aut_RegSte1_1")}
             class="input-gr"
             class:input-error={!currAuthStep.data.surName.isValid}
         />
@@ -92,13 +92,13 @@
 
 <div class="w-100">
     <div class="w-v100">
-        <label class="label-close" for="firstName">{t('Aut_RegSte1_2')}</label>
+        <label class="label-close" for="firstName">{t("Aut_RegSte1_2")}</label>
         <input 
             id="firstName" 
             type="text" 
             bind:value={currAuthStep.data.firstName.value} 
             disabled={isPushedMakeDocs}
-            placeholder={t('Aut_RegSte1_3')}
+            placeholder={t("Aut_RegSte1_3")}
             class="input-gr"
             class:input-error={!currAuthStep.data.firstName.isValid}
         />
@@ -107,13 +107,13 @@
 
 <div class="w-100">
     <div class="w-v100">
-        <label class="label-close" for="midName">{t('Aut_RegSte1_4')}</label>
+        <label class="label-close" for="midName">{t("Aut_RegSte1_4")}</label>
         <input 
             id="midName" 
             type="text" 
             bind:value={currAuthStep.data.midName.value} 
             disabled={isPushedMakeDocs}
-            placeholder={t('Aut_RegSte1_5')}
+            placeholder={t("Aut_RegSte1_5")}
             class="input-gr"
             class:input-error={!currAuthStep.data.midName.isValid}
         />
@@ -123,15 +123,15 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="persInn">
-			{t('Aut_RegSte1_6')}
-			<span class="input-tool" data-input-tool="Валидаця по алгоритму ФНС">?</span>
+			{t("Aut_RegSte1_6")}
+			<span class="input-tool" data-input-tool={t('Aut_RegSte1_25')}>?</span>
 		</label>
         <input 
             id="persInn" 
             type="text" 
             bind:value={currAuthStep.data.persInn.value} 
             disabled={isPushedMakeDocs}
-            placeholder={t('Aut_RegSte1_7')}
+            placeholder={t("Aut_RegSte1_7")}
             class="input-gr"
             class:input-error={!currAuthStep.data.persInn.isValid}
         />
@@ -141,15 +141,15 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="snils">
-			{t('Aut_RegSte1_8')}
-			<span class="input-tool" data-input-tool="Валидаця по алгоритму ФНС">?</span>
+			{t("Aut_RegSte1_8")}
+			<span class="input-tool" data-input-tool={t('Aut_RegSte1_26')}>?</span>
 		</label>
         <input 
             id="snils" 
             type="text" 
             bind:value={currAuthStep.data.snils.value} 
             disabled={isPushedMakeDocs}
-            placeholder={t('Aut_RegSte1_9')}
+            placeholder={t("Aut_RegSte1_9")}
             class="input-gr"
             class:input-error={!currAuthStep.data.snils.isValid}
         />
@@ -159,15 +159,15 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="compInn">
-			{t('Aut_RegSte1_10')}
-			<span class="input-tool" data-input-tool="Валидаця по алгоритму ФНС">?</span>
+			{t("Aut_RegSte1_10")}
+			<span class="input-tool" data-input-tool={t('Aut_RegSte1_27')}>?</span>
 		</label>
         <input 
             id="compInn" 
             type="text" 
             bind:value={currAuthStep.data.compInn.value} 
             disabled={isPushedMakeDocs}
-            placeholder={t('Aut_RegSte1_11')}
+            placeholder={t("Aut_RegSte1_11")}
             class="input-gr"
             class:input-error={!currAuthStep.data.compInn.isValid}
         />
@@ -177,15 +177,15 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="kpp">
-			<span class="input-tool" data-input-tool="Валидаця по алгоритму ФНС, [_, 0] для ИП">?</span>
-			{t('Aut_RegSte1_12')}
+			<span class="input-tool" data-input-tool={t('Aut_RegSte1_28')}>?</span>
+			{t("Aut_RegSte1_12")}
 		</label>
         <input 
             id="kpp" 
             type="text" 
             bind:value={currAuthStep.data.kpp.value} 
             disabled={isPushedMakeDocs}
-            placeholder={t('Aut_RegSte1_13')}
+            placeholder={t("Aut_RegSte1_13")}
             class="input-gr"
             class:input-error={!currAuthStep.data.kpp.isValid}
         />
@@ -194,7 +194,7 @@
 
 <div class="w-100">
     <div class="w-v100">
-        <label class="label-close" for="phone">{t('Aut_RegSte1_14')}</label>
+        <label class="label-close" for="phone">{t("Aut_RegSte1_14")}</label>
         <input 
             id="phone" 
             type="tel" 
@@ -209,13 +209,13 @@
 
 <div class="w-100">
     <div class="w-v100">
-        <label class="label-close" for="email">{t('Aut_RegSte1_15')}</label>
+        <label class="label-close" for="email">{t("Aut_RegSte1_15")}</label>
         <input 
             id="email" 
             type="email" 
             bind:value={currAuthStep.data.email.value} 
             disabled={isPushedMakeDocs}
-            placeholder={t('Aut_RegSte1_16')}
+            placeholder={t("Aut_RegSte1_16")}
             class="input-gr"
             class:input-error={!currAuthStep.data.email.isValid}
         />
@@ -225,15 +225,15 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="password">
-			{t('Aut_RegSte1_17')}
-			<span class="input-tool" data-input-tool="Минимум 8 любым символов">?</span>
+			{t("Aut_RegSte1_17")}
+			<span class="input-tool" data-input-tool={t('Aut_RegSte1_29')}>?</span>
 		</label>
         <input 
             id="password" 
             type="password" 
             bind:value={currAuthStep.data.password.value} 
             disabled={isPushedMakeDocs}
-            placeholder={t('Aut_RegSte1_18')}
+            placeholder={t("Aut_RegSte1_18")}
             class="input-gr"
             class:input-error={!currAuthStep.data.password.isValid}
         />
@@ -243,15 +243,15 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="passwordRepeat">
-			{t('Aut_RegSte1_19')}
-			<span class="input-tool" data-input-tool="Совпадение с предыдущим вводом">?</span>
+			{t("Aut_RegSte1_19")}
+			<span class="input-tool" data-input-tool={t('Aut_RegSte1_30')}>?</span>
 		</label>
         <input 
             id="passwordRepeat" 
             type="password" 
             bind:value={passwordRepeat} 
             disabled={isPushedMakeDocs}
-            placeholder={t('Aut_RegSte1_20')}
+            placeholder={t("Aut_RegSte1_20")}
             class="input-gr"
             class:input-error={currAuthStep.data.password.value !== passwordRepeat && passwordRepeat !== ""}
         />
@@ -270,10 +270,10 @@
 			{#if isPushedMakeDocs}
 				<span class="loading-content">
 					<span class="loading-spinner"></span>
-					{t('Aut_RegSte1_22')}
+					{t("Aut_RegSte1_22")}
 				</span>
 			{:else}
-				{t('Aut_RegSte1_21')}
+				{t("Aut_RegSte1_21")}
 			{/if}
 		</button>
 	</div>
@@ -289,7 +289,7 @@
 			class="but-gr"
 		>
 			<span class="t-cut">
-				{t('Aut_RegSte1_23')}
+				{t("Aut_RegSte1_23")}
 			</span>
 			
 		</button>
@@ -304,7 +304,7 @@
 			class="but-gr"
 		>	
 			<span class="t-cut">
-				{t('Aut_RegSte1_24')}
+				{t("Aut_RegSte1_24")}
 			</span>
 		</button>
 	</div>

@@ -7,8 +7,7 @@
 
     import type {AuthStep} from "$lib/models/rustModels/AuthStep";
     import { AuthStepType } from "$lib/models/Auth/AuthValues";
-
-import {t} from '$lib/models/Lang';
+	import {t} from "$lib/models/Lang";
 
 
     let isSaved = $state({
@@ -42,9 +41,9 @@ import {t} from '$lib/models/Lang';
 
         try {
             const path = await save({
-                title: "Сохранить файл",
+                title: t('Aut_RegSte1Suc_4'),
                 defaultPath: fileNames[fileType],
-                filters: [{name: "Документы", extensions: [fileType]}]
+                filters: [{name: t('Aut_RegSte1Suc_5'), extensions: [fileType]}]
 
             });
             if (path) {

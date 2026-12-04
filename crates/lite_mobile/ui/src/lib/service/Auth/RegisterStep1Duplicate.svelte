@@ -35,51 +35,51 @@
 </script>
 
 <div class="info-section">
-    <h3>{t('Aut_RegSte1Dup_0')}</h3>
+    <h3>{t("Aut_RegSte1Dup_0")}</h3>
     
     <dl class="info-list">
         <div class="info-row">
-            <dt>Фамилия</dt>
+            <dt>{t('Aut_RegSte1Dup_1')}</dt>
             <dd>{surName || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>Имя</dt>
+            <dt>{t('Aut_RegSte1Dup_2')}</dt>
             <dd>{firstName || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>Отчество</dt>
+            <dt>{t('Aut_RegSte1Dup_3')}</dt>
             <dd>{midName || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>ИНН физлица</dt>
+            <dt>{t('Aut_RegSte1Dup_4')}</dt>
             <dd>{persInn || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>СНИЛС</dt>
+            <dt>{t('Aut_RegSte1Dup_5')}</dt>
             <dd>{snils || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>ИНН организации</dt>
+            <dt>{t('Aut_RegSte1Dup_6')}</dt>
             <dd>{compInn || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>КПП</dt>
+            <dt>{t('Aut_RegSte1Dup_7')}</dt>
             <dd>{kpp || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>Телефон</dt>
+            <dt>{t('Aut_RegSte1Dup_8')}</dt>
             <dd>{phone || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>Email</dt>
+            <dt>{t('Aut_RegSte1Dup_9')}</dt>
             <dd>{email || "—"}</dd>
         </div>
     </dl>

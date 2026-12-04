@@ -2,6 +2,7 @@
 	import { reportManager } from '$lib/models/Reports/ReportsManager.svelte';
 	import type { ReportStep } from '$lib/models/rustModels/ReportStep';
 	import {invoke} from '@tauri-apps/api/core';
+	import {t} from "$lib/models/Lang";
 
 	function goToFnsReports() {
 		const nextStep: ReportStep = {FnsReports: {text: 'FnsReports'}};

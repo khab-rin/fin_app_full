@@ -5,6 +5,7 @@
     import type {HomeMchdPower} from '$lib/models/rustModels/HomeMchdPower';
     import {MchdStepType} from '$lib/models/Mchd/MchdValues';
 	import type { MchdStep } from '$lib/models/rustModels/MchdStep';
+	import {pageManager} from "$lib/models/MainManager/MainManager.svelte";
 
     let homePowers:HomeMchdPower[] = [];
     let fnsPowers:HomeMchdPower[] = [];
@@ -37,7 +38,11 @@
 			{#await currentMchdStep.get_power_info(power)}
 				{t('Mch_ShoPow_1')}
 			{:then info} 
-				{info?.code} - {info?.name}
+				{#if pageManager.lang === 'Ru'} 
+					{info?.code} - {info?.name}
+				{:else}
+					{info?.code} - {info?.name_en}
+				{/if}
 			{:catch error}
 				{t('Mch_ShoPow_2')}
 			{/await}
@@ -59,7 +64,11 @@
 			{#await currentMchdStep.get_power_info(power)}
 				{t('Mch_ShoPow_4')}
 			{:then info} 
-				{info?.code} - {info?.name}
+				{#if pageManager.lang === 'Ru'} 
+					{info?.code} - {info?.name}
+				{:else}
+					{info?.code} - {info?.name_en}
+				{/if}
 			{:catch error}
 				{t('Mch_ShoPow_5')}
 			{/await}
@@ -81,7 +90,11 @@
 			{#await currentMchdStep.get_power_info(power)}
 				{t('Mch_ShoPow_7')}
 			{:then info} 
-				{info?.code} - {info?.name}
+				{#if pageManager.lang === 'Ru'} 
+					{info?.code} - {info?.name}
+				{:else}
+					{info?.code} - {info?.name_en}
+				{/if}
 			{:catch error}
 				{t('Mch_ShoPow_8')}
 			{/await}

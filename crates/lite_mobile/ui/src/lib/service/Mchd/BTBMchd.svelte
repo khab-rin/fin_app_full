@@ -7,6 +7,7 @@
     import type { HomeMchdPower } from "$lib/models/rustModels/HomeMchdPower";
     import type {MchdStep} from "$lib/models/rustModels/MchdStep";
     import type {MchdType} from "$lib/models/rustModels/MchdType";
+	import {pageManager} from "$lib/models/MainManager/MainManager.svelte";
 
 
     let selectedPowers = new SvelteSet<HomeMchdPower>();
@@ -602,7 +603,11 @@
 						{#await currentMchdStep.get_power_info(power)}
 							{t('Mch_BTBMch_54')}
 						{:then info} 
-							{info?.code} - {info?.name}
+							{#if pageManager.lang === 'Ru'} 
+								{info?.code} - {info?.name}
+							{:else}
+								{info?.code} - {info?.name_en}
+							{/if}
 						{:catch error}
 							{t('Mch_BTBMch_55')} {error}
 						{/await}
