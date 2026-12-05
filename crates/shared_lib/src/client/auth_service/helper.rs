@@ -104,7 +104,7 @@ pub async fn get_comp_name(
 		None => return Ok(failed_res)
 	};
 
-	Ok(format!("Компания - {}, пользователь - {}", comp_name, name))
+	Ok(format!("Company - {}, user - {}", comp_name, name))
 
 }
 

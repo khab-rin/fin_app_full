@@ -168,6 +168,21 @@
 
 <section class="w-100">
 	<div class="w-v33">
+		<label class="label-close" for="taxOrgIdent">
+            {t("Rep_FnsRep_8")}
+            <span class="input-tool" data-input-tool={t('Rep_FnsRep_12')}>?</span>
+        </label>
+        <input
+            id="taxOrgIdent"
+            type="text"
+            bind:value={fnsCode.value}
+            disabled={false}
+            placeholder={t("Rep_FnsRep_9")}
+            class="input-gr"
+            class:input-error={!fnsCode.isValid}
+        />
+	</div>
+	<div class="w-v33">
 		<label class="label-close" for="ReportFnsYear">
 			{t("Rep_FnsRep_5")}
 		</label>
@@ -201,21 +216,7 @@
 		
 		</select>
 	</div>
-	<div class="w-v33">
-		<label class="label-close" for="taxOrgIdent">
-            {t("Rep_FnsRep_8")}
-            <span class="input-tool" data-input-tool={t('Rep_FnsRep_12')}>?</span>
-        </label>
-        <input
-            id="taxOrgIdent"
-            type="text"
-            bind:value={fnsCode.value}
-            disabled={false}
-            placeholder={t("Rep_FnsRep_9")}
-            class="input-gr"
-            class:input-error={!fnsCode.isValid}
-        />
-	</div>
+	
 </section>
 
 <section class="w-100">

@@ -2,18 +2,23 @@
 	import {invoke} from '@tauri-apps/api/core'
 	import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 	import { dbStep } from '$lib/models/DataBase/DbManager.svelte';
+	import {pageManager} from "$lib/models/MainManager/MainManager.svelte";
+	import {t} from "$lib/models/Lang";
+
 	import type {DatabaseStep} from '$lib/models/rustModels/DatabaseStep';
 	import type {ProgressBar} from '$lib/models/rustModels/ProgressBar';
-	import {t} from "$lib/models/Lang";
+	
 
 	let isFullSyncPushed = $state(false);
 	let syncLabel = $state('Подготовка к синхронизации..');
+	let syncLableEn = $state("Preparing for synchronization...")
 	let syncPercent = $state(0);
 
 	async function syncDataBase() {
 		if (isFullSyncPushed) {return;}
 		isFullSyncPushed = true;
 		syncLabel = 'Подготовка к синхронизации..';
+		syncLableEn = "Preparing for synchronization...";
 		syncPercent = 0;
 
 		let unlisten: UnlistenFn | undefined;
@@ -21,6 +26,7 @@
 		try {
 			unlisten = await listen<ProgressBar>('db_sync_progress', (event) => {
 				syncLabel = event.payload.label;
+				syncLableEn = event.payload.label_en;
 				syncPercent = event.payload.percent;
 			})
 
@@ -66,7 +72,12 @@
 {#if isFullSyncPushed}
 	<div class="sync-progress">
 		<div class="sync-progress-info">
-			<span>{syncLabel}</span>
+			{#if pageManager.lang === "Ru"}
+				<span>{syncLabel}</span>
+			{:else}
+				<span>{syncLableEn}</span>
+			{/if}
+			
 			<span>{syncPercent}%</span>
 		</div>
 

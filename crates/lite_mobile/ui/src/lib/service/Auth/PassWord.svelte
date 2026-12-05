@@ -2,7 +2,8 @@
     import { invoke } from "@tauri-apps/api/core";
     import { currAuthStep } from "$lib/models/Auth/AuthStep.svelte";
     import type { AuthStep } from '$lib/models/rustModels/AuthStep';
-    import type {PasswordDataClientShort} from "$lib/models/rustModels/PasswordDataClientShort"
+    import type {PasswordDataClientShort} from "$lib/models/rustModels/PasswordDataClientShort";
+	import {pageManager} from "$lib/models/MainManager/MainManager.svelte";
 	import {t} from "$lib/models/Lang";
 
 	
@@ -32,6 +33,7 @@
             let nextStep = await invoke<AuthStep>('cmd_session_by_password', {
                 data: sendData
             });
+			pageManager.compName = await invoke<string>("cmd_get_comp_name", {});
             isPushed = false;
             currAuthStep.step = nextStep;
 

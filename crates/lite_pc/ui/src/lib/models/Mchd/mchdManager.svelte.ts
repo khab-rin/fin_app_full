@@ -127,7 +127,7 @@ class MchdManager {
 				this.data.taxOrgIdent.asyncSet("1655"),
 
 				this.data.managerTitle.asyncSet("Директор"),
-				this.data.managerSurName.asyncSet("Руководитель"),
+				this.data.managerSurName.asyncSet("Manager"),
 				this.data.managerFirstName.asyncSet("Иван"),
 				this.data.managerMidName.asyncSet("Иванович"),
 				this.data.managerBirthDay.asyncSet("01.01.2000"),
@@ -135,7 +135,7 @@ class MchdManager {
 				this.data.managerInn.asyncSet("161101510882"),
 				this.data.managerIsCitizen.asyncSet("1"),
 
-				this.data.userSurName.asyncSet("Сотрудник"),
+				this.data.userSurName.asyncSet("Employee"),
 				this.data.userFirstName.asyncSet("Петр"),
 				this.data.userMidName.asyncSet("Петрович"),
 				this.data.userBirthDay.asyncSet("01.01.2000"),

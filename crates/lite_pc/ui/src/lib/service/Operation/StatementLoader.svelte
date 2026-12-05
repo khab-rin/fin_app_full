@@ -8,6 +8,7 @@
     import type {RasBicAcc} from '$lib/models/rustModels/RasBicAcc';
 	import { operStep } from '$lib/models/Operation/OperationManager.svelte';
 	import {t} from '$lib/models/Lang';
+	import { pageManager } from '$lib/models/MainManager/MainManager.svelte';
 
     let path = $state('');
     let selectedBankAcc = $state<RasBicAcc | null>(null);
@@ -32,9 +33,17 @@
 	
 	function bankAccStr(bankAcc: RasBicAcc | null) {
 		if (bankAcc == null) {
-			return "Счет не выбран"
+			if (pageManager.lang === "Ru") {
+				return "Счет не выбран"
+			} else {
+				return "Acc not selected"
+			} 
 		} else {
-			return `бик ${bankAcc.bic}, счет ${bankAcc.ras_acc}`
+			if (pageManager.lang === "Ru") {
+				return `бик ${bankAcc.bic}, счет ${bankAcc.ras_acc}`
+			} else {
+				return `bic ${bankAcc.bic}, Acc num ${bankAcc.ras_acc}`
+			}
 		}
 	}
 

@@ -136,7 +136,7 @@ class SvelteAuthStep {
 	async loadUser1() {
 		try {
 			await Promise.all([
-				this.data.surName.asyncSet("Руководитель"),
+				this.data.surName.asyncSet("Manager"),
 				this.data.firstName.asyncSet("Иван"),
 				this.data.midName.asyncSet("Иванович"),
 				this.data.persInn.asyncSet("161101510882"),
@@ -156,7 +156,7 @@ class SvelteAuthStep {
 	async loadUser2() {
 		try {
 			await Promise.all([
-				this.data.surName.asyncSet("Сотрудник"),
+				this.data.surName.asyncSet("Employee"),
 				this.data.firstName.asyncSet("Петр"),
 				this.data.midName.asyncSet("Петрович"),
 				this.data.persInn.asyncSet("161101511050"),

@@ -26,39 +26,39 @@ pub async fn cmd_sync_data_base(
 		}
 	}
 
-	let emit_progress = |label: &'static str, percent: u8| {
-		let _ = state.app_handle.emit("db_sync_progress", ProgressBar {label, percent});
+	let emit_progress = |label: &'static str, label_en: &'static str, percent: u8| {
+		let _ = state.app_handle.emit("db_sync_progress", ProgressBar {label, label_en, percent});
 	};
 
-	emit_progress("Синхронизация контрагентов...", 0);
+	emit_progress("Синхронизация контрагентов...", "Syncing counterparties...", 0);
 
 	if let Err(err) = sync_all_companys(&state).await {
-		err.process_err(err, None);
+		err.process_err(err,None);
 		return Ok(DatabaseStep::from_err(&err));
 	}
 
-	emit_progress("Синхронизация физ. лиц...", 25);
+	emit_progress("Синхронизация физ. лиц...", "Syncing individuals...", 25);
 
 	if let Err(err) = sync_all_persons(&state).await {
-		err.process_err(err, None);
+		err.process_err(err,None);
 		return Ok(DatabaseStep::from_err(&err));
 	}
 
-	emit_progress("Синхронизация договоров...", 50);
+	emit_progress("Синхронизация договоров...", "Syncing contracts...", 50);
 
 	if let Err(err) = sync_all_contracts(&state).await {
-		err.process_err(err, None);
+		err.process_err(err,None);
 		return Ok(DatabaseStep::from_err(&err));
 	}
 
-	emit_progress("Синхронизация операций...", 75);
+	emit_progress("Синхронизация операций...", "Syncing operations...", 75);
 
 	if let Err(err) = sync_all_operations(&state).await {
-		err.process_err(err, None);
+		err.process_err(err,None);
 		return Ok(DatabaseStep::from_err(&err));
 	}
 
-	emit_progress("Синхронизация завершена", 100);
+	emit_progress("Синхронизация завершена", "Sync completed", 100);
 
 	Ok(DatabaseStep::Loading { text: DatabaseInfo::SqlSyncSuccess  })
 }

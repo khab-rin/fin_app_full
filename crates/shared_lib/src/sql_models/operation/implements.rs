@@ -4,7 +4,7 @@ use crate::{Status, make_enum_frozen};
 use crate::static_data::null_elems::NULLS;
 use crate::sql_models::operation::macros::ParseFromStrMapValue;
 use crate::primitives::frozen::text::{BoxUuid, Date, DocNum, RubF, TextInfo};
-use crate::sql_models::operation::account::Account;
+use crate::sql_models::operation::account::{AccInfo, Account};
 use crate::sql_models::company::implements::Company;
 use crate::sql_models::contracts::implements::{Contract, NewContrData};
 use crate::sql_models::operation::service::{
@@ -229,5 +229,6 @@ pub struct OperationTSTS {
     account: Account,
     oper_step: OperationStep,
     oper_inf: OperationInfo,
-    new_contract_data: NewContrData
+    new_contract_data: NewContrData,
+	acc_info: AccInfo
 }

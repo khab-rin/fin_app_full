@@ -1,7 +1,6 @@
 use serde::{Deserialize, Serialize};
 use strum::{AsRefStr, Display, EnumString};
 
-
 #[derive(
     Debug,
     Clone,
@@ -358,89 +357,352 @@ pub enum Account {
 }
 
 impl Account {
-    pub fn info(self) -> String {
+    pub fn info(self) -> AccInfo {
 		match self {
 			// Раздел I. Внеоборотные активы
-			Account::PPE => format!("счет {} - {}", "01", "Основные средства"),
-			Account::Depreciation => format!("счет {} - {}", "02", "Амортизация основных средств"),
-			Account::InvestmentProperty => format!("счет {} - {}", "03", "Доходные вложения в материальные ценности"),
-			Account::Intangibles => format!("счет {} - {}", "04", "Нематериальные активы"),
-			Account::IntangAmort => format!("счет {} - {}", "05", "Амортизация нематериальных активов"),
-			Account::RnD => format!("счет {} - {}", "06", "Расходы на научно-исследовательские, опытно-конструкторские и технологические работы"),
-			Account::InstallEquipment => format!("счет {} - {}", "07", "Оборудование к установке"),
-			Account::CAPEX => format!("счет {} - {}", "08", "Вложения во внеоборотные активы"),
-			Account::TaxAssets => format!("счет {} - {}", "09", "Отложенные налоговые активы"),
+			Account::PPE => AccInfo {
+				num: 1,
+				ru: "Основные средства",
+				en: "Property, plant and equipment",
+			},
+			Account::Depreciation => AccInfo {
+				num: 2,
+				ru: "Амортизация основных средств",
+				en: "Depreciation of property, plant and equipment",
+			},
+			Account::InvestmentProperty => AccInfo {
+				num: 3,
+				ru: "Доходные вложения в материальные ценности",
+				en: "Investment property",
+			},
+			Account::Intangibles => AccInfo {
+				num: 4,
+				ru: "Нематериальные активы",
+				en: "Intangible assets",
+			},
+			Account::IntangAmort => AccInfo {
+				num: 5,
+				ru: "Амортизация нематериальных активов",
+				en: "Amortization of intangible assets",
+			},
+			Account::RnD => AccInfo {
+				num: 6,
+				ru: "Расходы на научно-исследовательские, опытно-конструкторские и технологические работы",
+				en: "Research and development expenses",
+			},
+			Account::InstallEquipment => AccInfo {
+				num: 7,
+				ru: "Оборудование к установке",
+				en: "Equipment for installation",
+			},
+			Account::CAPEX => AccInfo {
+				num: 8,
+				ru: "Вложения во внеоборотные активы",
+				en: "Investments in non-current assets",
+			},
+			Account::TaxAssets => AccInfo {
+				num: 9,
+				ru: "Отложенные налоговые активы",
+				en: "Deferred tax assets",
+			},
 
 			// Раздел II. Производственные запасы
-			Account::Materials => format!("счет {} - {}", "10", "Материалы"),
-			Account::Animals => format!("счет {} - {}", "11", "Животные на выращивании и откорме"),
-			Account::InventoryReserve => format!("счет {} - {}", "14", "Резервы под снижение стоимости материальных ценностей"),
-			Account::MaterialPurchases => format!("счет {} - {}", "15", "Заготовление и приобретение материальных ценностей"),
-			Account::MaterialVariances => format!("счет {} - {}", "16", "Отклонение в стоимости материальных ценностей"),
-			Account::InputVAT => format!("счет {} - {}", "19", "Налог на добавленную стоимость по приобретенным ценностям"),
-
+			Account::Materials => AccInfo {
+				num: 10,
+				ru: "Материалы",
+				en: "Raw materials and supplies",
+			},
+			Account::Animals => AccInfo {
+				num: 11,
+				ru: "Животные на выращивании и откорме",
+				en: "Animals in growing and fattening",
+			},
+			Account::InventoryReserve => AccInfo {
+				num: 14,
+				ru: "Резервы под снижение стоимости материальных ценностей",
+				en: "Allowance for inventory write-down",
+			},
+			Account::MaterialPurchases => AccInfo {
+				num: 15,
+				ru: "Заготовление и приобретение материальных ценностей",
+				en: "Procurement and acquisition of materials",
+			},
+			Account::MaterialVariances => AccInfo {
+				num: 16,
+				ru: "Отклонение в стоимости материальных ценностей",
+				en: "Material cost variances",
+			},
+			Account::InputVAT => AccInfo {
+				num: 19,
+				ru: "Налог на добавленную стоимость по приобретенным ценностям",
+				en: "Input VAT on acquired assets",
+			},
 			// Раздел III. Затраты на производство
-			Account::MainProduction => format!("счет {} - {}", "20", "Основное производство"),
-			Account::SemiFinished => format!("счет {} - {}", "21", "Полуфабрикаты собственного производства"),
-			Account::SupportServices => format!("счет {} - {}", "23", "Вспомогательные производства"),
-			Account::FactoryOverhead => format!("счет {} - {}", "25", "Общепроизводственные расходы"),
-			Account::GeneralOverhead => format!("счет {} - {}", "26", "Общехозяйственные расходы"),
-			Account::ProductionDefects => format!("счет {} - {}", "28", "Брак в производстве"),
-			Account::SocialFacilities => format!("счет {} - {}", "29", "Обслуживающие производства и хозяйства"),
-
+			Account::MainProduction => AccInfo {
+				num: 20,
+				ru: "Основное производство",
+				en: "Main production (Work in progress)",
+			},
+			Account::SemiFinished => AccInfo {
+				num: 21,
+				ru: "Полуфабрикаты собственного производства",
+				en: "Semi-finished goods of own production",
+			},
+			Account::SupportServices => AccInfo {
+				num: 23,
+				ru: "Вспомогательные производства",
+				en: "Auxiliary production",
+			},
+			Account::FactoryOverhead => AccInfo {
+				num: 25,
+				ru: "Общепроизводственные расходы",
+				en: "Manufacturing overhead",
+			},
+			Account::GeneralOverhead => AccInfo {
+				num: 26,
+				ru: "Общехозяйственные расходы",
+				en: "General and administrative expenses",
+			},
+			Account::ProductionDefects => AccInfo {
+				num: 28,
+				ru: "Брак в производстве",
+				en: "Spoilage and defects in production",
+			},
+			Account::SocialFacilities => AccInfo {
+				num: 29,
+				ru: "Обслуживающие производства и хозяйства",
+				en: "Service industries and facilities",
+			},
 			// Раздел IV. Готовая продукция и товары
-			Account::Products => format!("счет {} - {}", "40", "Выпуск продукции (работ, услуг)"),
-			Account::Goods => format!("счет {} - {}", "41", "Товары"),
-			Account::TradingMargin => format!("счет {} - {}", "42", "Торговая наценка"),
-			Account::FinishedGoods => format!("счет {} - {}", "43", "Готовая продукция"),
-			Account::SellingExpenses => format!("счет {} - {}", "44", "Расходы на продажу"),
-			Account::ShippedGoods => format!("счет {} - {}", "45", "Товары отгруженные"),
-			Account::CompletedContractStages => format!("счет {} - {}", "46", "Выполненные этапы по незавершенным работам"),
+			Account::Products => AccInfo {
+				num: 40,
+				ru: "Выпуск продукции (работ, услуг)",
+				en: "Output of products (works, services)",
+			},
+			Account::Goods => AccInfo {
+				num: 41,
+				ru: "Товары",
+				en: "Goods for resale",
+			},
+			Account::TradingMargin => AccInfo {
+				num: 42,
+				ru: "Торговая наценка",
+				en: "Trade margin",
+			},
+			Account::FinishedGoods => AccInfo {
+				num: 43,
+				ru: "Готовая продукция",
+				en: "Finished goods",
+			},
+			Account::SellingExpenses => AccInfo {
+				num: 44,
+				ru: "Расходы на продажу",
+				en: "Selling expenses",
+			},
+			Account::ShippedGoods => AccInfo {
+				num: 45,
+				ru: "Товары отгруженные",
+				en: "Goods shipped",
+			},
+			Account::CompletedContractStages => AccInfo {
+				num: 46,
+				ru: "Выполненные этапы по незавершенным работам",
+				en: "Completed stages of work in progress",
+			},
 
 			// Раздел V. Денежные средства
-			Account::Cash => format!("счет {} - {}", "50", "Касса"),
-			Account::CashInHand => format!("счет {} - {}", "50.01", "Касса организации"),
-			Account::OperatingCash => format!("счет {} - {}", "50.02", "Операционная касса"),
-			Account::MonetaryDocuments => format!("счет {} - {}", "50.03", "Денежные документы"),
-			Account::BankAcc => format!("счет {} - {}", "51", "Расчетные счета"),
-			Account::ForBankAcc => format!("счет {} - {}", "52", "Валютные счета"),
-			Account::SpecBankAcc => format!("счет {} - {}", "55", "Специальные счета в банках"),
-			Account::TransfersInTransit => format!("счет {} - {}", "57", "Переводы в пути"),
-			Account::FinancialInvestments => format!("счет {} - {}", "58", "Финансовые вложения"),
-			Account::InvestmentReserve => format!("счет {} - {}", "59", "Резервы под обесценение финансовых вложений"),
+			Account::Cash => AccInfo {
+				num: 50,
+				ru: "Касса",
+				en: "Cash on hand",
+			},
+			Account::CashInHand => AccInfo {
+				num: 50,
+				ru: "Касса организации",
+				en: "Company cash desk",
+			},
+			Account::OperatingCash => AccInfo {
+				num: 50,
+				ru: "Операционная касса",
+				en: "Operating cash desk",
+			},
+			Account::MonetaryDocuments => AccInfo {
+				num: 50,
+				ru: "Денежные документы",
+				en: "Monetary documents",
+			},
+			Account::BankAcc => AccInfo {
+				num: 51,
+				ru: "Расчетные счета",
+				en: "Settlement bank accounts",
+			},
+			Account::ForBankAcc => AccInfo {
+				num: 52,
+				ru: "Валютные счета",
+				en: "Foreign currency accounts",
+			},
+			Account::SpecBankAcc => AccInfo {
+				num: 55,
+				ru: "Специальные счета в банках",
+				en: "Special bank accounts",
+			},
+			Account::TransfersInTransit => AccInfo {
+				num: 57,
+				ru: "Переводы в пути",
+				en: "Transfers in transit",
+			},
+			Account::FinancialInvestments => AccInfo {
+				num: 58,
+				ru: "Финансовые вложения",
+				en: "Financial investments",
+			},
+			Account::InvestmentReserve => AccInfo {
+				num: 59,
+				ru: "Резервы под обесценение финансовых вложений",
+				en: "Allowance for impairment of financial investments",
+			},
 
 			// Раздел VI. Расчеты
-			Account::Vendors => format!("счет {} - {}", "60", "Расчеты с поставщиками и подрядчиками"),
-			Account::Customers => format!("счет {} - {}", "62", "Расчеты с покупателями и заказчиками"),
-			Account::BadDebtReserve => format!("счет {} - {}", "63", "Резервы по сомнительным долгам"),
-			Account::ShortLoans => format!("счет {} - {}", "66", "Расчеты по краткосрочным кредитам и займам"),
-			Account::LongLoans => format!("счет {} - {}", "67", "Расчеты по долгосрочным кредитам и займам"),
-			Account::Taxes => format!("счет {} - {}", "68", "Расчеты по налогам и сборам"),
-			Account::Social => format!("счет {} - {}", "69", "Расчеты по социальному страхованию и обеспечению"),
-			Account::Payroll => format!("счет {} - {}", "70", "Расчеты с персоналом по оплате труда"),
-			Account::Advances => format!("счет {} - {}", "71", "Расчеты с подотчетными лицами"),
-			Account::OtherPayrollTransactions => format!("счет {} - {}", "73", "Расчеты с персоналом по прочим операциям"),
-			Account::OwnerSettlements => format!("счет {} - {}", "75", "Расчеты с учредителями"),
-			Account::OtherPayables => format!("счет {} - {}", "76", "Расчеты с разными дебиторами и кредиторами"),
-			Account::DeferredTaxLiabilities => format!("счет {} - {}", "77", "Отложенные налоговые обязательства"),
-			Account::InternalSettlements => format!("счет {} - {}", "79", "Внутрихозяйственные расчеты"),
-
+			Account::Vendors => AccInfo {
+				num: 60,
+				ru: "Расчеты с поставщиками и подрядчиками",
+				en: "Settlements with suppliers and contractors",
+			},
+			Account::Customers => AccInfo {
+				num: 62,
+				ru: "Расчеты с покупателями и заказчиками",
+				en: "Settlements with buyers and customers",
+			},
+			Account::BadDebtReserve => AccInfo {
+				num: 63,
+				ru: "Резервы по сомнительным долгам",
+				en: "Allowance for doubtful debts",
+			},
+			Account::ShortLoans => AccInfo {
+				num: 66,
+				ru: "Расчеты по краткосрочным кредитам и займам",
+				en: "Short-term loans and borrowings",
+			},
+			Account::LongLoans => AccInfo {
+				num: 67,
+				ru: "Расчеты по долгосрочным кредитам и займам",
+				en: "Long-term loans and borrowings",
+			},
+			Account::Taxes => AccInfo {
+				num: 68,
+				ru: "Расчеты по налогам и сборам",
+				en: "Taxes and levies payable",
+			},
+			Account::Social => AccInfo {
+				num: 69,
+				ru: "Расчеты по социальному страхованию и обеспечению",
+				en: "Social insurance and security settlements",
+			},
+			Account::Payroll => AccInfo {
+				num: 70,
+				ru: "Расчеты с персоналом по оплате труда",
+				en: "Payroll settlements with employees",
+			},
+			Account::Advances => AccInfo {
+				num: 71,
+				ru: "Расчеты с подотчетными лицами",
+				en: "Settlements with accountable persons",
+			},
+			Account::OtherPayrollTransactions => AccInfo {
+				num: 73,
+				ru: "Расчеты с персоналом по прочим операциям",
+				en: "Settlements with personnel on other operations",
+			},
+			Account::OwnerSettlements => AccInfo {
+				num: 75,
+				ru: "Расчеты с учредителями",
+				en: "Settlements with founders (owners)",
+			},
+			Account::OtherPayables => AccInfo {
+				num: 76,
+				ru: "Расчеты с разными дебиторами и кредиторами",
+				en: "Settlements with sundry debtors and creditors",
+			},
+			Account::DeferredTaxLiabilities => AccInfo {
+				num: 77,
+				ru: "Отложенные налоговые обязательства",
+				en: "Deferred tax liabilities",
+			},
+			Account::InternalSettlements => AccInfo {
+				num: 79,
+				ru: "Внутрихозяйственные расчеты",
+				en: "Intra-company settlements",
+			},
 			// Раздел VII. Капитал
-			Account::EquityCapital => format!("счет {} - {}", "80", "Уставный капитал"),
-			Account::TreasuryStock => format!("счет {} - {}", "81", "Собственные доли (акции)"),
-			Account::ReserveCapital => format!("счет {} - {}", "82", "Резервный капитал"),
-			Account::AdditionalCapital => format!("счет {} - {}", "83", "Добавочный капитал"),
-			Account::RetainedProfit => format!("счет {} - {}", "84", "Нераспределенная прибыль (непокрытый убыток)"),
-			Account::TargetedFinancing => format!("счет {} - {}", "86", "Целевое финансирование"),
+						// Раздел VII. Капитал
+			Account::EquityCapital => AccInfo {
+				num: 80,
+				ru: "Уставный капитал",
+				en: "Authorized (share) capital",
+			},
+			Account::TreasuryStock => AccInfo {
+				num: 81,
+				ru: "Собственные доли (акции)",
+				en: "Treasury shares (own equity interests)",
+			},
+			Account::ReserveCapital => AccInfo {
+				num: 82,
+				ru: "Резервный капитал",
+				en: "Reserve capital",
+			},
+			Account::AdditionalCapital => AccInfo {
+				num: 83,
+				ru: "Добавочный капитал",
+				en: "Additional paid-in capital",
+			},
+			Account::RetainedProfit => AccInfo {
+				num: 84,
+				ru: "Нераспределенная прибыль (непокрытый убыток)",
+				en: "Retained earnings (accumulated loss)",
+			},
+			Account::TargetedFinancing => AccInfo {
+				num: 86,
+				ru: "Целевое финансирование",
+				en: "Targeted financing",
+			},
 
 			// Раздел VIII. Финансовые результаты
-			Account::Revenue => format!("счет {} - {}", "90", "Продажи"),
-			Account::OtherIncome => format!("счет {} - {}", "91", "Прочие доходы и расходы"),
-			Account::ShortagesAndLosses => format!("счет {} - {}", "94", "Недостачи и потери от порчи ценностей"),
-			Account::Provisions => format!("счет {} - {}", "96", "Резервы предстоящих расходов"),
-			Account::DeferredExpenses => format!("счет {} - {}", "97", "Расходы будущих периодов"),
-			Account::DeferredIncome => format!("счет {} - {}", "98", "Доходы будущих периодов"),
-			Account::FinancialResults => format!("счет {} - {}", "99", "Прибыли и убытки"),
+						// Раздел VIII. Финансовые результаты
+			Account::Revenue => AccInfo {
+				num: 90,
+				ru: "Продажи",
+				en: "Sales (Revenue)",
+			},
+			Account::OtherIncome => AccInfo {
+				num: 91,
+				ru: "Прочие доходы и расходы",
+				en: "Other income and expenses",
+			},
+			Account::ShortagesAndLosses => AccInfo {
+				num: 94,
+				ru: "Недостачи и потери от порчи ценностей",
+				en: "Shortages and losses from damage to valuables",
+			},
+			Account::Provisions => AccInfo {
+				num: 96,
+				ru: "Резервы предстоящих расходов",
+				en: "Provisions for future expenses",
+			},
+			Account::DeferredExpenses => AccInfo {
+				num: 97,
+				ru: "Расходы будущих периодов",
+				en: "Deferred expenses (Prepaid expenses)",
+			},
+			Account::DeferredIncome => AccInfo {
+				num: 98,
+				ru: "Доходы будущих периодов",
+				en: "Deferred income (Unearned revenue)",
+			},
+			Account::FinancialResults => AccInfo {
+				num: 99,
+				ru: "Прибыли и убытки",
+				en: "Profits and losses",
+			},
 		}
 	}
 
@@ -933,14 +1195,16 @@ impl Account {
 }
 
 
+#[derive(Serialize, Deserialize, ts_rs::TS)]
+pub struct AccInfo {
+	num: i32,
+	ru: &'static str,
+	en: &'static str
+}
+
 pub enum AccType {
     Active,
     Passive,
     Dual
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct AccInfo {
-    pub code: &'static str,
-    pub name: &'static str,
-}

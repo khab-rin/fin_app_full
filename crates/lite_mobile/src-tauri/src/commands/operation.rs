@@ -7,7 +7,7 @@ use shared_lib::sql_models::operation::service::OperationStep;
 use shared_lib::sql_models::contracts::implements::{NewContrData};
 
 use shared_lib::primitives::frozen::macros::RussEnumName; 
-use shared_lib::sql_models::operation::account::Account;
+use shared_lib::sql_models::operation::account::{AccInfo, Account};
 use shared_lib::client::sql_queries::operations::get::exist_id_by_id::get_exist_id_by_id;
 use shared_lib::client::operation::oper_step::add_new_contract::process_cmd_add_new_contract;
 use shared_lib::client::operation::oper_step::add_new_operations::process_cmd_process_operations_function;
@@ -96,7 +96,7 @@ pub async fn cmd_is_operation_exist(
 #[tauri::command]
 pub fn cmd_get_acc_info(
 	account: Account
-) -> Result<String, Status> {
+) -> Result<AccInfo, Status> {
 	Ok(account.info())
 }
 

@@ -1,12 +1,15 @@
 import { invoke } from "@tauri-apps/api/core";
 
+import { operStep } from "./OperationManager.svelte";
+import {nulls} from '$lib/rules/nulls.svelte';
 import { FieldValidator } from "../Auth/FieldValidator.svelte";
+import { OperationType } from '$lib/models/Operation/OperationValues';
+import { pageManager } from "../MainManager/MainManager.svelte";
+
 import type { DocType } from "../rustModels/DocType";
 import type { Account } from "../rustModels/Account";
 import type { OperationDto } from "../rustModels/OperationDto";
 import type { OperationRaw } from "../rustModels/OperationRaw";
-import { operStep } from "./OperationManager.svelte";
-import {nulls} from '$lib/rules/nulls.svelte';
 import type {Date} from '$lib/models/rustModels/Date';
 import type { Company } from "../rustModels/Company";
 import type { Contract } from "../rustModels/Contract";
@@ -14,7 +17,8 @@ import type { Currency } from "../rustModels/Currency";
 import type { NewContrData } from "../rustModels/NewContrData";
 import type { BoxUuid } from "../rustModels/BoxUuid";
 import type { OperationStep } from "../rustModels/OperationStep";
-import { OperationType } from '$lib/models/Operation/OperationValues';
+import type { AccInfo } from "../rustModels/AccInfo";
+
 
 
 export class OperationSvelte {
@@ -99,9 +103,18 @@ export class OperationSvelte {
 	get isDuplicate() { return this._isDuplicate; }
 	get isDuplicateStr() {
 		if (this.isDuplicate) {
-			return "Дубликат";
+			if (pageManager.lang === "Ru") {
+				return "Дубликат";
+			} else {
+				return "Duplicate"
+			}
+		
 		} else {
-			return "Новая операция";
+			if (pageManager.lang === "Ru") {
+				return "Новая операция";;
+			} else {
+				return "New operation"
+			}
 		}
 	}
 
@@ -112,12 +125,6 @@ export class OperationSvelte {
 
 	private _isCompare = $state<boolean>(false);
 	get isCompare() {return this._isCompare}
-
-	private _debetStr = $state<string>('');
-	get debetStr() {return this._debetStr;}
-
-	private _creditStr = $state<string>('');
-	get creditStr() {return this._creditStr};
 
 
 	private _allPossContracts = $state<Contract []>([]);
@@ -299,13 +306,12 @@ export class OperationSvelte {
 					this.data.debet.validate(),
 					this.data.credit.validate()
 				]);
-				if (!isCurrent) {
-				return;
-			}
+				if (!isCurrent) return;
 
-				const f1 = (result: boolean) => {if (isCurrent) this._isCompare = result;};
-				const f2 = (result: string) => {if (isCurrent) this._debetStr = result};
-				const f3 = (result: string) => {if (isCurrent) this._creditStr = result;};
+				const f1 = (result: boolean) => { if (isCurrent) this._isCompare = result; };
+				// Сохраняем объекты AccInfo вместо готовых строк!
+				const f2 = (result: AccInfo | null) => { if (isCurrent) this._debetInfo = result; };
+				const f3 = (result: AccInfo | null) => { if (isCurrent) this._creditInfo = result; };
 
 				let pr = [];
 
@@ -316,24 +322,39 @@ export class OperationSvelte {
 				}
 
 				if (this.data.debet.isValid) {
-					pr.push(this.cmdGetAccStr(leftAcc, f2));
+					pr.push(this.cmdGetAccInfo(leftAcc, f2));
 				} else {
-					f2('');
+					f2(null);
 				}
 
 				if (this.data.credit.isValid) {
-					pr.push(this.cmdGetAccStr(rigthAcc, f3));
+					pr.push(this.cmdGetAccInfo(rigthAcc, f3));
 				} else {
-					f3('')
+					f3(null);
 				}
 
-				Promise.all(pr);
+				await Promise.all(pr);
 			})();
 
-			return () => { isCurrent = false;};
+			return () => { isCurrent = false; };
 		});
 
 	}
+
+	private _debetInfo = $state<AccInfo | null>(null);
+	private _creditInfo = $state<AccInfo | null>(null);
+
+	private formatAcc(info: AccInfo | null): string {
+		if (!info) return "";
+		const numStr = String(info.num).padStart(2, '0');
+		return pageManager.lang === "Ru"
+			? `счет ${numStr} - ${info.ru}`
+			: `Account ${numStr} - ${info.en}`;
+	}
+
+
+	debetStr = $derived(this.formatAcc(this._debetInfo));
+	creditStr = $derived(this.formatAcc(this._creditInfo));
 
 	async cmdCompareAccounts(
 		leftAcc: string, 
@@ -352,16 +373,16 @@ export class OperationSvelte {
 		}
 	}
 
-	async cmdGetAccStr(account: string, callback: (res: string)=> void) {
+	async cmdGetAccInfo(account: string, callback: (res: AccInfo | null) => void) {
 		try {
-			let accStr = await invoke<string>(
+			const res = await invoke<AccInfo>(
 				"cmd_get_acc_info",
-				{account: account}
+				{ account }
 			);
-			callback(accStr);
-		} catch(err) {
+			callback(res);
+		} catch (err) {
 			console.error("cmd_get_acc_info FAILED, err = ", err);
-			callback("");
+			callback(null);
 		}
 	}
 
@@ -371,7 +392,7 @@ export class OperationSvelte {
 			'cmd_get_comp_by_inn_kpp', data
 		);
 		if (newCompany == null) {
-			operStep.currentText = "Контрагент с указанными реквизитами не найден"
+			operStep.currentText = "CtrPtyNotFound"
 		}
 		
 		await this.selectCtrPty(newCompany);
