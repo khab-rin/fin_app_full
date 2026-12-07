@@ -288,6 +288,7 @@
 			for="OperManuelDocType"
 		>
 			{t('Ope_ManInp_15')}
+			<span class="input-tool" style="text-transform: none;" data-input-tool={t('Ope_ManInp_47')}>?</span>
 		</label>
 		<input
 			type="text"
