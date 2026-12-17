@@ -4,7 +4,6 @@ mod config;
 
 use std::sync::Arc;
 use axum::{routing::post, Router};
-use futures::lock::Mutex;
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::{fmt, prelude::*, EnvFilter};
 
@@ -96,11 +95,14 @@ async fn main() {
     ).await;
 
 
+	let redis_client  = redis::Client::open("redis://127.0.0.1:6379").expect("redis::Client::open FAILED");
+	let red_man = redis_client.get_connection_manager().await.expect("redis_client.get_connection_manager() FAILED");
+
     let state = Arc::new(config::BackApiState {
         pool_fast,
         pool_long,
         config: config::Config::global(), 
-		dadata_lock: Mutex::new(tokio::time::Instant::now())
+		red_man
     });
 
 	make_null_postgress_elements(&state).await.expect("err");
@@ -157,10 +159,10 @@ async fn main() {
         .layer(TraceLayer::new_for_http())
         .with_state(state);
 
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.expect("msd");
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await.expect("msd");
 
     if let Ok(addr) = listener.local_addr() {
-		Status::log(LL::Info, &format!("Сервер запущен на 0.0.0.0:{}", addr.port()));
+		Status::log(LL::Info, &format!("Сервер запущен на {}:{}", addr.ip(), addr.port()));
     }
 
     axum::serve(listener, app).await.expect("msg");

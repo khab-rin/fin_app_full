@@ -310,6 +310,7 @@
 			for="OperManuelDocType"
 		>
 			{t('Ope_ManInp_15')}
+			<span class="input-tool" style="text-transform: none;" data-input-tool={t('Ope_ManInp_53')}>?</span>
 		</label>
 		<input
 			type="text"
@@ -414,7 +415,7 @@
 				<button
 					class="but-ye"
 					type="button"
-					onclick={()=>changeContract("operStatSuccContrDial", contract)}
+					onclick={()=>changeContract("operManInpContrDial", contract)}
 				>
 					<span class="x-self-c x-cont-c t-fill" use:fitText>
 						{curOper.anyContractStr(contract)}

@@ -34,5 +34,21 @@ services:
       - RUST_LOG=info
       - PORT=8081
 
+  redis:
+    image: redis:7-alpine
+    container_name: xpin_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - xpin_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
 volumes:
   fin_app_docker_data:
+  xpin_redis_data:

@@ -24,9 +24,11 @@ password-hash = { workspace = true }
 
 quick-xml = { workspace = true }
 
-rust_decimal = { workspace = true, features = ["db-postgres"] }
+redis = { workspace = true }
 
 regex = { workspace = true }
+
+rust_decimal = { workspace = true, features = ["db-postgres"] }
 
 reqwest = { workspace = true, features = ["json", "rustls", "query", "cookies", "form"] }
 reqwest-middleware = { workspace = true, features = ["json", "query"]  }
@@ -48,6 +50,7 @@ tracing-subscriber = { workspace = true }
 tracing-appender = { workspace = true }
 
 uuid = { workspace = true, features = ["v5"] }
+
 
 
 

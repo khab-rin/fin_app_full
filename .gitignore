@@ -56,3 +56,7 @@ lang_exec.py
 lang_exec.svelte
 lang_exec_dict*.json
 .clineignore
+
+
+
+test.lua

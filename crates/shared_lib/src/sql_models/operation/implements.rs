@@ -104,67 +104,67 @@ pub struct Operation {
 make_enum_frozen! {
     DocType, {
         BankOrder, "банковский ордер", {
-            "BANK_ORDER", "бо", "bo"
+            "BANK_ORDER", "бо", "Бо", "bo", "Bo"
         },
         PaymentOrder, "платежное поручение", {
-            "PAYMENT_ORDER", "пп", "po"
+            "PAYMENT_ORDER", "пп", "Пп", "po", "Po"
         },
-		PaymentOrderDoc, "платежный ордер", {
-			"PAYMENT_ORDER_DOC", "по", "pod"
-		},
+        PaymentOrderDoc, "платежный ордер", {
+            "PAYMENT_ORDER_DOC", "по", "По", "pod", "Pod"
+        },
         PaymentClaim, "платежное требование", {
-            "PAYMENT_CLAIM", "пт", "pc"
+            "PAYMENT_CLAIM", "пт", "Пт", "pc", "Pc"
         },
         CollectionOrder, "инкассовое поручение", {
-            "COLLECTION_ORDER", "ип", "co"
+            "COLLECTION_ORDER", "ип", "Ип", "co", "Co"
         },
         BankStatement, "банковская выписка", {
-            "BANK_STATEMENT", "бв", "bs"
+            "BANK_STATEMENT", "бв", "Бв", "bs", "Bs"
         },
         CashReceipt, "приходный кассовый ордер", {
-            "CASH_RECEIPT", "пко", "cr"
+            "CASH_RECEIPT", "пко", "Пко", "cr", "Cr"
         },
         CashVoucher, "расходный кассовый ордер", {
-            "CASH_VOUCHER", "рко", "cv"
+            "CASH_VOUCHER", "рко", "Рко", "cv", "Cv"
         },
         CashCheck, "кассовый чек", {
-            "CASH_CHECK", "кч", "cc"
+            "CASH_CHECK", "кч", "Кч", "cc", "Cc"
         },
         WaybillTorg12, "товарная накладная", {
-            "WAYBILL_TORG12", "тн", "wt"
+            "WAYBILL_TORG12", "тн", "Тн", "wt", "Wt"
         },
         Upd, "универсальный передаточный документ", {
-            "UPD", "упд", "upd"
+            "UPD", "упд", "Упд", "upd", "Upd"
         },
         TransportWaybill, "транспортная накладная", {
-            "TRANSPORT_WAYBILL", "ттр", "tw"
+            "TRANSPORT_WAYBILL", "ттр", "Ттр", "tw", "Tw"
         },
         AcceptanceAct, "акт приема-передачи", {
-            "ACCEPTANCE_ACT", "ап", "aa"
+            "ACCEPTANCE_ACT", "ап", "Ап", "aa", "Aa"
         },
         ServiceAct, "акт оказанных услуг", {
-            "SERVICE_ACT", "ау", "sa"
+            "SERVICE_ACT", "ау", "Ау", "sa", "Sa"
         },
         VatInvoice, "счет-фактура", {
-            "VAT_INVOICE", "сф", "vi"
+            "VAT_INVOICE", "сф", "Сф", "vi", "Vi"
         },
         PaymentInvoice, "счет на оплату", {
-            "PAYMENT_INVOICE", "со", "pi"
+            "PAYMENT_INVOICE", "со", "Со", "pi", "Pi"
         },
         ReconciliationAct, "акт сверки", {
-            "RECONCILIATION_ACT", "ас", "ra"
+            "RECONCILIATION_ACT", "ас", "Ас", "ra", "Ra"
         },
         AccountingNote, "бухгалтерская справка", {
-            "ACCOUNTING_NOTE", "бс", "an"
+            "ACCOUNTING_NOTE", "бс", "Бс", "an", "An"
         },
         WriteOffAct, "акт списания", {
-            "WRITE_OFF_ACT", "асн", "wa"
+            "WRITE_OFF_ACT", "асн", "Асн", "wa", "Wa"
         },
         CorrectionAct, "корректировочный акт", {
-            "CORRECTION_ACT", "ка", "ca"
+            "CORRECTION_ACT", "ка", "Ка", "ca", "Ca"
         },
         Other, "прочее", {
-            "OTHER", "пр", "ot"
+            "OTHER", "пр", "Пр", "ot", "Ot"
         },
     }
 }

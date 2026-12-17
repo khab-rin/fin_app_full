@@ -1,8 +1,8 @@
 use std::sync::OnceLock;
 
-use futures::lock::Mutex;
 use reqwest::header::{HeaderMap, HeaderName, CONTENT_TYPE, ACCEPT, AUTHORIZATION};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
+
 
 use shared_lib::{Status, LL};
 use shared_lib::service::auth_service::general::*;
@@ -13,7 +13,18 @@ pub struct BackApiState {
     pub pool_fast: sqlx::PgPool,
     pub pool_long: sqlx::PgPool,
     pub config: &'static Config,
-	pub dadata_lock: Mutex<tokio::time::Instant>
+	pub red_man: redis::aio::ConnectionManager,
+}
+
+#[derive(Debug)]
+pub struct RedisKeys {
+	pub dadata_key: &'static str
+}
+
+impl Default for RedisKeys {
+	fn default() -> Self {
+		Self {dadata_key: "dadata:time_lag"}
+	}
 }
 
 #[derive(Deserialize, Debug)]
@@ -25,13 +36,18 @@ pub struct Config {
     pub dadata: Dadata,
     pub smsru: SmsRu,
     pub email_sender: EmailSender,
+	
     #[serde(skip)]
     pub crypto_servise: CryptoService,
+
     #[serde(skip)]
     pub clients: Clients,
     
     #[serde(skip)]
-    pub headers: Headers
+    pub headers: Headers,
+
+	#[serde(skip)]
+	pub redis_keys: RedisKeys,
 }
 
 #[derive(Deserialize, Debug)]
@@ -138,6 +154,8 @@ impl Config {
     pub(crate) fn get_dadata_header(&self) -> &'static HeaderMap {
         Self::global().headers.dadata_header.get().expect("STATIC_MEMORY_ERROR!!!")
     }
+
+
 
 }
 

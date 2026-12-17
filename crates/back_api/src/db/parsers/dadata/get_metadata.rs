@@ -1,4 +1,4 @@
-use tokio::time::{Duration, Instant};
+use tokio::time::Duration;
 
 use shared_lib::{ProcessError, Status, LL};
 use shared_lib::primitives::frozen::text::{CompInn, Kpp};
@@ -21,13 +21,39 @@ pub async fn get_dadata_metadata(
     let url =  &state.config.dadata.dadata_comp_url;
 
 	let interval = Duration::from_millis(100);
-	{
-		let mut last_call = state.dadata_lock.lock().await;
-		let elapsed = last_call.elapsed();
-		if elapsed < Duration::from_millis(100) {
-			tokio::time::sleep(interval - elapsed).await;
-		}
-		*last_call = Instant::now();
+	
+	let mut redis = state.red_man.clone();
+
+	let script = redis::Script::new(
+		r#"
+			local t = redis.call('TIME')
+			local now = t[1] * 1000000 + t[2]
+
+			local next = tonumber(redis.call('GET', KEYS[1])) or now
+			local slot = math.max(now, next)
+
+			redis.call('SET', KEYS[1], slot + tonumber(ARGV[1]))
+
+			return slot - now
+		
+		"#
+	);
+
+	let wait_us: u64 = match script
+		.key("dadata:next_slot_us")
+		.arg(interval.as_micros() as u64)
+		.invoke_async(&mut redis)
+		.await 
+		{
+			Ok(wait_us) => wait_us,
+			Err(err) => {
+				err.process_err(Status::SystemLogicErr, None);
+				return Ok(None);
+			}
+		};
+
+	if wait_us > 0 {
+		tokio::time::sleep(Duration::from_micros(wait_us)).await;
 	}
 
     let response = client
