@@ -20,40 +20,44 @@ pub async fn get_dadata_metadata(
     let header = state.config.get_dadata_header();
     let url =  &state.config.dadata.dadata_comp_url;
 
-	let interval = Duration::from_millis(100);
-	
 	let mut redis = state.red_man.clone();
+	let key = state.config.redis_keys.dadata_key;
 
 	let script = redis::Script::new(
 		r#"
+			local max_w = 3000
 			local t = redis.call('TIME')
-			local now = t[1] * 1000000 + t[2]
-
-			local next = tonumber(redis.call('GET', KEYS[1])) or now
-			local slot = math.max(now, next)
-
-			redis.call('SET', KEYS[1], slot + tonumber(ARGV[1]))
-
-			return slot - now
-		
+			local now = t[1] * 1000 + math.floor(t[2] / 1000)
+			local prev_call_t = tonumber(redis.call("GET", KEYS[1])) or now - 100
+			local next_call_t = math.max(prev_call_t + 100, now)
+			local w = next_call_t - now
+			if w > max_w then return -1 end
+			redis.call("SET", KEYS[1], next_call_t, "PX", max_w + 500)
+			return w
 		"#
 	);
 
-	let wait_us: u64 = match script
-		.key("dadata:next_slot_us")
-		.arg(interval.as_micros() as u64)
+	let wait_us: i64 = match script
+		.key(key)
 		.invoke_async(&mut redis)
 		.await 
 		{
-			Ok(wait_us) => wait_us,
+			Ok(wait_us) => {
+				Status::log(LL::Info, &format!("dadata_wait_time = {}", wait_us));
+				wait_us
+			},
 			Err(err) => {
 				err.process_err(Status::SystemLogicErr, None);
 				return Ok(None);
 			}
 		};
+	
+	if wait_us < 0 {
+		return Ok(None);
+	}
 
 	if wait_us > 0 {
-		tokio::time::sleep(Duration::from_micros(wait_us)).await;
+		tokio::time::sleep(Duration::from_millis(wait_us as u64)).await;
 	}
 
     let response = client

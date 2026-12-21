@@ -1,7 +1,7 @@
 use std::sync::OnceLock;
 
 use reqwest::header::{HeaderMap, HeaderName, CONTENT_TYPE, ACCEPT, AUTHORIZATION};
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize};
 
 
 use shared_lib::{Status, LL};
