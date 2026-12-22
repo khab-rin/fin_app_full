@@ -41,9 +41,9 @@
 
         try {
             const path = await save({
-                title: t('Aut_RegSte1Suc_4'),
+                title: t('Aut_RegSte1Suc_4'), // Сохранить файл | Save file
                 defaultPath: fileNames[fileType],
-                filters: [{name: t('Aut_RegSte1Suc_5'), extensions: [fileType]}]
+                filters: [{name: t('Aut_RegSte1Suc_5'), extensions: [fileType]}] // Документы | Documents
 
             });
             if (path) {
@@ -82,7 +82,7 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="docFile">
-            {t('Aut_RegSte1Suc_0')}
+            {t('Aut_RegSte1Suc_0')} <!-- Сохранить файл в формате doc | Save file in DOC format -->
         </label>
         <input
             id="docFile"
@@ -97,7 +97,7 @@
             onclick={() => saveDoc(docFileBytesArray, "doc")}
             disabled={isSaved["doc"]}
         >
-            {t('Aut_RegSte1Suc_1')}
+            {t('Aut_RegSte1Suc_1')} <!-- Сохранить | Save -->
         </button>
     </div>
 </div>
@@ -105,7 +105,7 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="jsonFile">
-            {t('Aut_RegSte1Suc_2')}
+            {t('Aut_RegSte1Suc_2')} <!-- Сохранить файл в формате json | Save file in JSON format -->
         </label>
 
 
@@ -115,7 +115,7 @@
             onclick={() => saveDoc(jsonFileByteArray, "json")}
             disabled={isSaved["json"]}
         >
-            {t('Aut_RegSte1Suc_3')}
+            {t('Aut_RegSte1Suc_3')} <!-- Сохранить | Save -->
         </button>
     </div>
 

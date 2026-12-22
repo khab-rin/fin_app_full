@@ -37,7 +37,7 @@
 			onclick={goToLoading}
 			>
 			<span>
-				{t('Rep_RepMan_0')}
+				{t('Rep_RepMan_0')} <!-- Меню отчетов | Reports menu -->
 			</span>
 		</button>
 	</div>
@@ -49,7 +49,7 @@
 			onclick={closeReport}
 			>
 			<span>
-				{t('Rep_RepMan_1')}
+				{t('Rep_RepMan_1')} <!-- Основной экран | Main screen -->
 			</span>
 		</button>
 	</div>

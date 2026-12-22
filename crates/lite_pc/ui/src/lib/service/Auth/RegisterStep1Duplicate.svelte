@@ -35,13 +35,13 @@
 </script>
 
 <div class='w-60 x-self-l'>
-	<h4 class='w-v100 x-ce'>{t('Aut_RegSte1Dup_0')}</h4>
+	<h4 class='w-v100 x-ce'>{t('Aut_RegSte1Dup_0')}</h4> <!-- Данные дубликата | Duplicate data -->
 </div>
 
 <div class="w-60 x-self-l">
 	<div class='w-v33 x-self-c'>
 		<label class='label-close' for='AuthDuplSurName'>
-			{t('Aut_RegSte1Dup_1')}
+			{t('Aut_RegSte1Dup_1')} <!-- Фамилия | Last name -->
 		</label>
 		<input
 			class='input-ye'
@@ -54,7 +54,7 @@
 
 	<div class='w-v33 x-self-c'>
 		<label class='label-close' for='AuthDuplName'>
-			{t('Aut_RegSte1Dup_2')}
+			{t('Aut_RegSte1Dup_2')} <!-- Имя | First name -->
 		</label>
 		<input
 			class='input-ye'
@@ -67,7 +67,7 @@
 
 	<div class='w-v33 x-self-c'>
 		<label class='label-close' for='AuthDuplMidName'>
-			{t('Aut_RegSte1Dup_3')}
+			{t('Aut_RegSte1Dup_3')} <!-- Отчество | Middle name -->
 		</label>
 		<input
 			class='input-ye'
@@ -82,7 +82,7 @@
 <div class='w-50 x-self-l'>
 	<div class='w-v50 x-self-l'>
 		<label class='label-close' for='AuthDuplPersInn'>
-			{t('Aut_RegSte1Dup_4')}
+			{t('Aut_RegSte1Dup_4')} <!-- ИНН физлица | Personal Tax ID -->
 		</label>
 		<input
 			class='input-ye'
@@ -95,7 +95,7 @@
 
 	<div class='w-v50 x-self-l'>
 		<label class='label-close' for='AuthDuplSnils'>
-			{t('Aut_RegSte1Dup_5')}
+			{t('Aut_RegSte1Dup_5')} <!-- СНИЛС | SNILS -->
 		</label>
 		<input
 			class='input-ye'
@@ -111,7 +111,7 @@
 <div class='w-50 x-self-l'>
 	<div class='w-v50 x-self-l'>
 		<label class='label-close' for='AuthDupCompInn'>
-			{t('Aut_RegSte1Dup_6')}
+			{t('Aut_RegSte1Dup_6')} <!-- ИНН организации | Organization Tax ID -->
 		</label>
 		<input
 			class='input-ye'
@@ -124,7 +124,7 @@
 
 	<div class='w-v50 x-self-l'>
 		<label class='label-close' for='AuthDupKpp'>
-			{t('Aut_RegSte1Dup_7')}
+			{t('Aut_RegSte1Dup_7')} <!-- КПП | KPP -->
 		</label>
 		<input
 			class='input-ye'
@@ -139,7 +139,7 @@
 <div class="w-50 x-self-l">
 	<div class='w-v50 x-self-l'>
 		<label class='label-close' for='AuthDupPhone'>
-			{t('Aut_RegSte1Dup_8')}
+			{t('Aut_RegSte1Dup_8')} <!-- Телефон | Phone -->
 		</label>
 		<input
 			class='input-ye'
@@ -152,7 +152,7 @@
 
 	<div class='w-v50 x-self-l'>
 		<label class='label-close' for='AuthDupEmail'>
-			{t('Aut_RegSte1Dup_9')}
+			{t('Aut_RegSte1Dup_9')} <!-- Email | Email -->
 		</label>
 		<input
 			class='input-ye'

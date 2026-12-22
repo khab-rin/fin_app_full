@@ -19,5 +19,5 @@
 </script>
 
 <span>
-	{t('Ope_ProSuc_0')} {count} {t('Ope_ProSuc_1')}
+	{t('Ope_ProSuc_0')} {count} {t('Ope_ProSuc_1')} <!-- Успешно обработано - | Successfully processed - ; операций | operations -->
 </span>

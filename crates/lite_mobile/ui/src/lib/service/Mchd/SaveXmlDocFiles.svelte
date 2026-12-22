@@ -30,9 +30,9 @@
         try {
             xmlSavePushed = true;
             const docPath = await save({
-                title: t('Mch_SavXmlDocFil_4'),
+                title: t('Mch_SavXmlDocFil_4'), // Сохранить файл | Save file
                 defaultPath: xmlName,
-                filters: [{name: t('Mch_SavXmlDocFil_5'), extensions: ["xml"]}]
+                filters: [{name: t('Mch_SavXmlDocFil_5'), extensions: ["xml"]}] // Документы xml | XML documents
             });
 
             if (docPath) {
@@ -58,9 +58,9 @@
         try {
             docSavePushed = true;
             const docPath = await save({
-                title: t('Mch_SavXmlDocFil_6'),
+                title: t('Mch_SavXmlDocFil_6'), // Сохранить файл | Save file
                 defaultPath: doc_name,
-                filters: [{name: t('Mch_SavXmlDocFil_7'), extensions: ["doc"]}]
+                filters: [{name: t('Mch_SavXmlDocFil_7'), extensions: ["doc"]}] // Документы doc | DOC documents
             });
 
             if (docPath) {
@@ -88,7 +88,7 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="input-gr-label" for="xlsFile">
-            {t('Mch_SavXmlDocFil_0')}
+            {t('Mch_SavXmlDocFil_0')} <!-- Сохранить XML файл | Save XML file -->
         </label>
   
         <input
@@ -103,7 +103,7 @@
             onclick={save_xml_file}
             disabled={xmlSavePushed}
             >
-            {t('Mch_SavXmlDocFil_1')}
+            {t('Mch_SavXmlDocFil_1')} <!-- Сохранить | Save -->
         </button>
 
     </div>
@@ -112,7 +112,7 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="xlsFile">
-            {t('Mch_SavXmlDocFil_2')}
+            {t('Mch_SavXmlDocFil_2')} <!-- Сохранить DOC файл | Save DOC file -->
         </label>
   
         <input
@@ -127,7 +127,7 @@
             onclick={save_doc_file}
             disabled={docSavePushed}
             >
-            {t('Mch_SavXmlDocFil_3')}
+            {t('Mch_SavXmlDocFil_3')} <!-- Сохранить | Save -->
         </button>
     </div>
 </div>

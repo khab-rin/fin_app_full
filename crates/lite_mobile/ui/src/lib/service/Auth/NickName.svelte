@@ -68,7 +68,7 @@
 >
 	<div class="w-100">
 		<span class="v-w100 x-self-c x-cont-ce">
-			{t('Aut_NicNam_0')}
+			{t('Aut_NicNam_0')} <!-- Выберите пользователя | Select user -->
 		</span>
 	</div>
 	{#if currAuthStep.nick_names.length > 0}
@@ -90,7 +90,7 @@
 		{/each}	
 	{:else}
 		<div class="w-100">
-			<p>{t('Aut_NicNam_1')}</p>
+			<p>{t('Aut_NicNam_1')}</p> <!-- На этом устройстве еще нет сохраненных аккаунтов | There are no saved accounts on this device yet -->
 		</div>
 	{/if}
 
@@ -103,7 +103,7 @@
 					selectElem("AuthNickNames", "")
 				}}
 			>
-				{t('Aut_NicNam_2')}
+				{t('Aut_NicNam_2')} <!-- Отмена | Cancel -->
 			</button>
 		</div>
 	</div>
@@ -121,9 +121,9 @@
 
         <span class="x-self-c text-fill">
             {#if currNick}
-				{t('Aut_NicNam_3')} {currNick}
+				{t('Aut_NicNam_3')} {currNick} <!-- Текущий выбор - | Current selection - -->
 			{:else}
-				{t('Aut_NicNam_4')}
+				{t('Aut_NicNam_4')} <!-- Выберите пользователя | Select user -->
 			{/if}
         </span>
     </button>
@@ -140,10 +140,10 @@
 		{#if IsPushed}
 			<span class="loading-content">
 				<span class="loading-spinner"></span>
-				{t('Aut_NicNam_5')}
+				{t('Aut_NicNam_5')} <!-- Подключение... | Connecting... -->
 			</span>
 		{:else}
-			<span class="x-self-c">{t('Aut_NicNam_6')} {currNick}</span>
+			<span class="x-self-c">{t('Aut_NicNam_6')} {currNick}</span> <!-- Войти как | Log in as -->
 		{/if}
 	</button>
 </div>

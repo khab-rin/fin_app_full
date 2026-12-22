@@ -35,51 +35,51 @@
 </script>
 
 <div class="info-section">
-    <h3>{t("Aut_RegSte1Dup_0")}</h3>
+    <h3>{t("Aut_RegSte1Dup_0")}</h3> <!-- Данные дубликата | Duplicate data -->
     
     <dl class="info-list">
         <div class="info-row">
-            <dt>{t('Aut_RegSte1Dup_1')}</dt>
+            <dt>{t('Aut_RegSte1Dup_1')}</dt> <!-- Фамилия | Last name -->
             <dd>{surName || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>{t('Aut_RegSte1Dup_2')}</dt>
+            <dt>{t('Aut_RegSte1Dup_2')}</dt> <!-- Имя | First name -->
             <dd>{firstName || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>{t('Aut_RegSte1Dup_3')}</dt>
+            <dt>{t('Aut_RegSte1Dup_3')}</dt> <!-- Отчество | Middle name -->
             <dd>{midName || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>{t('Aut_RegSte1Dup_4')}</dt>
+            <dt>{t('Aut_RegSte1Dup_4')}</dt> <!-- ИНН физлица | Individual TIN -->
             <dd>{persInn || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>{t('Aut_RegSte1Dup_5')}</dt>
+            <dt>{t('Aut_RegSte1Dup_5')}</dt> <!-- СНИЛС | SNILS -->
             <dd>{snils || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>{t('Aut_RegSte1Dup_6')}</dt>
+            <dt>{t('Aut_RegSte1Dup_6')}</dt> <!-- ИНН организации | Company TIN -->
             <dd>{compInn || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>{t('Aut_RegSte1Dup_7')}</dt>
+            <dt>{t('Aut_RegSte1Dup_7')}</dt> <!-- КПП | KPP -->
             <dd>{kpp || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>{t('Aut_RegSte1Dup_8')}</dt>
+            <dt>{t('Aut_RegSte1Dup_8')}</dt> <!-- Телефон | Phone -->
             <dd>{phone || "—"}</dd>
         </div>
 
         <div class="info-row">
-            <dt>{t('Aut_RegSte1Dup_9')}</dt>
+            <dt>{t('Aut_RegSte1Dup_9')}</dt> <!-- Email | Email -->
             <dd>{email || "—"}</dd>
         </div>
     </dl>

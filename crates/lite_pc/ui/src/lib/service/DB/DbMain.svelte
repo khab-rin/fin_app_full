@@ -2,7 +2,6 @@
 	import {dbStep} from '$lib/models/DataBase/DbManager.svelte';
 	import {pageManager} from '$lib/models/MainManager/MainManager.svelte';
 	import type {DatabaseStep} from '$lib/models/rustModels/DatabaseStep';
-	import {t} from '$lib/models/Lang';
 	
 
 	function goToLoading() {

@@ -41,9 +41,9 @@
 
         try {
             const path = await save({
-                title: t('Aut_RegSte1Suc_4'),
+                title: t('Aut_RegSte1Suc_4'), // Сохранить файл | Save file
                 defaultPath: fileNames[fileType],
-                filters: [{name: t('Aut_RegSte1Suc_5'), extensions: [fileType]}]
+                filters: [{name: t('Aut_RegSte1Suc_5'), extensions: [fileType]}] // Документы | Documents
 
             });
             if (path) {
@@ -82,7 +82,7 @@
 <section class='w-40 s-self-l'>
     <div class='w-v100'>
         <label class='label-close' for='AuthStep2docFile'>
-            {t("Aut_RegSte1Suc_0")}
+            {t("Aut_RegSte1Suc_0")} <!-- Сохранить файл в формате doc | Save file in doc format -->
         </label>
         <input
             id='AuthStep2docFile'
@@ -97,7 +97,7 @@
             disabled={isSaved['doc']}
         >
             <span class='x-self-c'>
-				{t("Aut_RegSte1Suc_1")}
+				{t("Aut_RegSte1Suc_1")} <!-- Сохранить | Save -->
 			</span>
         </button>
     </div>
@@ -106,7 +106,7 @@
 <section class='w-40 s-self-l'>
     <div class='w-v100'>
         <label class='label-close' for='AuthStep2jsonFile'>
-            {t("Aut_RegSte1Suc_2")}
+            {t("Aut_RegSte1Suc_2")} <!-- Сохранить файл в формате json | Save file in json format -->
         </label>
         <input
 			class='input-gr'
@@ -121,7 +121,7 @@
             disabled={isSaved['json']}
         >
 			<span class='x-self-c'>
-				{t("Aut_RegSte1Suc_3")}
+				{t("Aut_RegSte1Suc_3")} <!-- Сохранить | Save -->
 			</span>
            
         </button>

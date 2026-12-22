@@ -167,26 +167,26 @@
 {#if firstStep}
 	<div class="w-100">
 		<div class="w-v70">
-			<label class="label-close" for="MchdBtbPoaNumber">{t('Mch_BTBMch_0')}</label>
+			<label class="label-close" for="MchdBtbPoaNumber">{t('Mch_BTBMch_0')}</label> <!-- Внутренний номер доверенности организации | Internal power of attorney number of the organization -->
 			<input
 				id="MchdBtbPoaNumber"
 				type="text"
 				bind:value={currentMchdStep.data.PoaNumber.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_1')}
+				placeholder={t('Mch_BTBMch_1') /* строка до 50 знаков | string up to 50 characters */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.PoaNumber.isValid}
 			/>
 		</div>
 
 		<div class="w-v30">
-			<label class="label-close" for="MchdBtbPoaEndDate">{t('Mch_BTBMch_2')}</label>
+			<label class="label-close" for="MchdBtbPoaEndDate">{t('Mch_BTBMch_2')}</label> <!-- Дата до которой действует доверенность | Power of attorney expiration date -->
 			<input
 				id="MchdBtbPoaEndDate"
 				type="text"
 				bind:value={currentMchdStep.data.PoaEndDate.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_3')}
+				placeholder={t('Mch_BTBMch_3') /* Введите дату в формаде дд.мм.гггг | Enter date in dd.mm.yyyy format */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.PoaEndDate.isValid}
 			/>
@@ -204,7 +204,7 @@
 				
 			>
 				<span class="text-fill">
-					{t('Mch_BTBMch_4')}
+					{t('Mch_BTBMch_4')} <!-- Завершить 1 этап | Complete Stage 1 -->
 				</span>
 
 			</button>
@@ -216,25 +216,25 @@
 {#if secondStep}
 	<div class="w-100">
 		<p class="x-self-c x-cont-c with-info">
-			{t('Mch_BTBMch_5')}
+			{t('Mch_BTBMch_5')} <!-- Заполните данные ЛИЦА С ПРАВОМ ДЕЙСТВИЯ БЕЗ  ДОВЕРЕННОСТИ (РУКОВОДИТЕЛЯ ОРГАНИЗАЦИИ) | Fill in the details of the PERSON AUTHORIZED TO ACT WITHOUT A POWER OF ATTORNEY (HEAD OF THE ORGANIZATION) -->
 		</p>
 	</div>
 
 	<div class="w-100">
 		<div class="w-v60">
-			<label class="label-close" for="MchdBtbmanagerTitle">{t('Mch_BTBMch_6')}</label>
+			<label class="label-close" for="MchdBtbmanagerTitle">{t('Mch_BTBMch_6')}</label> <!-- Должность | Position -->
 			<input
 				id="MchdBtbmanagerTitle"
 				type="text"
 				bind:value={currentMchdStep.data.managerTitle.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_7')}
+				placeholder={t('Mch_BTBMch_7') /* Например: Директор | For example: Director */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerTitle.isValid}
 			/>
 		</div>
 		<div class="w-v40">
-			<label class="label-close t-fill" for="MchdBtbuserIsCitizen">{t('Mch_BTBMch_8')}</label>
+			<label class="label-close t-fill" for="MchdBtbuserIsCitizen">{t('Mch_BTBMch_8')}</label> <!-- Гражданство | Citizenship -->
 			<select
 				id="MchdBtbuserIsCitizen"
 				bind:value={currentMchdStep.data.managerIsCitizen.value}
@@ -242,35 +242,35 @@
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerIsCitizen.isValid}
 			>
-				<option value="" disabled selected>{t('Mch_BTBMch_9')}</option>
-				<option value="1">{t('Mch_BTBMch_10')}</option>
-				<option value="2">{t('Mch_BTBMch_11')}</option>
-				<option value="3">{t('Mch_BTBMch_12')}</option>
+				<option value="" disabled selected>{t('Mch_BTBMch_9')}</option> <!-- Выберите статус гражданства | Select citizenship status -->
+				<option value="1">{t('Mch_BTBMch_10')}</option> <!-- 1 — Гражданин РФ | 1 — Russian Federation citizen -->
+				<option value="2">{t('Mch_BTBMch_11')}</option> <!-- 2 — Иностранный гражданин | 2 — Foreign citizen -->
+				<option value="3">{t('Mch_BTBMch_12')}</option> <!-- 3 — Лицо без гражданства | 3 — Stateless person -->
 			</select>
 		</div>
 	</div>
 
 	<div class="w-100">
 		<div class="w-v33">
-			<label class="label-close" for="MchdBtbmamagerSurName">{t('Mch_BTBMch_13')}</label>
+			<label class="label-close" for="MchdBtbmamagerSurName">{t('Mch_BTBMch_13')}</label> <!-- Фамилия | Last name -->
 			<input
 				id="MchdBtbmamagerSurName"
 				type="text"
 				bind:value={currentMchdStep.data.managerSurName.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_14')}
+				placeholder={t('Mch_BTBMch_14') /* Иванов | Ivanov */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerSurName.isValid}
 			/>
 		</div>
 		<div  class="w-v33">
-			<label class="label-close" for="MchdBtbmamagerFirstName">{t('Mch_BTBMch_15')}</label>
+			<label class="label-close" for="MchdBtbmamagerFirstName">{t('Mch_BTBMch_15')}</label> <!-- Имя | First name -->
 			<input
 				id="MchdBtbmamagerFirstName"
 				type="text"
 				bind:value={currentMchdStep.data.managerFirstName.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_16')}
+				placeholder={t('Mch_BTBMch_16') /* Иван | Ivan */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerFirstName.isValid}
 			/>
@@ -279,13 +279,13 @@
 		<div  class="w-v33">
 			<label 
 				class="label-close" for="MchdBtbmanagerMidName"
-			>{t('Mch_BTBMch_17')}</label>
+			>{t('Mch_BTBMch_17')}</label> <!-- Отчество | Middle name -->
 			<input
 				id="MchdBtbmanagerMidName"
 				type="text"
 				bind:value={currentMchdStep.data.managerMidName.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_18')}
+				placeholder={t('Mch_BTBMch_18') /* Иванович | Ivanovich */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerMidName.isValid}
 			/>
@@ -294,20 +294,20 @@
 
 	<div class="w-100">
 		<div  class="w-v30">
-			<label class="label-close" for="MchdBtbmanagerBirthDay">{t('Mch_BTBMch_19')}</label>
+			<label class="label-close" for="MchdBtbmanagerBirthDay">{t('Mch_BTBMch_19')}</label> <!-- Дата рождения | Date of birth -->
 			<input
 				id="MchdBtbmanagerBirthDay"
 				type="text"
 				bind:value={currentMchdStep.data.managerBirthDay.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_20')}
+				placeholder={t('Mch_BTBMch_20') /* дд.мм.гггг | dd.mm.yyyy */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerBirthDay.isValid}
 			/>
 		</div>
 
 		<div  class="w-v40">
-			<label class="label-close" for="MchdBtbmanagerSnils">{t('Mch_BTBMch_21')}</label>
+			<label class="label-close" for="MchdBtbmanagerSnils">{t('Mch_BTBMch_21')}</label> <!-- СНИЛС | SNILS -->
 			<input
 				id="MchdBtbmanagerSnils"
 				type="text"
@@ -320,13 +320,13 @@
 		</div>
 
 		<div  class="w-v40">
-			<label class="label-close" for="MchdBtbmanagerInn">{t('Mch_BTBMch_22')}</label>
+			<label class="label-close" for="MchdBtbmanagerInn">{t('Mch_BTBMch_22')}</label> <!-- ИНН | TIN -->
 			<input
 				id="MchdBtbmanagerInn"
 				type="text"
 				bind:value={currentMchdStep.data.managerInn.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_23')}
+				placeholder={t('Mch_BTBMch_23') /* 12 цифр | 12 digits */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.managerInn.isValid}
 			/>
@@ -343,7 +343,7 @@
 				id="MchdBtbmchd-tax-secondStep-button"
 			>
 				<span class="text-fill">
-					{t('Mch_BTBMch_24')}
+					{t('Mch_BTBMch_24')} <!-- Завершить 2 этап | Complete Stage 2 -->
 				</span>
 			</button>
 		</div>
@@ -354,45 +354,45 @@
 {#if thirdStep}
 	<div class="w-100">
 		<p class="x-self-c x-cont-c with-info">
-			{t('Mch_BTBMch_25')}
+			{t('Mch_BTBMch_25')} <!-- Заполните данные ДОВЕРИТЕЛЯ (ОБЛАДАТЕЛЯ ПОЛНОМОЧИЙ) | Fill in the details of the PRINCIPAL (HOLDER OF AUTHORITIES) -->
 		</p>
 	</div>
 
 	<div class="w-100">
 		<div class="w-v33">
-			<label class="label-close" for="MchdBtbuserSurName">{t('Mch_BTBMch_26')}</label>
+			<label class="label-close" for="MchdBtbuserSurName">{t('Mch_BTBMch_26')}</label> <!-- Фамилия | Last name -->
 			<input
 				id="MchdBtbuserSurName"
 				type="text"
 				bind:value={currentMchdStep.data.userSurName.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_27')}
+				placeholder={t('Mch_BTBMch_27') /* Иванов | Ivanov */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userSurName.isValid}
 			/>
 		</div>
 
 		<div class="w-v33">
-			<label class="label-close" for="MchdBtbuserFirstName">{t('Mch_BTBMch_28')}</label>
+			<label class="label-close" for="MchdBtbuserFirstName">{t('Mch_BTBMch_28')}</label> <!-- Имя | First name -->
 			<input
 				id="MchdBtbuserFirstName"
 				type="text"
 				bind:value={currentMchdStep.data.userFirstName.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_29')}
+				placeholder={t('Mch_BTBMch_29') /* Иван | Ivan */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userFirstName.isValid}
 			/>
 		</div>
 
 		<div class="w-v33">
-			<label class="label-close" for="MchdBtbuserMidName">{t('Mch_BTBMch_30')}</label>
+			<label class="label-close" for="MchdBtbuserMidName">{t('Mch_BTBMch_30')}</label> <!-- Отчество | Middle name -->
 			<input
 				id="MchdBtbuserMidName"
 				type="text"
 				bind:value={currentMchdStep.data.userMidName.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_31')}
+				placeholder={t('Mch_BTBMch_31') /* Иванович | Ivanovich */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userMidName.isValid}
 			/>
@@ -401,20 +401,20 @@
 
 	<div class="w-100">
 		<div class="w-v33">
-			<label class="label-close" for="MchdBtbuserBirthDay">{t('Mch_BTBMch_32')}</label>
+			<label class="label-close" for="MchdBtbuserBirthDay">{t('Mch_BTBMch_32')}</label> <!-- Дата рождения | Date of birth -->
 			<input
 				id="MchdBtbuserBirthDay"
 				type="text"
 				bind:value={currentMchdStep.data.userBirthDay.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_33')}
+				placeholder={t('Mch_BTBMch_33') /* дд.мм.гггг | dd.mm.yyyy */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userBirthDay.isValid}
 			/>
 		</div>
 
 		<div class="w-v33">
-			<label class="label-close" for="MchdBtbuserGender">{t('Mch_BTBMch_34')}</label>
+			<label class="label-close" for="MchdBtbuserGender">{t('Mch_BTBMch_34')}</label> <!-- Пол | Gender -->
 			<select 
 				id="MchdBtbuserGender"
 				bind:value={currentMchdStep.data.userGender.value}
@@ -422,14 +422,14 @@
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userGender.isValid}
 			>
-				<option value="" disabled selected>{t('Mch_BTBMch_35')}</option>
-				<option value="1">{t('Mch_BTBMch_36')}</option>
-				<option value="2">{t('Mch_BTBMch_37')}</option>
+				<option value="" disabled selected>{t('Mch_BTBMch_35')}</option> <!-- Выберите пол | Select gender -->
+				<option value="1">{t('Mch_BTBMch_36')}</option> <!-- 1 — Мужской | 1 — Male -->
+				<option value="2">{t('Mch_BTBMch_37')}</option> <!-- 2 — Женский | 2 — Female -->
 			</select>
 		</div>
 
 		<div class="w-v33">
-			<label class="label-close" for="MchdBtbuserIsCitizen">{t('Mch_BTBMch_38')}</label>
+			<label class="label-close" for="MchdBtbuserIsCitizen">{t('Mch_BTBMch_38')}</label> <!-- Гражданство | Citizenship -->
 			<select
 				id="MchdBtbuserIsCitizen"
 				bind:value={currentMchdStep.data.userIsCitizen.value}
@@ -437,17 +437,17 @@
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userIsCitizen.isValid}
 			>
-				<option value="" disabled selected>{t('Mch_BTBMch_39')}</option>
-				<option value="1">{t('Mch_BTBMch_40')}</option>
-				<option value="2">{t('Mch_BTBMch_41')}</option>
-				<option value="3">{t('Mch_BTBMch_42')}</option>
+				<option value="" disabled selected>{t('Mch_BTBMch_39')}</option> <!-- Выберите статус гражданства | Select citizenship status -->
+				<option value="1">{t('Mch_BTBMch_40')}</option> <!-- 1 — Гражданин РФ | 1 — Russian Federation citizen -->
+				<option value="2">{t('Mch_BTBMch_41')}</option> <!-- 2 — Иностранный гражданин | 2 — Foreign citizen -->
+				<option value="3">{t('Mch_BTBMch_42')}</option> <!-- 3 — Лицо без гражданства | 3 — Stateless person -->
 			</select>
 		</div>
 	</div>
 
 	<div class=w-100>
 		<div class="w-v50">
-			<label class="label-close" for="MchdBtbuserSnils">{t('Mch_BTBMch_43')}</label>
+			<label class="label-close" for="MchdBtbuserSnils">{t('Mch_BTBMch_43')}</label> <!-- СНИЛС | SNILS -->
 			<input
 				id="MchdBtbuserSnils"
 				type="text"
@@ -460,13 +460,13 @@
 		</div>
 
 		<div class="w-v50">
-			<label class="label-close" for="MchdBtbuserInn">{t('Mch_BTBMch_44')}</label>
+			<label class="label-close" for="MchdBtbuserInn">{t('Mch_BTBMch_44')}</label> <!-- ИНН | TIN -->
 			<input
 				id="MchdBtbuserInn"
 				type="text"
 				bind:value={currentMchdStep.data.userInn.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_45')}
+				placeholder={t('Mch_BTBMch_45') /* 12 цифр | 12 digits */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userInn.isValid}
 			/>
@@ -475,7 +475,7 @@
 
 	<div class="w-100">
 		<div class="w-v33">
-			<label class="label-close" for="MchdBtbuserPassportNumber">{t('Mch_BTBMch_46')}</label>
+			<label class="label-close" for="MchdBtbuserPassportNumber">{t('Mch_BTBMch_46')}</label> <!-- Серия и номер паспорта | Passport series and number -->
 			<input
 				id="MchdBtbuserPassportNumber"
 				type="text"
@@ -488,7 +488,7 @@
 		</div>
 
 		<div class="w-v33">
-			<label class="label-close" for="MchdBtbuserPassportNumber">{t('Mch_BTBMch_47')}</label>
+			<label class="label-close" for="MchdBtbuserPassportNumber">{t('Mch_BTBMch_47')}</label> <!-- Дата выдачи пасспорта | Passport issue date -->
 			<input
 				id="MchdBtbuserPassportNumber"
 				type="text"
@@ -500,7 +500,7 @@
 			/>
 		</div>
 		<div class="w-v33">
-			<label class="label-close" for="MchdBtbuserPassportUssuerCode">{t('Mch_BTBMch_48')}</label>
+			<label class="label-close" for="MchdBtbuserPassportUssuerCode">{t('Mch_BTBMch_48')}</label> <!-- Код подразделения | Department code -->
 			<input
 				id="MchdBtbuserPassportUssuerCode"
 				type="text"
@@ -515,13 +515,13 @@
 
 	<div class="w-100">
 		<div class="w-v100">
-			<label class="label-close" for="MchdBtbuserPassportIssueer">{t('Mch_BTBMch_49')} </label>
+			<label class="label-close" for="MchdBtbuserPassportIssueer">{t('Mch_BTBMch_49')} </label> <!-- Кем выдан пасорт | Passport issuing authority -->
 			<input
 				id="MchdBtbuserPassportIssueer"
 				type="text"
 				bind:value={currentMchdStep.data.userPassportIssueer.value}
 				disabled={isMainPushed}
-				placeholder={t('Mch_BTBMch_50')}
+				placeholder={t('Mch_BTBMch_50') /* Наименование органа | Authority name */}
 				class="input-gr"
 				class:input-error={!currentMchdStep.data.userPassportIssueer.isValid}
 			/>
@@ -538,7 +538,7 @@
 				class="but-gr"
 			>
 				<span class="text-fill">
-					{t('Mch_BTBMch_51')}
+					{t('Mch_BTBMch_51')} <!-- Завершить 3 этап | Complete Stage 3 -->
 				</span>
 			</button>
 		</div>
@@ -550,7 +550,7 @@
 {#if forthStep}
 	<div class="w-100">
 		<p class="x-self-c x-cont-c with-info">
-			{t('Mch_BTBMch_52')}
+			{t('Mch_BTBMch_52')} <!-- Выберите полномочия | Select authorities -->
 		</p>
 	</div>
 
@@ -574,7 +574,7 @@
 				}
 			>
 				<span class="t-fill x-self-l x-st">
-					{t('Mch_BTBMch_53')}
+					{t('Mch_BTBMch_53')} <!-- Выбрать все машинописные полномочия для взаимодействия с контрагентами | Select all machine-readable authorities for interaction with counterparties -->
 				</span>
 			</button>
 		</div>
@@ -601,7 +601,7 @@
 				>
 					<span class="t-fill w-g100 x-st">
 						{#await currentMchdStep.get_power_info(power)}
-							{t('Mch_BTBMch_54')}
+							{t('Mch_BTBMch_54')} <!-- Загрузка | Loading -->
 						{:then info} 
 							{#if pageManager.lang === 'Ru'} 
 								{info?.code} - {info?.name}
@@ -609,7 +609,7 @@
 								{info?.code} - {info?.name_en}
 							{/if}
 						{:catch error}
-							{t('Mch_BTBMch_55')} {error}
+							{t('Mch_BTBMch_55')} {error} <!-- ошибка - | error - -->
 						{/await}
 					</span>	
 				</button>
@@ -629,7 +629,7 @@
             onclick={switchFirstStep}
         >
             <span class="text-cut">
-                {t('Mch_BTBMch_56')}
+                {t('Mch_BTBMch_56')} <!-- Этап 1 | Stage 1 -->
             </span>
         </button>
     </div>
@@ -642,7 +642,7 @@
             onclick={switchSecondStep}
         >
             <span class="text-cut">
-                {t('Mch_BTBMch_57')}
+                {t('Mch_BTBMch_57')} <!-- Этап 2 | Stage 2 -->
             </span>
         </button>
     </div>
@@ -657,7 +657,7 @@
             onclick={switchThirdStep}
         >
             <span class="text-cut">
-                {t('Mch_BTBMch_58')}
+                {t('Mch_BTBMch_58')} <!-- Этап 3 | Stage 3 -->
             </span>
         </button>
     </div>
@@ -670,7 +670,7 @@
             onclick={switchForthStep}
         >
             <span class="text-cut">
-                {t('Mch_BTBMch_59')}
+                {t('Mch_BTBMch_59')} <!-- Этап 4 | Stage 4 -->
             </span>
         </button>
     </div>
@@ -685,7 +685,7 @@
             onclick={()=>currentMchdStep.loadUser1()}
         >
             <span class="text-cut">
-                {t('Mch_BTBMch_60')}
+                {t('Mch_BTBMch_60')} <!-- Автозаполнение | Autofill -->
             </span>
         </button>
     </div>
@@ -700,11 +700,11 @@
 				{#if isMainPushed}
 					<span class="loading-content">
 						<span class="loading-spinner"></span>
-						{t('Mch_BTBMch_61')}
+						{t('Mch_BTBMch_61')} <!-- Регистрация доверенности | Power of attorney registration -->
 					</span>
 				{:else}
 					<span class=main-batton-span>
-						{t('Mch_BTBMch_62')}
+						{t('Mch_BTBMch_62')} <!-- Зарегистрировать доверенность | Register power of attorney -->
 					</span>
 				{/if}
 		</button>

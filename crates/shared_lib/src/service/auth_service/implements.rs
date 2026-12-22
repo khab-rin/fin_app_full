@@ -221,6 +221,7 @@ pub struct RegInitData {
 #[serde(rename_all = "camelCase")]
 #[ts(rename_all = "camelCase")]
 pub struct RegFilesPathData {
+	pub is_demo: bool,
     pub json_path: String,  
     pub sign_path: String, 
 }

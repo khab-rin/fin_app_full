@@ -25,7 +25,7 @@
 			disabled={false}
 			onclick={goToFnsReports}
 		>
-			{t('Rep_Loa_0')}
+			{t('Rep_Loa_0')} <!-- Отчеты для налоговой | Tax reports -->
 		</button>
 	</div>
 </div>
@@ -38,7 +38,7 @@
 			disabled={false}
 			onclick={goToHomeReports}
 		>
-			{t('Rep_Loa_1')}
+			{t('Rep_Loa_1')} <!-- Внутренние управленческие отчеты | Internal management reports -->
 		</button>
 	</div>
 </div>

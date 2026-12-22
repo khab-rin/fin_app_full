@@ -65,7 +65,7 @@
             disabled={isBTBPushed}
         >
             <span>
-                {t('Mch_Loa_0')}
+                {t('Mch_Loa_0')} <!-- Создать B2B МЧД | Create B2B PoA -->
             </span>
         </button>
     </div>
@@ -80,7 +80,7 @@
             disabled={isFnsPushed}
         >
             <span>
-                {t('Mch_Loa_1')}
+                {t('Mch_Loa_1')} <!-- Создать МЧД для отчетности | Create PoA for reporting -->
             </span>
         </button>
     </div>
@@ -95,7 +95,7 @@
             disabled={isHomePushed}
         >
             <span>
-                {t('Mch_Loa_2')}
+                {t('Mch_Loa_2')} <!-- Создать МЧД для работы в системе | Create PoA for system operations -->
             </span>
         </button>
     </div>
@@ -111,7 +111,7 @@
 
             >
             <span>
-                {t('Mch_Loa_3')}
+                {t('Mch_Loa_3')} <!-- Отправить подписанный МЧД | Submit signed PoA -->
             </span>
         </button>
     </div>
@@ -126,7 +126,7 @@
             onclick={goToShowPowers}
             >
             <span>
-                {t('Mch_Loa_4')}
+                {t('Mch_Loa_4')} <!-- Посмотреть текущие полномочия | View current authorities -->
             </span>
         </button>
     </div>

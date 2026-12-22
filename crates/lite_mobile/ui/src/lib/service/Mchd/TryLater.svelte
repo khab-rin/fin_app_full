@@ -4,6 +4,6 @@
 
 <div>
     <p>
-        {t('Mch_TryLat_0')}
+        {t('Mch_TryLat_0')} <!-- страница ошибки | Error page -->
     </p>
 </div>

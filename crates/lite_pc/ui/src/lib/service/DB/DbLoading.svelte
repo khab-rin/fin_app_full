@@ -47,7 +47,7 @@
 <div class="w-40">
 	<div class="w-v100">
 		<label class="label-close" for="DbMainSync">
-			{t("DB_DbLoa_0")}
+			{t("DB_DbLoa_0")} <!-- Синхронизировать | Synchronize -->
 		</label>
 		<button
 			class="but-gr"
@@ -57,9 +57,9 @@
 			id="DbMainSync"
 		>
 			{#if isFullSyncPushed}
-				<span class="loading-content"><span class="loading-spinner"></span>{t('DB_DbLoa_1')}</span>
+				<span class="loading-content"><span class="loading-spinner"></span>{t('DB_DbLoa_1')}</span> <!-- Синхронизация... | Synchronizing... -->
 			{:else}
-				{t('DB_DbLoa_0')}
+				{t('DB_DbLoa_0')} <!-- Синхронизировать | Synchronize -->
 			{/if}
 		
 		</button>

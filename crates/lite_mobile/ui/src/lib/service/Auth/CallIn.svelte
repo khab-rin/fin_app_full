@@ -65,16 +65,16 @@
 <div class="pooling-section">
     <div class="pooling-active">
         <span class="pooling-dot"></span>
-        {t('Aut_CalIn_0')}
+        {t('Aut_CalIn_0')} <!-- Автоматический мониторинг: Активен | Automatic monitoring: Active -->
     </div>
 
     <div>
-        <p> {t('Aut_CalIn_1')} </p>
+        <p> {t('Aut_CalIn_1')} </p> <!-- Совершите бесплатный звонок по указанному номеру | Make a free call to the specified number -->
         <span class="pooling-info-span">
             {phone}
         </span>
     </div>
     <div class="pooling-timestamp">
-        {t('Aut_CalIn_2')} <strong>{countdown} {t('Aut_CalIn_3')}</strong>
+        {t('Aut_CalIn_2')} <strong>{countdown} {t('Aut_CalIn_3')}</strong> <!-- Следующая проверка через: | Next check in: ; сек | sec -->
     </div>
 </div>

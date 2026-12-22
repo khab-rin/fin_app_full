@@ -41,7 +41,7 @@
 			disabled={isPushedStatementParser}
 		>
 			<span>
-				{t('Ope_Loa_0')}
+				{t('Ope_Loa_0')} <!-- Загрзить проводки из банковской выписки | Upload entries from bank statement -->
 			</span>
 		</button>
 	</div>
@@ -56,7 +56,7 @@
 			disabled={isPushedManualInput}
 		>
 			<span>
-				{t('Ope_Loa_1')}
+				{t('Ope_Loa_1')} <!-- Создать проводки вручную | Create entries manually -->
 			</span>
 		</button>
 	</div>
@@ -71,7 +71,7 @@
 			disabled={isPushedManualInput}
 		>
 			<span>
-				{t('Ope_Loa_2')}
+				{t('Ope_Loa_2')} <!-- Добавить расчетный счет | Add settlement account -->
 			</span>
 		</button>
 	</div>

@@ -1,0 +1,13 @@
+[package]
+name = "w_data_seeder"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rand = "0.10.5"
+reqwest = { workspace = true, features = ["json"] }
+reqwest-middleware = { workspace = true, features = ["json", "query"] }
+reqwest-retry.workspace = true
+shared_lib = { workspace=true }
+
+serde_json = {workspace = true}

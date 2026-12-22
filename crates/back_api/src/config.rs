@@ -17,13 +17,28 @@ pub struct BackApiState {
 }
 
 #[derive(Debug)]
+pub struct DadataRedis {
+	pub time_key: &'static str,
+	pub count_key: &'static str,
+	pub count_value: i32,
+	pub max_time: i32
+}
+
+#[derive(Debug)]
 pub struct RedisKeys {
-	pub dadata_key: &'static str
+	pub dadata: DadataRedis
 }
 
 impl Default for RedisKeys {
 	fn default() -> Self {
-		Self {dadata_key: "dadata:time_lag"}
+		Self {
+			dadata: DadataRedis { 
+				time_key: "dadata:t", 
+				count_key: "dadata:c", 
+				count_value: 9500, 
+				max_time: 3000 
+			}
+		}
 	}
 }
 

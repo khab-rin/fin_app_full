@@ -28,7 +28,7 @@
         {@const CurrentPage = currentMchdStep.getPage}
         <CurrentPage />
     {:else}
-        <p>{t('Mch_MchMan_0')}</p>
+        <p>{t('Mch_MchMan_0')}</p> <!-- Загрузка или ошибка... | Loading or error... -->
     {/if}
 {/key}
 
@@ -41,7 +41,7 @@
 			onclick={goToLoading}
 			>
 			<span>
-				{t('Mch_MchMan_1')}
+				{t('Mch_MchMan_1')} <!-- Меню доверенностей | Power of attorney menu -->
 			</span>
 		</button>
 	</div>
@@ -53,7 +53,7 @@
 			onclick={closeMchd}
 			>
 			<span>
-				{t('Mch_MchMan_2')}
+				{t('Mch_MchMan_2')} <!-- Основной экран | Main screen -->
 			</span>
 		</button>
 	</div>

@@ -13,7 +13,7 @@
 		disabled={pageManager.totalOff}
 	>
 		<span class="bar-icon">🏠</span>
-		<span class="bar-label">{t('MaiFoo_0')}</span>
+		<span class="bar-label">{t('MaiFoo_0')}</span> <!-- Главная | Home -->
 	</button>
 </div>
 
@@ -24,9 +24,9 @@
 	>
 		<span class="bar-icon">📊</span>
 		{#if pageManager.lang == "En"}
-			<span class="bar-label>">{t('MaiFoo_1')}</span>
+			<span class="bar-label>">{t('MaiFoo_1')}</span> <!-- Русский | Русский -->
 		{:else}
-			<span class="bar-label>">{t('MaiFoo_2')}</span>
+			<span class="bar-label>">{t('MaiFoo_2')}</span> <!-- English | English -->
 		{/if}
 	</button>
 </div>
@@ -36,7 +36,7 @@
 		onclick={pageManager.Page = null}
 	>
 		<span class="bar-icon">📅</span>
-		<span class="bar-label">{t('MaiFoo_3')}</span>
+		<span class="bar-label">{t('MaiFoo_3')}</span> <!-- Календарь | Calendar -->
 	</button>
 </div>
 
@@ -44,7 +44,7 @@
 	<button class="but-footer"
 	>
 	<span class="bar-icon">❓</span>
-	<span class="bar-label">{t('MaiFoo_4')}</span>
+	<span class="bar-label">{t('MaiFoo_4')}</span> <!-- Справка | Help -->
 	</button>
 </div>
 

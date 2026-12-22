@@ -4,7 +4,7 @@ use shared_lib::{ProcessError, Status, LL};
 use shared_lib::primitives::frozen::text::{CompInn, Kpp};
 use shared_lib::service::parsers::dadata::implements::*;
 
-use crate::config::BackApiState;
+use crate::config::{BackApiState, DadataRedis};
 
 pub async fn get_dadata_metadata(
     state: &BackApiState, 
@@ -21,36 +21,47 @@ pub async fn get_dadata_metadata(
     let url =  &state.config.dadata.dadata_comp_url;
 
 	let mut redis = state.red_man.clone();
-	let key = state.config.redis_keys.dadata_key;
+	let DadataRedis { 
+		time_key, 
+		count_key, 
+		count_value, 
+		max_time 
+	} = state.config.redis_keys.dadata;
 
 	let script = redis::Script::new(
 		r#"
-			local max_w = 3000
+			local c = tonumber(redis.call("GET", KEYS[2])) or 0
+			if c > tonumber(ARGV[1]) then return -1 end
 			local t = redis.call('TIME')
 			local now = t[1] * 1000 + math.floor(t[2] / 1000)
 			local prev_call_t = tonumber(redis.call("GET", KEYS[1])) or now - 100
 			local next_call_t = math.max(prev_call_t + 100, now)
 			local w = next_call_t - now
-			if w > max_w then return -1 end
-			redis.call("SET", KEYS[1], next_call_t, "PX", max_w + 500)
+			if w > tonumber(ARGV[2]) then return -1 end
+			if c == 0 then 
+				redis.call("SET", KEYS[2], 1, "EX", 86400)
+			else
+				redis.call("SET", KEYS[2], c + 1, "KEEPTTL")
+			end
+			redis.call("SET", KEYS[1], next_call_t)
 			return w
 		"#
 	);
 
 	let wait_us: i64 = match script
-		.key(key)
+		.key(time_key)
+		.key(count_key)
+		.arg(count_value)
+		.arg(max_time)
 		.invoke_async(&mut redis)
-		.await 
-		{
-			Ok(wait_us) => {
-				Status::log(LL::Info, &format!("dadata_wait_time = {}", wait_us));
-				wait_us
-			},
-			Err(err) => {
-				err.process_err(Status::SystemLogicErr, None);
-				return Ok(None);
-			}
-		};
+		.await	 
+	{
+		Ok(w) => w,
+		Err(err) => {
+			err.process_err(Status::SystemLogicErr, None);
+			return Ok(None);
+		}	
+	};
 	
 	if wait_us < 0 {
 		return Ok(None);

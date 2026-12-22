@@ -4,7 +4,9 @@ members = [
     "crates/lite_mobile/src-tauri",
 	"crates/lite_pc/src-tauri", 
     "crates/cryp_serv",
-    "crates/shared_lib"]
+    "crates/shared_lib", 
+	"crates/w_data_seeder"
+]
 resolver = "2"
 
 [workspace.dependencies]

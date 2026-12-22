@@ -20,8 +20,8 @@
             const selected = await openFileDialog({
                 multiple: false,
                 directory: false,
-                title: t('Mch_LenMch_6'),
-                filters: [{name: t('Mch_LenMch_7'), extensions: ['xml']}]
+                title: t('Mch_LenMch_6'), // Выберите XML файл доверенности | Select power of attorney XML file
+                filters: [{name: t('Mch_LenMch_7'), extensions: ['xml']}] // документ xml | XML document
             });
 
             if (selected && typeof selected === 'string') {
@@ -46,7 +46,7 @@
 			const selected = await openFileDialog({
 				multiple: false,
 				directory: false,
-				title: t('Mch_LenMch_8')
+				title: t('Mch_LenMch_8') // Выберите отсоединенный файл подписи | Select detached signature file
 			});
 
 			if (selected && typeof selected === 'string') {
@@ -91,7 +91,7 @@
 <section class="w-40">
     <div class="w-v100">
         <label class="label-close" for="xmlFileInput">
-            {t('Mch_LenMch_0')}
+            {t('Mch_LenMch_0')} <!-- Загрузите путь до XML файла доверенности | Upload the path to the power of attorney XML file -->
         </label>
         <input
             type="text"
@@ -106,7 +106,7 @@
             onclick={getXmlFilePath}
             disabled={isLoadXmlFilePushed}
             >
-            {t('Mch_LenMch_1')}
+            {t('Mch_LenMch_1')} <!-- Загрузите xml файл | Upload XML file -->
         </button>
     </div>
 </section>
@@ -114,7 +114,7 @@
 <section class="w-40">
     <div class="w-v100">
         <label class="label-close" for="sigFileInput">
-            {t('Mch_LenMch_2')}
+            {t('Mch_LenMch_2')} <!-- Загрузите путь до файла ЭЦП | Upload the path to the digital signature file -->
         </label>
   
         <input
@@ -130,7 +130,7 @@
             onclick={getSigFilePath}
             disabled={isLoadSigFilePushed}
             >
-            {t('Mch_LenMch_3')}
+            {t('Mch_LenMch_3')} <!-- Загрузите файл подписи | Upload signature file -->
         </button>
 
     </div>
@@ -147,10 +147,10 @@
 			{#if isLendMchdPushed}
 				<span class="loading-content">
 					<span class="loading-spinner"></span>
-					{t('Mch_LenMch_4')}
+					{t('Mch_LenMch_4')} <!-- Регистрация подписанной доверенности | Signed power of attorney registration -->
 				</span>
 			{:else}
-				<span class="span-close">{t('Mch_LenMch_5')}</span>
+				<span class="span-close">{t('Mch_LenMch_5')}</span> <!-- Отправить файлы на регистрацию | Submit files for registration -->
 			{/if}
     </button>
 </div>

@@ -26,7 +26,7 @@
 {#if operStep.getPage}
     <svelte:component this={operStep.getPage} />
 {:else}
-    <p>{t('Ope_OpeMan_0')}</p>
+    <p>{t('Ope_OpeMan_0')}</p> <!-- Загрузка или ошибка... | Loading or error... -->
 {/if}
 
 
@@ -38,7 +38,7 @@
 			onclick={goToLoading}
 		>
 			<span class="but-bl-span">
-				{t('Ope_OpeMan_1')}
+				{t('Ope_OpeMan_1')} <!-- Меню операций | Operations menu -->
 			</span>
 		</button>
 	</div>

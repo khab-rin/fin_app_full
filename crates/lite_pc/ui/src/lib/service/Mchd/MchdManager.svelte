@@ -29,7 +29,7 @@
 {#if currentMchdStep.getPage}
     <svelte:component this={currentMchdStep.getPage} />
 {:else}
-    <p>{t('Mch_MchMan_0')}</p>
+    <p>{t('Mch_MchMan_0')}</p> <!-- Загрузка или ошибка... | Loading or error... -->
 {/if}
 
 
@@ -41,7 +41,7 @@
 		onclick={goToLoading}
 		>
 		<span class="span-fill">
-			{t('Mch_MchMan_1')}
+			{t('Mch_MchMan_1')} <!-- Меню доверенностей | Power of attorney menu -->
 		</span>
 	</button>
 </section>

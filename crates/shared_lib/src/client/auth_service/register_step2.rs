@@ -19,7 +19,7 @@ pub async fn register_step2(
 
     let failed_result = AuthStep::TryLater { text: AuthInfo::ClientApiSystemError };
 
-    let RegFilesPathData { json_path, sign_path } = data;
+    let RegFilesPathData { json_path, sign_path, is_demo } = data;
 
 	let tauri_json_path = tauri_plugin_fs::FilePath::from_str(json_path)
 		.map_err(|_| Status::FilePathError)?;
@@ -29,18 +29,20 @@ pub async fn register_step2(
 			let ext_info = format!("wrong tauri_json_path = {:?}", tauri_json_path);
 			err.process_err(Status::FileReadError, Some(&ext_info))
 		})?;
-
-
-	let tauri_sign_path = tauri_plugin_fs::FilePath::from_str(sign_path)
-		.map_err(|_| Status::FilePathError)?;
-
-	let sign_file = state.app_handle.fs().read(tauri_sign_path.to_owned())
-		.map_err(|err| {
-			let ext_info = format!("wrong tauri_sign_path = {:?}", tauri_sign_path);
-			err.process_err(Status::FileReadError, Some(&ext_info))
-		})?;
-
 	
+	let sign_file = if *is_demo {
+		vec![]
+	} else {
+		let tauri_sign_path = tauri_plugin_fs::FilePath::from_str(sign_path)
+			.map_err(|_| Status::FilePathError)?;
+
+		state.app_handle.fs().read(tauri_sign_path.to_owned())
+			.map_err(|err| {
+				let ext_info = format!("wrong tauri_sign_path = {:?}", tauri_sign_path);
+				err.process_err(Status::FileReadError, Some(&ext_info))
+			})?
+	};
+
     let reg_files_data = CheckSignDocData {
         init_file, sign_file
     };

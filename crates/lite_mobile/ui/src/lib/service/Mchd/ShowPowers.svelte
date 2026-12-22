@@ -27,7 +27,7 @@
 
 <div class="w-100">
 	<p class="x-self-c x-cont-c with-info">
-		{t('Mch_ShoPow_0')}
+		{t('Mch_ShoPow_0')} <!-- Полномочия для доступа к разделам системы | Authorities for accessing system sections -->
 	</p>
 </div>
 
@@ -36,7 +36,7 @@
 	<div class="w-100">
 		<span class="x-cont-l">
 			{#await currentMchdStep.get_power_info(power)}
-				{t('Mch_ShoPow_1')}
+				{t('Mch_ShoPow_1')} <!-- Загрузка... | Loading... -->
 			{:then info} 
 				{#if pageManager.lang === 'Ru'} 
 					{info?.code} - {info?.name}
@@ -44,7 +44,7 @@
 					{info?.code} - {info?.name_en}
 				{/if}
 			{:catch error}
-				{t('Mch_ShoPow_2')}
+				{t('Mch_ShoPow_2')} <!-- Ошибка | Error -->
 			{/await}
 		</span>
 		
@@ -53,7 +53,7 @@
 
 <div class="w-100">
 	<p class="x-self-c x-cont-c with-info">
-		{t('Mch_ShoPow_3')}
+		{t('Mch_ShoPow_3')} <!-- Полномочия для ЭДО с контрагентами | Authorities for EDI with counterparties -->
 	</p>
 </div>
 
@@ -62,7 +62,7 @@
 	<div class="w-100">
 		<span class="x-cont-l">
 			{#await currentMchdStep.get_power_info(power)}
-				{t('Mch_ShoPow_4')}
+				{t('Mch_ShoPow_4')} <!-- Загрузка... | Loading... -->
 			{:then info} 
 				{#if pageManager.lang === 'Ru'} 
 					{info?.code} - {info?.name}
@@ -70,7 +70,7 @@
 					{info?.code} - {info?.name_en}
 				{/if}
 			{:catch error}
-				{t('Mch_ShoPow_5')}
+				{t('Mch_ShoPow_5')} <!-- Ошибка | Error -->
 			{/await}
 		</span>
 		
@@ -79,7 +79,7 @@
 
 <div class="w-100">
 	<p class="x-self-c x-cont-c with-info">
-		{t('Mch_ShoPow_6')}
+		{t('Mch_ShoPow_6')} <!-- Полномочия для отчетности в ФНС | Authorities for reporting to the Federal Tax Service -->
 	</p>
 </div>
 
@@ -88,7 +88,7 @@
 	<div class="w-100">
 		<span class="x-cont-l">
 			{#await currentMchdStep.get_power_info(power)}
-				{t('Mch_ShoPow_7')}
+				{t('Mch_ShoPow_7')} <!-- Загрузка... | Loading... -->
 			{:then info} 
 				{#if pageManager.lang === 'Ru'} 
 					{info?.code} - {info?.name}
@@ -96,7 +96,7 @@
 					{info?.code} - {info?.name_en}
 				{/if}
 			{:catch error}
-				{t('Mch_ShoPow_8')}
+				{t('Mch_ShoPow_8')} <!-- Ошибка | Error -->
 			{/await}
 		</span>
 		

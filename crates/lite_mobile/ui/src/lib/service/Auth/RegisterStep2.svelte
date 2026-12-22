@@ -20,6 +20,8 @@
         signFilePath.length == 0
     );
 
+	let isDemo = $state(false);
+
 
     async function getJsonFilePath() {
         if (isLoadJsonFile) return;
@@ -28,8 +30,8 @@
             const selected = await openFileDialog({
                 multiple: false,
                 directory: false,
-                title: t('Aut_RegSte1Suc_6'),
-                filters: [{name: t('Aut_RegSte1Suc_7'), extensions: ['json']}]
+                title: t('Aut_RegSte1Suc_6'), // Выберите ранее созданный json файл регистрации | Select the previously created registration JSON file
+                filters: [{name: t('Aut_RegSte1Suc_7'), extensions: ['json']}] // документ json | JSON document
             });
 
             if (selected) {
@@ -57,8 +59,8 @@
             const selected = await openFileDialog({
                 multiple: false,
                 directory: false,
-                title: t('Aut_RegSte1Suc_8'),
-                filters: [{name: t('Aut_RegSte1Suc_9'), extensions: ['sig', 'p7s']}]
+                title: t('Aut_RegSte1Suc_8'), // Выберите отсоединенный файл подписи | Select detached signature file
+                filters: [{name: t('Aut_RegSte1Suc_9'), extensions: ['sig', 'p7s']}] // документ подписи | Signature document
             });
 
             if (selected) {
@@ -83,6 +85,7 @@
         if (isPushedRegister) return;
         isPushedRegister = true;
         let data: RegFilesPathData = {
+			isDemo: isDemo,
             jsonPath: jsonFilePath,
             signPath: signFilePath
         };
@@ -108,7 +111,7 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="jsonFilePath">
-            {t('Aut_RegSte2_0')}
+            {t('Aut_RegSte2_0')} <!-- Загрузите путь до json файла | Upload the path to the JSON file -->
         </label>
         <input
             type="text"
@@ -124,7 +127,7 @@
             onclick={getJsonFilePath}
             disabled={isLoadJsonFile}
         >
-            {t('Aut_RegSte2_1')}
+            {t('Aut_RegSte2_1')} <!-- Загрузите xml файл | Upload XML file -->
         </button>
 
     </div>
@@ -133,7 +136,7 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="signFilePath">
-            {t('Aut_RegSte2_2')}
+            {t('Aut_RegSte2_2')} <!-- Загрузите путь до файла ЭЦП | Upload the path to the digital signature file -->
         </label>
   
         <input
@@ -150,9 +153,44 @@
             onclick={getSignFilePath}
             disabled={isLoadSignFile}
         >
-            {t('Aut_RegSte2_3')}
+            {t('Aut_RegSte2_3')} <!-- Загрузите файл подписи | Upload signature file -->
         </button>
 
+    </div>
+</div>
+
+<div class="w-100">
+	<div class='w-v100'>
+        <label class="label-close" for="AuthStep2IsDemo">
+            {t('Aut_RegSte2_8')}
+			<span class='input-tool' data-input-tool={t('Aut_RegSte2_9')}>?</span>
+        </label>
+		
+		<div class="w-100">
+			<input
+				type="checkbox"
+				class="y-self-c"
+				bind:checked={isDemo}
+			>
+			<button
+				type="button"
+				id="AuthStep2IsDemo"
+				class="but-gr"
+				onclick={()=>{isDemo = !isDemo}}
+				style={isDemo 
+					? "background-color: #15803d !important; border-color: #166534 !important; color: #ffffff !important;" 
+					: ""
+				}
+			>
+				<span class="x-self-c">
+					{#if isDemo}
+						{t("Aut_RegSte2_10")}
+					{:else}
+						{t("Aut_RegSte2_11")}
+					{/if}
+				</span> 
+			</button>
+		</div>
     </div>
 </div>
 
@@ -169,10 +207,10 @@
 			{#if isPushedRegister}
 				<span class="loading-content">
 					<span class="loading-spinner"></span>
-					{t('Aut_RegSte2_4')}
+					{t('Aut_RegSte2_4')} <!-- Регистрация... | Registering... -->
 				</span>
 			{:else}
-				<span class="but-gr-span">{t('Aut_RegSte2_5')}</span>
+				<span class="but-gr-span">{t('Aut_RegSte2_5')}</span> <!-- Отправить файлы на регистрацию | Submit files for registration -->
 			{/if}
 		</button>
 	</div>

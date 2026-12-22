@@ -55,7 +55,7 @@ pub(crate) async fn register_step2(
 
     let CheckSignDocData { 
         init_file, 
-        ..
+        sign_file
     } = data;
 
     let json_content = match String::from_utf8(init_file.clone()) {
@@ -182,66 +182,71 @@ pub(crate) async fn register_step2(
         }
     }
 
-    let crypto_url = format!(
-        "{}/{}",
-        state.config.crypto_servise.url.trim_end_matches('/'),
-        CryptoApiRoutes::CryptoVerifyPerson.get_path().trim_start_matches('/')
-    );
 
-    let response = match state
-        .config
-        .get_inst_client()
-        .post(&crypto_url)
-        .json(&data)
-        .send()
-        .await
-    {
-        Ok(r) => r,
-        Err(err) => {
-            let ext_inf = format!("url = {:?}, is_timeout = {:?}, is_connect = {:?}", crypto_url, err.is_timeout(), err.is_connect());
-            err.process_err(Status::QueryGetRequestErr, Some(&ext_inf));
-            return Ok(failed_result);
-        }
-    };
+	let sign_fields = if !sign_file.is_empty() {
+		let crypto_url = format!(
+			"{}/{}",
+			state.config.crypto_servise.url.trim_end_matches('/'),
+			CryptoApiRoutes::CryptoVerifyPerson.get_path().trim_start_matches('/')
+		);
 
-    if !response.status().is_success() {
-        let status_code = response.status();
-        let error_body = response.text().await.unwrap_or_else(|_| "Failed to read body".to_string());
-        let ext_inf = format!("url = {:?}, http_status = {:?}, response_body = {:?}", crypto_url, status_code, error_body);
-        Status::Tech.process_err(Status::QueryGetRequestErr, Some(&ext_inf));
-        return Ok(failed_result);
-    }
+		let response = match state
+			.config
+			.get_inst_client()
+			.post(&crypto_url)
+			.json(&data)
+			.send()
+			.await
+		{
+			Ok(r) => r,
+			Err(err) => {
+				let ext_inf = format!("url = {:?}, is_timeout = {:?}, is_connect = {:?}", crypto_url, err.is_timeout(), err.is_connect());
+				err.process_err(Status::QueryGetRequestErr, Some(&ext_inf));
+				return Ok(failed_result);
+			}
+		};
 
-    let check_result: PersonSignCheckResult = match response
-            .json()
-            .await {
-        Ok(r) => r,
-        Err(err) => {
-            err.process_err(Status::MappingError, None);
-            return Ok(failed_result);
-        }
-    };
+		if !response.status().is_success() {
+			let status_code = response.status();
+			let error_body = response.text().await.unwrap_or_else(|_| "Failed to read body".to_string());
+			let ext_inf = format!("url = {:?}, http_status = {:?}, response_body = {:?}", crypto_url, status_code, error_body);
+			Status::Tech.process_err(Status::QueryGetRequestErr, Some(&ext_inf));
+			return Ok(failed_result);
+		}
 
-	// Status::log(LL::Info, &format!("check = {}", check_result.text));
+		let check_result: PersonSignCheckResult = match response
+				.json()
+				.await {
+			Ok(r) => r,
+			Err(err) => {
+				err.process_err(Status::MappingError, None);
+				return Ok(failed_result);
+			}
+		};
 
-    if !check_result.is_signed {
-        return Ok(AuthStep::RegisterStep1 {text: AuthInfo::WrongSignFile});
-    }
+		// Status::log(LL::Info, &format!("check = {}", check_result.text));
 
-    let sign_fields = match parse_crypto_fields_org(&check_result.text) {
-        Ok(r) => r,
-        Err(err) => {
-            err.process_err(err, None);
-            return Ok(AuthStep::from_err(&err));  
-        }
-    };
+		if !check_result.is_signed {
+			return Ok(AuthStep::RegisterStep1 {text: AuthInfo::WrongSignFile});
+		}
 
-	// Status::log(LL::Info, &format!("check = {:?}", sign_fields));
+		let s_f = match parse_crypto_fields_org(&check_result.text) {
+			Ok(r) => r,
+			Err(err) => {
+				err.process_err(err, None);
+				return Ok(AuthStep::from_err(&err));  
+			}
+		};
 
+		// Status::log(LL::Info, &format!("check = {:?}", sign_fields));
 
-    if !check_auth_person(&json_data, &sign_fields) {
-        return Ok(AuthStep::RegisterStep1 {text: AuthInfo::WrongSignFile});
-    }
+		if !check_auth_person(&json_data, &s_f) {
+			return Ok(AuthStep::RegisterStep1 {text: AuthInfo::WrongSignFile});
+		}
+		Some(s_f)
+	} else {
+		None
+	};
 
     let salt = SaltString::generate(&mut OsRng);
     let hasher = Argon2::default();
@@ -277,10 +282,19 @@ pub(crate) async fn register_step2(
         }
     };
 
-    if check_auth_manager(&json_data, &sign_fields) && let Err(err) = add_new_manager(&user.user_id).await {
-		err.process_err(err, None);
-		return Ok(failed_result);
-    }
+    
+	if let Some(s_f) = sign_fields {
+		if check_auth_manager(&json_data, &s_f) && let Err(err) = add_new_manager(&user.user_id).await {
+			err.process_err(err, None);
+			return Ok(failed_result);
+		}
+	} else {
+		if let Err(err) = add_new_manager(&user.user_id).await {
+			err.process_err(err, None);
+			return Ok(failed_result);
+		}
+	}
+	
 
     let token = match sql_insert_session_fun(&state.pool_fast, &user.user_id, &device_id).await {
         Ok(t) => t,

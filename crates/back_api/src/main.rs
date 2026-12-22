@@ -29,6 +29,10 @@ use crate::handlers::service::mchd::handler::{
     show_powers_handler
 };
 
+use crate::handlers::service::seeder::handlers::{
+	seeder_gen_companys_handler
+};
+
 use crate::handlers::sql::handlers::{
     get_person_by_inn_handler,
     sql_add_new_contract_handler,
@@ -133,6 +137,9 @@ async fn main() {
 		).route(
 			ApiRoutes::MchdVerivyPower.get_path(),
 			post(verify_user_power_exist_handler)
+		).route(
+			ApiRoutes::SeederCompanys.get_path(), 
+			post(seeder_gen_companys_handler)
 		).route(
             ApiRoutes::SqlContractAddNew.get_path(), 
             post(sql_add_new_contract_handler)

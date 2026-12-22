@@ -27,9 +27,9 @@
         try {
             xmlSavePushed = true;
             const docPath = await save({
-                title: t('Rep_SavFil_4'),
+                title: t('Rep_SavFil_4'), // Сохранить файл | Save file
                 defaultPath: xmlName,
-                filters: [{name: t('Rep_SavFil_5'), extensions: ["xml"]}]
+                filters: [{name: t('Rep_SavFil_5'), extensions: ["xml"]}] // Документы xml | XML documents
             });
 
             if (docPath) {
@@ -57,9 +57,9 @@
         try {
             pdfSavePushed = true;
             const docPath = await save({
-                title: t('Rep_SavFil_6'),
+                title: t('Rep_SavFil_6'), // Сохранить файл | Save file
                 defaultPath: pdfName,
-                filters: [{name: t('Rep_SavFil_7'), extensions: ["pdf"]}]
+                filters: [{name: t('Rep_SavFil_7'), extensions: ["pdf"]}] // Документы pdf | PDF documents
             });
 
             if (docPath) {
@@ -99,7 +99,7 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="xlsFile">
-            {t('Rep_SavFil_0')}
+            {t('Rep_SavFil_0')} <!-- Сохранить XML файл | Save XML file -->
         </label>
         <input
             id="xlsFile"
@@ -113,7 +113,7 @@
             onclick={save_xml_file}
             disabled={xmlSavePushed}
             >
-            {t('Rep_SavFil_1')}
+            {t('Rep_SavFil_1')} <!-- Сохранить | Save -->
         </button>
 
     </div>
@@ -122,7 +122,7 @@
 <div class="w-100">
     <div class="w-v100">
         <label class="label-close" for="xlsFile">
-            {t('Rep_SavFil_2')}
+            {t('Rep_SavFil_2')} <!-- Сохранить PDF файл | Save PDF file -->
         </label>
   
         <input
@@ -137,7 +137,7 @@
             onclick={save_pdf_file}
             disabled={pdfSavePushed}
             >
-            {t('Rep_SavFil_3')}
+            {t('Rep_SavFil_3')} <!-- Сохранить | Save -->
         </button>
     </div>
 </div>

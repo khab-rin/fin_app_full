@@ -53,10 +53,8 @@ resourses/*\:Zone.Identifier
 
 # Локальные скрипты и временные файлы локализации
 lang_exec.py
+lang_exec2.py
 lang_exec.svelte
 lang_exec_dict*.json
 .clineignore
-
-
-
 test.lua

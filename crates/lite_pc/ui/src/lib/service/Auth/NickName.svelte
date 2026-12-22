@@ -85,7 +85,7 @@
 		</ul>
 	{:else}
 		<div class='w-100'>
-			<p>{t('Aut_NicNam_0')}</p>
+			<p>{t('Aut_NicNam_0')}</p> <!-- На этом устройстве еще нет сохраненных аккаунтов | There are no saved accounts on this device yet -->
 		</div>
 	{/if}
 
@@ -97,7 +97,7 @@
 				selectElem('AuthNickNames', '')
 			}}
 		>
-			{t('Aut_NicNam_1')}
+			{t('Aut_NicNam_1')} <!-- Отмена | Cancel -->
 		</button>
 	</div>
 
@@ -116,7 +116,7 @@
 		>
 
 			<span class="text-fill">
-				- {currNick ? currNick : t('Aut_NicNam_2') } -
+				- {currNick ? currNick : t('Aut_NicNam_2') } - <!-- Выберите из доступных пользователей | Select from available users -->
 			</span>
 		</button>
 	</div>
@@ -132,10 +132,10 @@
 				{#if IsPushed}
 					<span class='loading-content'>
 						<span class='loading-spinner'></span>
-						{t('Aut_NicNam_3')}
+						{t('Aut_NicNam_3')} <!-- Подключение | Connecting -->
 					</span>
 				{:else}
-					<span class="text-fill">{t('Aut_NicNam_4')}{currNick}</span>
+					<span class="text-fill">{t('Aut_NicNam_4')}{currNick}</span> <!-- Войти как  | Log in as  -->
 				{/if}
 			</button>
 		{/if}

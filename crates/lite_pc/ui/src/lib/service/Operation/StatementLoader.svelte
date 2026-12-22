@@ -77,8 +77,8 @@
 			const selected = await OpenFileDialog({
 				multiple: false,
 				directory: false,
-				title: t('Ope_StaLoa_DialogTitle'),
-				filters: [{ name: t('Ope_StaLoa_FilterTxt'), extensions: ["txt"] }]
+				title: t('Ope_StaLoa_DialogTitle'), // Выберите банковскую выписку | Select bank statement
+				filters: [{ name: t('Ope_StaLoa_FilterTxt'), extensions: ["txt"] }] // документ txt | TXT document
 			});
 
 			if (selected && typeof selected === 'string') {
@@ -163,7 +163,7 @@
     class="dial-top-l"
     onclick={(e) => { if (e.target === dialogRef) closeAccModal(); }}
 >
-    <h5>{t('Ope_StaLoa_0')}</h5>
+    <h5>{t('Ope_StaLoa_0')}</h5> <!-- Выбор счета | Account selection -->
 	{#if bankAccounts.length > 0}
 		{#each bankAccounts as acc (acc)}
 			<section class="w-100">
@@ -182,7 +182,7 @@
 		{/each}
 		
 	{:else}
-		<p>{t('Ope_StaLoa_1')}</p>
+		<p>{t('Ope_StaLoa_1')}</p> <!-- На этом устройстве еще нет сохраненных счетов | There are no saved accounts on this device yet -->
 	{/if}
 	<section class="w-100">
 		<div class="w-v100">
@@ -191,7 +191,7 @@
 				onclick={closeAccModal}
 				>	
 				<span>
-					{t('Ope_StaLoa_2')}
+					{t('Ope_StaLoa_2')} <!-- Отмена | Cancel -->
 				</span>
 			</button>
 		</div>
@@ -201,7 +201,7 @@
 <section class="w-40">
     <div class="w-v100">
         <label class="label-close" for="statementPath">
-            {t('Ope_StaLoa_3')}
+            {t('Ope_StaLoa_3')} <!-- Укажите путь до файла выписки | Specify the path to the statement file -->
         </label>
         <input
             type="text"
@@ -217,7 +217,7 @@
 			onclick={selectFile}
 			disabled={isPushFileLoad}
 		>
-			{t('Ope_StaLoa_4')}
+			{t('Ope_StaLoa_4')} <!-- Выбрать файл выписки | Select statement file -->
 		</button>
 	</div>
 </section>
@@ -248,7 +248,7 @@
 			disabled={parseStatementDisabled}
 			onclick ={parseStatement}
 		>
-			{t('Ope_StaLoa_5')}
+			{t('Ope_StaLoa_5')} <!-- Загрузить выписку | Upload statement -->
 		</button>
 	</div>
 </section>
@@ -258,14 +258,14 @@
 <section class="w-40">
     <div class="w-v25">
         <label class="label-close" for="inputBic">
-            {t('Ope_StaLoa_6')}
+            {t('Ope_StaLoa_6')} <!-- Введите бик Вашего банка | Enter your bank's BIC -->
         </label>
         <input
             type="text"
             id="inputBic"
             bind:value={bic.value}
             disabled={isPushAddAcc}
-            placeholder={t('Ope_StaLoa_7')}
+            placeholder={t('Ope_StaLoa_7') /* 9 цифр | 9 digits */}
             class="input-ye"
             class:input-error={!bic.isValid}
         />
@@ -273,14 +273,14 @@
 
     <div class="w-v40">
         <label class="label-close" for="operStateLoaderRassAcc">
-            {t('Ope_StaLoa_8')}
+            {t('Ope_StaLoa_8')} <!-- Введите номер расчетного счета | Enter settlement account number -->
         </label>
         <input
             type="text"
             id="operStateLoaderRassAcc"
             bind:value={rasAcc.value}
             disabled={isPushAddAcc}
-            placeholder={t('Ope_StaLoa_9')}
+            placeholder={t('Ope_StaLoa_9') /* 20 цифр | 20 digits */}
             class="input-ye"
             class:input-error={!rasAcc.isValid}
         />
@@ -293,7 +293,7 @@
 			disabled={isPushAddAcc || bankAccReady}
 			onclick ={addAcc}
 		>
-			{t('Ope_StaLoa_10')}
+			{t('Ope_StaLoa_10')} <!-- Добавить расчетный счет | Add settlement account -->
 		</button>
 	</div>
 </section>

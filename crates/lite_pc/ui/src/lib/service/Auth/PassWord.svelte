@@ -49,8 +49,8 @@
 <div class="w-40 x-self-l">
 	<div class='w-v100'>
 		<label class='label-close' for="AuthPassPersInn">
-			{t('Aut_PasWor_0')}
-			<span class='input-tool' data-input-tool={t('Aut_PasWor_1')}>?</span>
+			{t('Aut_PasWor_0')} <!-- ИНН физического лица | Personal Tax ID -->
+			<span class='input-tool' data-input-tool={t('Aut_PasWor_1')}>?</span> <!-- Валидация по алгоритму ФНС | Validation by FTS algorithm -->
 		</label>
 		<input 
 			id="AuthPassPersInn"
@@ -58,7 +58,7 @@
 			type="text" 
 			bind:value={currAuthStep.data.persInn.value} 
 			disabled={isPushed}
-			placeholder={t('Aut_PasWor_2')}
+			placeholder={t('Aut_PasWor_2') /* 12 цифр ИНН ФЛ | 12 digits FL TIN */}
 			class:input-error={!currAuthStep.data.persInn.isValid}
 		/>
 	</div>
@@ -68,8 +68,8 @@
 <div class="w-40 x-self-l">
 	<div class='w-v50'>
 		<label class='label-close' for="AuthPasscompInn">
-			{t('Aut_PasWor_3')}
-			<span class='input-tool' data-input-tool={t('Aut_PasWor_4')}>?</span>
+			{t('Aut_PasWor_3')} <!-- ИНН организации | Organization Tax ID -->
+			<span class='input-tool' data-input-tool={t('Aut_PasWor_4')}>?</span> <!-- Валидация по алгоритму ФНС | Validation by FTS algorithm -->
 		</label>
 		<input 
 			class="input-gr"
@@ -77,14 +77,14 @@
 			type="text" 
 			bind:value={currAuthStep.data.compInn.value}
 			disabled={isPushed}
-			placeholder={t('Aut_PasWor_5')}
+			placeholder={t('Aut_PasWor_5') /* 10 цифр ИНН ЮЛ | 10 digits LE TIN */}
 			class:input-error={!currAuthStep.data.compInn.isValid}/>
 	</div>
 
 	<div class='w-v50'>
 		<label class='label-close' for="AuthPasswkpp">
-			{t('Aut_PasWor_6')}
-			<span class='input-tool' data-input-tool={t('Aut_PasWor_7')}>?</span>
+			{t('Aut_PasWor_6')} <!-- КПП организации | KPP of organization -->
+			<span class='input-tool' data-input-tool={t('Aut_PasWor_7')}>?</span> <!-- Валидация по алгоритму ФНС, для ип - [0, _] | Validation by FTS algorithm, for individual entrepreneurs - [0, _] -->
 		</label>
 		<input 
 			class="input-gr"
@@ -92,21 +92,21 @@
 			type="text" 
 			bind:value={currAuthStep.data.kpp.value}
 			disabled={isPushed} 
-			placeholder={t('Aut_PasWor_8')}
+			placeholder={t('Aut_PasWor_8') /* 9 знаков КПП | 9 KPP characters */}
 			class:input-error={!currAuthStep.data.kpp.isValid}/>
 	</div>
 </div>
 
 <div class="w-40 x-self-l">
 	<div class='w-v50'>
-		<label class='label-close' for="AuthPasswpassword">{t('Aut_PasWor_9')}</label>
+		<label class='label-close' for="AuthPasswpassword">{t('Aut_PasWor_9')}</label> <!-- Пароль | Password -->
 		<input 
 			id="AuthPasswpassword" 
 			class="input-gr"
 			type="password" 
 			bind:value={currAuthStep.data.password.value}
 			disabled={isPushed} 
-			placeholder={t('Aut_PasWor_10')}
+			placeholder={t('Aut_PasWor_10') /* Введите пароль | Enter password */}
 			
 			class:input-error={!currAuthStep.data.password.isValid}/>
 	</div>
@@ -129,7 +129,7 @@
 			id="AuthPassEnterBut"
 		>
 			<span class="span-cut">
-				{#if isPushed}{t('Aut_PasWor_11')}{:else}{t('Aut_PasWor_12')}{/if}
+				{#if isPushed}{t('Aut_PasWor_11')}{:else}{t('Aut_PasWor_12')}{/if} <!-- Вход... | Logging in... ; Отправить | Send -->
 			</span>
 		</button>
 	</div>

@@ -33,7 +33,7 @@
 		onclick={closeDataBase}
 		>
 		<span>
-			{t('DB_DbMai_0')}
+			{t('DB_DbMai_0')} <!-- Основное меню | Main menu -->
 		</span>
 	</button>
 </section>

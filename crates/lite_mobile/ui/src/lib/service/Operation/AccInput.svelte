@@ -41,7 +41,7 @@
 <div class="w-100">
 	<div class="w-v30">
 		<label class="label-close" for="operAccBic">
-			{t('Ope_AccInp_0')}
+			{t('Ope_AccInp_0')} <!-- Введите БИК | Enter BIC -->
 		</label>
 		<input
 			type="text"
@@ -49,14 +49,14 @@
 			id="operAccBic"
 			disabled={false}
 			bind:value={bic.value}
-			placeholder={t('Ope_AccInp_1')}
+			placeholder={t('Ope_AccInp_1') /* 9 цифр | 9 digits */}
 			class:input-error={!bic.isValid}
 		/>
 	</div>
 		
 	<div class="w-v70">
 		<label class="label-close" for="operAccInn">
-			{t('Ope_AccInp_2')}
+			{t('Ope_AccInp_2')} <!-- Введите номер расчетного счета | Enter settlement account number -->
 		</label>
 		<input
 			type="text"
@@ -64,7 +64,7 @@
 			id="operAccInn"
 			disabled={false}
 			bind:value={rasAcc.value}
-			placeholder={t('Ope_AccInp_3')}
+			placeholder={t('Ope_AccInp_3') /* 20 цифр | 20 digits */}
 			class:input-error={!rasAcc.isValid}
 		/>
 	</div>
@@ -81,10 +81,10 @@
 		{#if isNewAccPushed}
 			<span class="loading-content">
 				<span class="loading-spinner"></span>
-				{t('Ope_AccInp_5')}
+				{t('Ope_AccInp_5')} <!-- Добавление... | Adding... -->
 			</span>
 		{:else}
-			{t('Ope_AccInp_4')}
+			{t('Ope_AccInp_4')} <!-- Добавить расчетный счет | Add settlement account -->
 		{/if}
     </button>
 </div>

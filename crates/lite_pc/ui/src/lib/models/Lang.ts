@@ -59,6 +59,11 @@ Aut_RegSte2_4: "Регистрация",
 Aut_RegSte2_5: "Отправить файлы на регистрацию",
 Aut_RegSte2_6: "Выберите один из двух JSON файлов регистрации",
 Aut_RegSte2_7: "Выберите один из двух файлов ЭЦП",
+Aut_RegSte2_8: "Опция режима без ЭЦП",
+Aut_RegSte2_9: "Регистрация в демонстрационном режиме без ЭЦП, вам будут доступны все полномочия",
+Aut_RegSte2_10: "Выключить демо режим",
+Aut_RegSte2_11: "Включить демо режим",
+
 Aut_CalIn_0: "Автоматический мониторинг: Активен",
 Aut_CalIn_1: "Совершите бесплатный звонок по указанному номеру",
 Aut_CalIn_2: "Следующая проверка через: ",
@@ -536,6 +541,10 @@ Aut_RegSte2_4: "Registration",
 Aut_RegSte2_5: "Send files for registration",
 Aut_RegSte2_6: "Select one of two registration JSON files",
 Aut_RegSte2_7: "Select one of two EDS files",
+Aut_RegSte2_8: "No-EDS mode option",
+Aut_RegSte2_9: "Registration in demo mode without EDS, you will have full permissions",
+Aut_RegSte2_10: "Disable demo mode",
+Aut_RegSte2_11: "Enable demo mode",
 Aut_CalIn_0: "Automatic monitoring: Active",
 Aut_CalIn_1: "Make a free call to the specified number",
 Aut_CalIn_2: "Next check in: ",
@@ -965,3 +974,4 @@ export type DictKey = keyof typeof LangDict['Ru'];
 export function t(id: DictKey): string {
 	return LangDict[pageManager.lang][id] ?? id;
 }
+

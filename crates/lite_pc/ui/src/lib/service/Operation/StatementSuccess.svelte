@@ -111,7 +111,7 @@
 {#if processor}
 	<section class="w-40">
 		<h4 class="t-fill w-g100 x-ce">
-			{t('Ope_StaSuc_0')} {processor.unProcceed}
+			{t('Ope_StaSuc_0')} {processor.unProcceed} <!-- Необработанных операций - | Unprocessed transactions - -->
 		</h4>
 	</section>
 {/if}
@@ -120,14 +120,14 @@
 	<section class="w-40">
 		<div class="w-v70">
 			<label class="label-close" for="operStatSuccCtrPtyName">
-				{t('Ope_StaSuc_1')}
+				{t('Ope_StaSuc_1')} <!-- Выбранный контрагент | Selected counterparty -->
 			</label>
 			<input
 				class="input-gr"
 				type="text"
 				id="operStatSuccCtrPtyName"
 				disabled={true}
-				placeholder={t('Ope_StaSuc_2')}
+				placeholder={t('Ope_StaSuc_2') /* Контрагент не выбран | No counterparty selected */}
 				value={processor.curOper.ctrPty?.metadata.comp_name?.short_egrul_name ?? ""}
 				class:input-error={processor.curOper.ctrPty?.comp_id == nulls.value?.id.comp_id}
 			/>
@@ -143,7 +143,7 @@
 				id="OperStatSuccChangCtrty"
 			>	
 				<span class="t-but">
-					{t('Ope_StaSuc_3')}
+					{t('Ope_StaSuc_3')} <!-- Новый контрагент | New counterparty -->
 				</span>
 				
 			</button>
@@ -159,7 +159,7 @@
 				id="OperStatSuccChangCtrty"
 			>	
 				<span class="t-but">
-					{t('Ope_StaSuc_4')}
+					{t('Ope_StaSuc_4')} <!-- Сменить контрагента | Change counterparty -->
 				</span>
 				
 			</button>
@@ -169,7 +169,7 @@
 	<section class=w-60>
 		<div class="w-v33">
 			<label class="label-close" for="operStatSuccDebet">
-				{t('Ope_StaSuc_5')} {processor.curOper.debetStr}
+				{t('Ope_StaSuc_5')} {processor.curOper.debetStr} <!-- Дебет | Debit -->
 			</label>
 			<input
 				class = "input-gr"
@@ -177,14 +177,14 @@
 				id="operStatSuccDebet"
 				bind:value={processor.curOper.data.debet.value}
 				disabled={false}
-				placeholder={t('Ope_StaSuc_6')}
+				placeholder={t('Ope_StaSuc_6') /* Номер счета | Account number */}
 				class:input-error={!processor.curOper.data.debet.isValid}
 			/>
 		</div>
 
 		<div class="w-v33">
 			<label class="label-close" for="operStatSuccCredit">
-				{t('Ope_StaSuc_7')} {processor.curOper.creditStr}
+				{t('Ope_StaSuc_7')} {processor.curOper.creditStr} <!-- Кредит | Credit -->
 			</label>
 			<input
 				class = "input-gr"
@@ -192,7 +192,7 @@
 				id="operStatSuccCredit"
 				bind:value={processor.curOper.data.credit.value}
 				disabled={false}
-				placeholder={t('Ope_StaSuc_8')}
+				placeholder={t('Ope_StaSuc_8') /* Номер счета | Account number */}
 				class:input-error={!processor.curOper.data.credit.isValid ||
 					!processor.curOper.isCompare
 				}
@@ -201,7 +201,7 @@
 
 		<div class="w-v20">
 			<label class="label-close" for="operStatSuccAmnt">
-				{t('Ope_StaSuc_9')}
+				{t('Ope_StaSuc_9')} <!-- Сумма операции | Transaction amount -->
 			</label>
 			<input
 				class = "input-gr"
@@ -209,14 +209,14 @@
 				id="operStatSuccAmnt"
 				bind:value={processor.curOper.data.amount.value}
 				disabled={false}
-				placeholder={t('Ope_StaSuc_10')}
+				placeholder={t('Ope_StaSuc_10') /* xxx.xx | xxx.xx */}
 				class:input-error={!processor.curOper.data.amount.isValid}
 			/>
 		</div>
 
 		<div class="w-v15">
 			<label class="label-close" for="operStatSuccOperDate">
-				{t('Ope_StaSuc_11')}
+				{t('Ope_StaSuc_11')} <!-- Дата операции | Transaction date -->
 			</label>
 			<input
 				class="input-gr"
@@ -224,7 +224,7 @@
 				id="operStatSuccOperDate"
 				bind:value={processor.curOper.data.operDate.value}
 				disabled={false}
-				placeholder={t('Ope_StaSuc_12')}
+				placeholder={t('Ope_StaSuc_12') /* xx.xx.xxxx | xx.xx.xxxx */}
 				class:input-error={!processor.curOper.data.operDate.isValid}
 			/>
 		</div>
@@ -233,14 +233,14 @@
 	<section class="w-40">
 		<div class="w-v60">
 			<label class="label-close" for="operStatSuccContrInfo">
-				{t('Ope_StaSuc_13')}
+				{t('Ope_StaSuc_13')} <!-- Информация о договоре | Contract information -->
 			</label>
 			<input
 				class="input-gr"
 				type="text"
 				id="operStatSuccContrInfo"
 				disabled={true}
-				placeholder={t('Ope_StaSuc_14')}
+				placeholder={t('Ope_StaSuc_14') /* без договора | no contract */}
 				bind:value={processor.curOper.contrStr}
 			/>
 		</div>
@@ -253,7 +253,7 @@
 				onclick={(e)=>openDialogRight(e, "OperStatSeccNewContractDialog")}
 			>
 				<span class="t-fill" use:fitText>
-					{t('Ope_StaSuc_15')}
+					{t('Ope_StaSuc_15')} <!-- Новый договор | New contract -->
 				</span>
 				
 			</button>
@@ -267,7 +267,7 @@
 				onclick={(e)=>openDialogRight(e,"operStatSuccContrDial")}
 			>
 				<span class="t-fill" use:fitText>
-					{t('Ope_StaSuc_16')}
+					{t('Ope_StaSuc_16')} <!-- Список договоров | Contract list -->
 				</span>
 			</button>
 		</div>
@@ -276,7 +276,7 @@
 	<section class="w-20">
 		<div class="w-v100">
 			<label class="label-close" for="StateSuccIsDupl">
-				{t('Ope_StaSuc_17')}
+				{t('Ope_StaSuc_17')} <!-- Признак дубликата | Duplicate flag -->
 			</label>
 			<input
 				class = "input-gr"
@@ -291,7 +291,7 @@
 	<section class="w-60">
 		<div class="w-v100">
 			<label class="t-bl label-close" for="operStatSuccComment">
-				{t('Ope_StaSuc_18')}
+				{t('Ope_StaSuc_18')} <!-- Комментарий операции | Transaction comment -->
 			</label>
 			<p class="t-fill w-g100" id="operStatSuccComment">
 				{processor.curOper.comment}
@@ -308,7 +308,7 @@
 				onclick={() => processor.makeRust()}
 				disabled={!processor.curOper.isValid}
 			>
-				{t('Ope_StaSuc_19')}
+				{t('Ope_StaSuc_19')} <!-- Обработать | Process -->
 			</button>
 		</div>
 	</section>
@@ -320,7 +320,7 @@
 				class="but-pu"
 				onclick={() => processor.prev()}
 			>
-				{t('Ope_StaSuc_20')}
+				{t('Ope_StaSuc_20')} <!-- Пред. операция | Prev. transaction -->
 			</button>
 		</div>
 
@@ -330,7 +330,7 @@
 				class="but-pu"
 				onclick={() => processor.next()}
 			>
-				{t('Ope_StaSuc_21')}
+				{t('Ope_StaSuc_21')} <!-- След. операция | Next transaction -->
 			</button>
 		</div>
 	</section>
@@ -349,10 +349,10 @@
 				{#if isProcessOperationsPushed}
 					<span class="loading-content">
 						<span class="loading-spinner"></span>
-						{t('Ope_StaSuc_23')}
+						{t('Ope_StaSuc_23')} <!-- Сохранение | Saving -->
 					</span>
 				{:else}
-					{t('Ope_StaSuc_22')}
+					{t('Ope_StaSuc_22')} <!-- Сохранить операции | Save transactions -->
 				{/if}
 				
 			</button>
@@ -368,7 +368,7 @@
 >
 	<section class="w-100">
 		<span class="w-g100 t-fill x-ce">
-			{t('Ope_StaSuc_24')}
+			{t('Ope_StaSuc_24')} <!-- Выберите договор | Select contract -->
 		</span>
 	</section>
 	{#if processor && processor.curOper}
@@ -404,14 +404,14 @@
 		<div class="w-100">
 			<div class="w-v100">
 				<label class="label-close" for="OperManualNewContrNum">
-					{t('Ope_StaSuc_25')}
+					{t('Ope_StaSuc_25')} <!-- Номер договора | Contract number -->
 				</label>
 				<input
 					type="text"
 					class="input-ye"
 					id="OperManualNewContrNum"
 					bind:value={processor.curOper.newContrData.contractNum.value}
-					placeholder={t('Ope_StaSuc_26')}
+					placeholder={t('Ope_StaSuc_26') /* Строка до 50 знаков | String up to 50 characters */}
 					class:input-error={!processor.curOper.newContrData.contractNum.isValid}
 				/>
 			</div>
@@ -419,7 +419,7 @@
 		<div class="w-100">
 			<div class="w-v100">
 				<label class="label-close" for="OperManualNewContrDate">
-					{t('Ope_StaSuc_27')}
+					{t('Ope_StaSuc_27')} <!-- Дата договора | Contract date -->
 				</label>
 				<input
 					type="text"
@@ -434,14 +434,14 @@
 		<div class="w-100">
 			<div class="w-v100">
 				<label class="label-close" for="OperManualNewContrTittle">
-					{t('Ope_StaSuc_28')}
+					{t('Ope_StaSuc_28')} <!-- Название договора | Contract name -->
 				</label>
 				<input
 					type="text"
 					class="input-ye"
 					id="OperManualNewContrTittle"
 					bind:value={processor.curOper.newContrData.contractTitle.value}
-					placeholder={t('Ope_StaSuc_29')}
+					placeholder={t('Ope_StaSuc_29') /* Строка до 50 знаков | String up to 50 characters */}
 					class:input-error={!processor.curOper.newContrData.contractTitle.isValid}
 				/>
 			</div>
@@ -449,7 +449,7 @@
 		<div class="w-100">
 			<div class="w-v100">
 				<label class="label-close" for="OperManualNewContrStFDate">
-					{t('Ope_StaSuc_30')}
+					{t('Ope_StaSuc_30')} <!-- Дата начала | Start date -->
 				</label>
 				<input
 					type="text"
@@ -464,7 +464,7 @@
 		<div class="w-100">
 			<div class="w-v100">
 				<label class="label-close" for="OperManualNewContrEndFDate">
-					{t('Ope_StaSuc_31')}
+					{t('Ope_StaSuc_31')} <!-- Дата окончания | End date -->
 				</label>
 				<input
 					type="text"
@@ -479,14 +479,14 @@
 		<div class="w-100">
 			<div class="w-v100">
 				<label class="label-close" for="OperManualNewContrCurrency">
-					{t('Ope_StaSuc_32')}
+					{t('Ope_StaSuc_32')} <!-- Валюта договора | Contract currency -->
 				</label>
 				<input
 					type="text"
 					class="input-ye"
 					id="OperManualNewContrCurrency"
 					bind:value={processor.curOper.newContrData.contractCurrency.value}
-					placeholder={t('Ope_StaSuc_33')}
+					placeholder={t('Ope_StaSuc_33') /* РУБ | RUB */}
 					class:input-error={!processor.curOper.newContrData.contractCurrency.isValid}
 				/>
 			</div>
@@ -494,14 +494,14 @@
 		<div class="w-100">
 			<div class="w-v100">
 				<label class="label-close" for="OperManualNewContramnt">
-					{t('Ope_StaSuc_34')}
+					{t('Ope_StaSuc_34')} <!-- Сумма договора | Contract amount -->
 				</label>
 				<input
 					type="text"
 					class="input-ye"
 					id="OperManualNewContramnt"
 					bind:value={processor.curOper.newContrData.contractTotAmnt.value}
-					placeholder={t('Ope_StaSuc_35')}
+					placeholder={t('Ope_StaSuc_35') /* Сумма в валюте договора | Amount in contract currency */}
 					class:input-error={!processor.curOper.newContrData.contractTotAmnt.isValid}
 				/>
 			</div>
@@ -509,14 +509,14 @@
 		<div class="w-100">
 			<div class="w-v100">
 				<label class="label-close" for="OperManualNewContrDeffDays">
-					{t('Ope_StaSuc_36')}
+					{t('Ope_StaSuc_36')} <!-- Рассрочка в днях | Installment period in days -->
 				</label>
 				<input
 					type="text"
 					class="input-ye"
 					id="OperManualNewContrDeffDays"
 					bind:value={processor.curOper.newContrData.contractDefDays.value}
-					placeholder={t('Ope_StaSuc_37')}
+					placeholder={t('Ope_StaSuc_37') /* Количество дней | Number of days */}
 					class:input-error={!processor.curOper.newContrData.contractDefDays.isValid}
 				/>
 			</div>
@@ -524,14 +524,14 @@
 		<div class="w-100">
 			<div class="w-v100">
 				<label class="label-close" for="OperManualNewContrDescr">
-					{t('Ope_StaSuc_38')}
+					{t('Ope_StaSuc_38')} <!-- Описание договора | Contract description -->
 				</label>
 				<input
 					type="text"
 					class="input-ye"
 					id="OperManualNewContrDescr"
 					bind:value={processor.curOper.newContrData.contractDescr.value}
-					placeholder={t('Ope_StaSuc_39')}
+					placeholder={t('Ope_StaSuc_39') /* Краткое описание | Brief description */}
 					class:input-error={!processor.curOper.newContrData.contractDescr.isValid}
 				/>
 			</div>
@@ -544,7 +544,7 @@
 					onclick={cmdAddNewContract}
 					disabled={!processor.curOper.isNewContractValid || isNewContractPushed}
 				>
-					{t('Ope_StaSuc_40')}
+					{t('Ope_StaSuc_40')} <!-- Добавить договор | Add contract -->
 				</button>
 			</div>
 		</div>
@@ -558,7 +558,7 @@
 	<section class="w-100">
 		<div class="w-v100">
 			<h4 class="t-fill w-g100 x-ce">
-				{t('Ope_StaSuc_41')}
+				{t('Ope_StaSuc_41')} <!-- Выберите контрагента | Select counterparty -->
 			</h4>
 		</div>
 	</section>
@@ -590,7 +590,7 @@
 				disabled={false}
 				onclick={()=>(document.getElementById("operStateSuccAllCompanys") as HTMLDialogElement)?.close()}
 			>
-				{t('Ope_StaSuc_42')}
+				{t('Ope_StaSuc_42')} <!-- Закрыть окно | Close window -->
 			</button>
 		</div>
 	</section>
@@ -603,26 +603,26 @@
 >
 	<div class="w-v40">
 		<label class="label-close" for="operManualNewCtrPryInn">
-			{t('Ope_StaSuc_43')}
+			{t('Ope_StaSuc_43')} <!-- Инн организации | Organization TIN -->
 		</label>
 		<input
 			class="input-ye"
 			id="operManualNewCtrPryInn"
 			type="text"
-			placeholder={t('Ope_StaSuc_44')}
+			placeholder={t('Ope_StaSuc_44') /* 10 | 12 цифр | 10 | 12 digits */}
 			bind:value={compInn.value}
 			class:input-error={!compInn.isValid}
 		/>
 	</div>
 	<div class="w-v40">
 		<label class="label-close" for="operManualNewCtrPryKpp">
-			{t('Ope_StaSuc_45')}
+			{t('Ope_StaSuc_45')} <!-- Кпп орназизации | Organization KPP -->
 		</label>
 		<input
 			class="input-ye"
 			id="operManualNewCtrPryKpp"
 			type="text"
-			placeholder={t('Ope_StaSuc_46')}
+			placeholder={t('Ope_StaSuc_46') /* 10 | 12 цифр | 10 | 12 digits */}
 			bind:value={kpp.value}
 			class:input-error={!kpp.isValid}
 		/>
@@ -635,7 +635,7 @@
 			disabled={!compInn.isValid || !kpp.isValid}
 			onclick={changeCtrpty}
 		>
-			{t('Ope_StaSuc_47')}
+			{t('Ope_StaSuc_47')} <!-- Добавить нового контрагента | Add new counterparty -->
 		</button>
 	</div>
 </dialog>

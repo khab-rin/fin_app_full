@@ -97,7 +97,7 @@
 >	
 	<div class="w-100">
 		<span class="x-self-c x-cont-c with-info">
-			{t("Rep_FnsRep_0")}
+			{t("Rep_FnsRep_0")} <!-- Выберите отчет в налоговую | Select tax report -->
 		</span>
 	</div>
 	
@@ -124,7 +124,7 @@
 >
 	<div class="w-100">
 		<span class="x-self-c x-cont-c with-info">
-			{t("Rep_FnsRep_1")}
+			{t("Rep_FnsRep_1")} <!-- Выберите квартал | Select quarter -->
 		</span>
 	</div>
 
@@ -145,7 +145,7 @@
 <section class="w-100">
 	<div class=w-v100>
 		<label class="label-close" for="ReportFnsSelectedType">
-			{t("Rep_FnsRep_2")}
+			{t("Rep_FnsRep_2")} <!-- Выбранный тип отчета | Selected report type -->
 		</label>
 		<input
 			type="text"
@@ -153,7 +153,7 @@
 			id="ReportFnsSelectedType"
 			disabled={true}
 			bind:value={curType}
-			placeholder={t("Rep_FnsRep_3")}
+			placeholder={t("Rep_FnsRep_3") /* Тип отчета не выбран | No report type selected */}
 		/>
 		<button
 			type="button"
@@ -161,7 +161,7 @@
 			disabled={false}
 			onclick={()=>(document.getElementById("reportsFnsAllTypes") as HTMLDialogElement)?.showModal()}
 		>
-			{t("Rep_FnsRep_4")}
+			{t("Rep_FnsRep_4")} <!-- Открыть список | Open list -->
 		</button>
 	</div>
 </section>
@@ -169,22 +169,22 @@
 <section class="w-100">
 	<div class="w-v33">
 		<label class="label-close" for="taxOrgIdent">
-            {t("Rep_FnsRep_8")}
-            <span class="input-tool" data-input-tool={t('Rep_FnsRep_12')}>?</span>
+            {t("Rep_FnsRep_8")} <!-- 4-значный номер налоговой | 4-digit tax office code -->
+            <span class="input-tool" data-input-tool={t('Rep_FnsRep_12')}>?</span> <!-- если вы уверены что не меняли место регистрации организации и в вашей налоговой не происходило слияний\разделений с момента регистрации вашей организации (ип), то это первые 4 цифры инн. В противном случае посмотрите этот код в сданной отчетности | If you are sure that your organization's registered address has not changed and that your local tax office has not undergone any mergers or divisions since your organization (or individual entrepreneur) was registered, use the first 4 digits of the TIN. Otherwise, find this code in a previously submitted tax report. -->
         </label>
         <input
             id="taxOrgIdent"
             type="text"
             bind:value={fnsCode.value}
             disabled={false}
-            placeholder={t("Rep_FnsRep_9")}
+            placeholder={t("Rep_FnsRep_9") /* Введите 4-значный номер налоговой в которой Вы подаете отчетность | Enter the 4-digit code of the tax office where you submit reports */}
             class="input-gr"
             class:input-error={!fnsCode.isValid}
         />
 	</div>
 	<div class="w-v33">
 		<label class="label-close" for="ReportFnsYear">
-			{t("Rep_FnsRep_5")}
+			{t("Rep_FnsRep_5")} <!-- Введите год | Enter year -->
 		</label>
 		<input
 			type="number"
@@ -198,7 +198,7 @@
 
 	<div class="w-v33">
 		<label class="label-close" for="ReportFnsSelectedQuat">
-			{t("Rep_FnsRep_6")}
+			{t("Rep_FnsRep_6")} <!-- Выберите квартал | Select quarter -->
 		</label>
 		<select
 			id="ReportFnsSelectedQuat"
@@ -207,7 +207,7 @@
 			disabled={false}
 			class:input-error={selectedQuat==null}
 		>
-			<option value={null} disabled selected>{t("Rep_FnsRep_7")}</option>
+			<option value={null} disabled selected>{t("Rep_FnsRep_7")}</option> <!-- Выберите период | Select period -->
 			{#each quats as quat}
 				<option value={quat}>
 					{quat}
@@ -230,10 +230,10 @@
 			{#if isCmdMakeFnsReportFilesPushed}
 				<span class="loading-content">
 					<span class="loading-spinnet"></span>
-					{t("Rep_FnsRep_11")}
+					{t("Rep_FnsRep_11")} <!-- формирование отчета | generating report -->
 				</span>
 			{:else}
-				{t("Rep_FnsRep_10")}
+				{t("Rep_FnsRep_10")} <!-- Сформировать отчет | Generate report -->
 			{/if}
 		</button>
 	</div>

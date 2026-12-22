@@ -42,12 +42,12 @@
     {@const ChosenPage = currAuthStep.getPage}
     <ChosenPage />
 {:else}
-    <p>{t('Aut_AutMan_0')}</p>
+    <p>{t('Aut_AutMan_0')}</p> <!-- Загрузка или ошибка... | Loading or error... -->
 {/if}
 
 
 <div class="w-100">
-	<h6 class="x-self-c x-cont-c"> {t('Aut_AutMan_1')} </h6>
+	<h6 class="x-self-c x-cont-c"> {t('Aut_AutMan_1')} </h6> <!-- Навигация по авторизации | Authorization navigation -->
 </div>
 
 
@@ -60,7 +60,7 @@
 			onclick={goToPassword}
 		>
 			<span class="t-carry-cut">
-				{t('Aut_AutMan_2')}
+				{t('Aut_AutMan_2')} <!-- Вход по паролю | Log in with password -->
 			</span>
 		</button>
 	</div>
@@ -73,7 +73,7 @@
 			onclick={goToRegisterStep1}
 		>	
 			<span class="t-carry-cut">
-				{t('Aut_AutMan_3')}
+				{t('Aut_AutMan_3')} <!-- Регистрация шаг 1 | Registration step 1 -->
 			</span>
 		</button>
 	</div>
@@ -88,7 +88,7 @@
 			onclick={goToRegisterStep2}
 		>
 			<span class="t-carry-cut">
-				{t('Aut_AutMan_4')}
+				{t('Aut_AutMan_4')} <!-- Регистрация шаг 2 | Registration step 2 -->
 			</span>
 			
 		</button>
@@ -102,7 +102,7 @@
 			onclick={goToNickName}
 		>
 			<span class="t-carry-cut">
-				{t('Aut_AutMan_5')}
+				{t('Aut_AutMan_5')} <!-- Войти как | Log in as -->
 			</span>
 		</button>
 	</div>
