@@ -2,21 +2,28 @@ use std::time::Duration;
 use std::fs::OpenOptions;
 use std::io::Write;
 
-use rand::{Rng, RngExt};
-use reqwest::header::{CONTENT_TYPE, ACCEPT, HeaderMap};
 
+use reqwest::header::{CONTENT_TYPE, ACCEPT};
+
+use shared_lib::primitives::frozen::text_base::{String1_1000, String3_129};
+use shared_lib::service::parsers::dadata::implements::CtrprtyMetadata;
 use shared_lib::sql_models::company::implements::Company;
-use shared_lib::{Status, LL};
-use shared_lib::primitives::frozen::text::{CompInn};
+use shared_lib::{ProcessError, Status};
+use shared_lib::primitives::frozen::text::{DateTime, BranchType, CompInn, CompStatus, CompType, Kpp, Okpo, OpfCode};
+use shared_lib::service::parsers::dadata::implements::*;
 use shared_lib::service::api_routes::implements::ApiRoutes;
+use shared_lib::sql_models::id_rules::IdRules;
+
+use crate::gen_data::random::*;
 
 
 const CONN_TIME_OUT: Duration = Duration::from_millis(1000);
 const TOT_TIME_OUT: Duration = Duration::from_millis(7700);
 const REQ_INTERVALS: Duration = Duration::from_millis(500);
 const RETRIES: u32 = 1;
-const BACK_API_URL: &'static str = "http://127.0.0.1";
-const DATA_PATH: &'static str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/companys";
+const BACK_API_URL: &str = "http://127.0.0.1:3000";
+const DATA_PATH: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/companys";
+const DATA_PATH_SINTETIC: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/companys_sint";
 
 
 #[macro_export]
@@ -35,21 +42,22 @@ macro_rules! make_header {
     };
 }
 
-const FIRST_FOUR: [u32; 36] = [1655, 1657, 1658, 1659, 1660, 1650, 7701, 7702, 7703, 7704, 7705, 7706, 7707, 7708, 7709, 7710, 7714, 7715, 7724, 7728, 7736, 7801, 7802, 7804, 7810, 7813, 7814, 7840, 7841, 7842, 6670, 6671, 5406, 5407, 2310, 2311];
 
 pub async fn gen_companys_dadata(
 ) -> Result<(), Status> {
 
+	let mut count = 1;
+
 	let mut file = OpenOptions::new()
 		.create(true)
 		.append(true)
-		.open(DATA_PATH).map_err(|_| Status::Unknown)?;
+		.open(DATA_PATH).map_err(|err| err.process_err(Status::FileReadError, Some("line 46")))?;
 
 	let mut inn_data: Vec<CompInn> = vec![];
 
 	let back_api_url = format!("{}/{}",
-		BACK_API_URL.trim_end_matches('/'), 
-		ApiRoutes::SeederCompanys.get_path().trim_end_matches('/')
+		BACK_API_URL.trim_end_matches('/').trim_start_matches('/'), 
+		ApiRoutes::SeederCompanys.get_path().trim_end_matches('/').trim_start_matches('/')
 	);
 
 	let back_api_header = make_header!([
@@ -72,12 +80,10 @@ pub async fn gen_companys_dadata(
 	let mid_client = reqwest_middleware::ClientBuilder::new(req_client)
 		.with(reqwest_retry::RetryTransientMiddleware::new_with_policy(retry_policy))
 		.build();
+	let mut st_c = 0;
 
-
-	for _ in 0..9500 {
-		if let Some(i) = generate_valid_comp_inn() {
-			inn_data.push(i);
-		}
+	for _ in 0..90000 {
+		inn_data.push(generate_random_comp_inn());
 
 		if inn_data.len() == 30 {
 			
@@ -89,63 +95,151 @@ pub async fn gen_companys_dadata(
 				.await
 			{
 				Ok(r) => r,
-				Err(_) => {return Err(Status::Unknown);}
+				Err(err) => {
+					eprintln!("line = {}, {:?}", 92, err);
+					return Err(Status::ResponseMappingError);}
 			};
 
-			if !response.status().is_success() { return Err(Status::Unknown);}
+			if !response.status().is_success() { 
+				eprintln!("line = {}", 97);
+				return Err(Status::DadataResponseError);}
 
 			let companys: Vec<Company> = match response.json().await {
 				Ok(v) => v,
-				Err(_) => return Err(Status::Unknown)
+				Err(err) => {
+					eprintln!("line = {}, {:?}", 103, err);
+					return Err(Status::MappingError)}
 			};
-			Status::log(LL::Info, &format!("{} new companys were added", companys.len()));
 
-			let json_bytes = serde_json::to_string_pretty(&companys).map_err(|_| Status::Unknown)?;
-			writeln!(file, "{}", json_bytes).map_err(|_| Status::Unknown)?;
+			if companys.is_empty() {
+				st_c += 1;
+			}
 
-			
+			if st_c > 9 { return Ok(());}
+
+			eprintln!("{} were getted from back_api", companys.len());
+
+			for company in companys {
+				let json = serde_json::to_string(&company)
+					.map_err(|err| {
+						eprintln!("line = {}, {:?}", 111, err);
+						Status::MappingError
+					})?;
+
+				writeln!(file, "{}", json)
+					.map_err(|err| {
+						eprintln!("line = {}, {:?}", 117, err);
+						Status::MappingError
+					})?;
+				eprintln!("company {} was writed", count);
+
+				count += 1;
+				
+			}
+
+
 			inn_data = vec![];
 		}
-
 		
 	}
 
-	Err(Status::Unknown)
+	Ok(())
 }
 
 
 
-pub fn generate_valid_comp_inn() -> Option<CompInn> {
-    let mut rng = rand::rng(); // в rand 0.8 используй rand::thread_rng()
-    let weights: [u32; 9] = [2, 4, 10, 3, 5, 9, 4, 6, 8];
 
-    loop {
-        let mut digits = [0u8; 10];
 
-        let ind: usize = rng.random_range(0..=35);
-		let mut val = FIRST_FOUR[ind];
+pub fn gen_sintetic_companys() -> Result<(), Status> {
 
-		for i in (0..4).rev() {
-			digits[i] = (val % 10) as u8;
-			val /= 10;
+	let mut file = OpenOptions::new()
+		.create(true)
+		.append(true)
+		.open(DATA_PATH_SINTETIC).map_err(|err| err.process_err(Status::FileReadError, Some("line 46")))?;
+
+
+	let mut i = 0;
+
+	while i < 10000 {
+		let comp_inn = generate_random_comp_inn();
+		let kpp: Kpp = generate_random_kpp();
+
+		let comp_type: CompType = generate_comp_type(i);
+		let comp_status: CompStatus = generate_comp_status(i);
+
+		let mt = CtrprtyMetadata {
+			kpp: Some(kpp.clone()),
+			main_manager: Some(MainManager {
+				main_manager_fio: Some(gen_ran_str(30).into_boxed_str()),
+				manager_title: Some(gen_ran_str(7).into_boxed_str())
+			}),
+			branch_type: Some(BranchType::new("MAIN")?),
+			kind: Some(gen_ran_str(10)),
+			is_active: Some(IsCompActive { status: Some(comp_status.clone()), code: Some(gen_ran_str(10)) }),
+			opf: Some(OpfData { 
+				full_opf: Some(gen_ran_str(7).into_boxed_str()), 
+				short_opf: Some(gen_ran_str(7).into_boxed_str()), 
+				opf_code: Some(OpfCode::new(gen_ran_opf(i))?) 
+			}),
+			comp_name: Some(DadaCompName { 
+				full_egrul_name: Some(String1_1000::new(&gen_ran_str(15))?), 
+				short_egrul_name: Some(String1_1000::new(&gen_ran_str(10))?), 
+			}),
+			inn: Some(comp_inn.clone()),
+			ogrn: Some(gen_ran_ogrn()),
+			okpo: Some(gen_ran_okpo()),
+			oktmo_company: Some(gen_ran_oktmo()),
+			okogu: Some(gen_ran_okogu()),
+			okfs: Some(gen_ran_okfs()),
+			okved: Some(gen_ran_okved()),
+			ogrn_date_dadata: Some(0),
+			address: Some(AdrWrap { 
+				short_dada_address: Some(gen_ran_str(20).into_boxed_str()), 
+				full_dada_address: Some(gen_ran_str(10).into_boxed_str()), 
+				address_data: Some(gen_ran_addr_data()) }
+			),
+			e_mail: Some(String3_129::unchecked(gen_ran_str(10))),
+			phone: Some(gen_rand_phone()),
+			bank_acc: vec![gen_ran_ras_bic_acc(), gen_ran_ras_bic_acc()],
+			ogrn_date_date: None
+		};
+
+		let rules = IdRules::Company { comp_inn: comp_inn.clone(), kpp: kpp.clone() };
+
+		let comp_id = rules.make_stat_id();
+
+		let company = Company {
+			comp_id,
+			comp_inn,
+			kpp,
+			comp_type,
+			comp_status,
+			metadata: mt,
+			last_update: DateTime::unchecked(chrono::Utc::now())
+		};
+
+		let json = serde_json::to_string(&company)
+			.map_err(|err| {
+				eprintln!("line = {}, {:?}", 111, err);
+				Status::MappingError
+			})?;
+
+		writeln!(file, "{}", json)
+			.map_err(|err| {
+				eprintln!("line = {}, {:?}", 117, err);
+				Status::MappingError
+			})?;
+		if i % 100 == 0 {
+			eprintln!("{}, company were writed", i);
 		}
+		
+		
+		i += 1;
+	}
 
-        for i in 4..9 {
-            digits[i] = rng.random_range(0..=9);
-        }
 
-        let sum: u32 = digits[..9]
-            .iter()
-            .zip(weights.iter())
-            .map(|(&d, &w)| (d as u32) * w)
-            .sum();
 
-        digits[9] = ((sum % 11) % 10) as u8;
+	Ok(())
 
-        let inn_str: String = digits.iter().map(|d| (b'0' + d) as char).collect();
-
-        if let Ok(valid_inn) = CompInn::new(&inn_str) {
-            return Some(valid_inn);
-        }
-    }
 }
+

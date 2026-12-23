@@ -6630,12 +6630,15 @@ dependencies = [
 name = "w_data_seeder"
 version = "0.1.0"
 dependencies = [
+ "chrono",
  "rand 0.10.5",
  "reqwest",
  "reqwest-middleware",
  "reqwest-retry",
  "serde_json",
  "shared_lib",
+ "tokio",
+ "uuid",
 ]
 
 [[package]]

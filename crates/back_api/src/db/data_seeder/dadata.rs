@@ -17,11 +17,8 @@ pub(crate) async fn get_dadata_companys(
 	for c_i in comp_inn {
 		let mts_option = get_dadata_mtd(state, c_i).await
 			.map_err(|err| err.process_err(err, None))?;
-		let mts = if let Some(m) = mts_option {
-			m
-		} else {
-			return Ok(vec![]);
-		};
+		let mts = mts_option.unwrap_or_default();
+
 
 		for m in mts {
 			let comp_opt = make_company(c_i, m).await
@@ -29,6 +26,8 @@ pub(crate) async fn get_dadata_companys(
 			if let Some(c) = comp_opt { res.push(c)}
 		}
 	}
+
+	Status::log(LL::Info, &format!("number of lended companys = {}", res.len()));
 	Ok(res)
 }
 
@@ -162,6 +161,8 @@ pub async fn get_dadata_mtd(
 		}		
 	}
 
+	Status::log(LL::Info, &format!("number of lended companys from dadata get mt funct = {}", res.len()));
+
 	Ok(Some(res))
 }
 
@@ -169,6 +170,9 @@ pub async fn make_company(
 	comp_inn: &CompInn,
 	mut mt: CtrprtyMetadata
 ) -> Result<Option<Company>, Status> {
+
+
+	
 	let ext_info = format!("METADATA PARSE FAILED, inn = {:?}", comp_inn);
 
 	let kpp = if let Some(k) = &mt.kpp {
@@ -179,10 +183,13 @@ pub async fn make_company(
 	};
 
 	let okved = match &mt.okved {
-        Some(o) => o,
+        Some(o_d) => {
+			Status::log(LL::Info, "OKVED CONTAINED");
+			o_d
+		},
         None => {
-            Status::Tech.process_err(Status::MappingError, Some(&ext_info));
-            return Ok(None);
+			Status::log(LL::Info, "OKVED MISSED");
+			"72.19"   
         }
     };
 
@@ -247,6 +254,8 @@ pub async fn make_company(
 
 	let rule = IdRules::Company { comp_inn: comp_inn.clone(), kpp: kpp.clone() };
 	let comp_id = rule.make_stat_id();
+
+	Status::log(LL::Info, "COMPANY SUCCESFULLY FAUNDED");
 
     Ok(Some(Company {
         comp_id,

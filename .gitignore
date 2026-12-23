@@ -52,6 +52,7 @@ resourses/*\:Zone.Identifier
 
 
 # Локальные скрипты и временные файлы локализации
+/crates/w_data_seeder/data
 lang_exec.py
 lang_exec2.py
 lang_exec.svelte
