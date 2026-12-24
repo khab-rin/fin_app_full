@@ -14,7 +14,7 @@ pub async fn make_new_contract_function(
 
 	let comp_id = session.session_user.company.comp_id.clone();
 
-	let rule = IdRules::Contract { comp_id: comp_id.clone(), ctrpty_id: data.ctrpty_id.clone(), contract_num: data.contract_num.clone(), contrac_date: data.contract_date.clone() };
+	let rule = IdRules::Contract { comp_id: comp_id.clone(), ctrpty_id: data.ctrpty_id.clone(), contract_num: data.contract_num.clone(), contract_date: data.contract_date.clone() };
 	let contract_id = rule.make_stat_id();
 
     let user_id = session.session_user.user.user_id.clone();

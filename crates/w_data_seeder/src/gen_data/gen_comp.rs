@@ -13,18 +13,27 @@ use shared_lib::primitives::frozen::text::{DateTime, BranchType, CompInn, CompSt
 use shared_lib::service::parsers::dadata::implements::*;
 use shared_lib::service::api_routes::implements::ApiRoutes;
 use shared_lib::sql_models::id_rules::IdRules;
+use tokio::io::{AsyncBufReadExt, AsyncWriteExt};
 
 use crate::gen_data::random::*;
 
 
-const CONN_TIME_OUT: Duration = Duration::from_millis(1000);
-const TOT_TIME_OUT: Duration = Duration::from_millis(7700);
-const REQ_INTERVALS: Duration = Duration::from_millis(500);
-const RETRIES: u32 = 1;
-const BACK_API_URL: &str = "http://127.0.0.1:3000";
-const DATA_PATH: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/companys";
-const DATA_PATH_SINTETIC: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/companys_sint";
-
+pub const CONN_TIME_OUT: Duration = Duration::from_millis(1000);
+pub const TOT_TIME_OUT: Duration = Duration::from_millis(7700);
+pub const REQ_INTERVALS: Duration = Duration::from_millis(500);
+pub const RETRIES: u32 = 1;
+pub const BACK_API_URL: &str = "http://127.0.0.1:3000";
+pub const COMP_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/companys";
+pub const COMP_SINT_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/companys_sint";
+pub const COMP_IDS_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/comp_ids";
+pub const PERS_SINT_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/persons";
+pub const PERS_IDS_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/pers_ids";
+pub const USER_SINT_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/users";
+pub const USER_IDS_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/user_ids";
+pub const CONTR_SINT_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/contract";
+pub const CONTR_IDS_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/contr_ids";
+pub const OPER_SINT_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/operations";
+pub const OPER_IDS_DATA: &str = "/home/khab-rin/dev/fin_app_full/crates/w_data_seeder/data/oper_ids";
 
 #[macro_export]
 macro_rules! make_header {
@@ -51,7 +60,7 @@ pub async fn gen_companys_dadata(
 	let mut file = OpenOptions::new()
 		.create(true)
 		.append(true)
-		.open(DATA_PATH).map_err(|err| err.process_err(Status::FileReadError, Some("line 46")))?;
+		.open(COMP_DATA).map_err(|err| err.process_err(Status::FileReadError, Some("line 46")))?;
 
 	let mut inn_data: Vec<CompInn> = vec![];
 
@@ -155,7 +164,7 @@ pub fn gen_sintetic_companys() -> Result<(), Status> {
 	let mut file = OpenOptions::new()
 		.create(true)
 		.append(true)
-		.open(DATA_PATH_SINTETIC).map_err(|err| err.process_err(Status::FileReadError, Some("line 46")))?;
+		.open(COMP_SINT_DATA).map_err(|err| err.process_err(Status::FileReadError, Some("line 46")))?;
 
 
 	let mut i = 0;
@@ -237,9 +246,55 @@ pub fn gen_sintetic_companys() -> Result<(), Status> {
 		i += 1;
 	}
 
-
-
 	Ok(())
+}
 
+pub async fn extract_comp_ids() -> Result<(), Status> {
+
+	let mut i = 0;
+
+	let comp_file = tokio::fs::OpenOptions::new()
+		.create(false)
+		.append(false)
+		.read(true)
+		.open(COMP_SINT_DATA)
+		.await
+		.map_err(|_| {
+			eprintln!("");
+			Status::FileReadError
+		})?;
+
+	let reader = tokio::io::BufReader::new(comp_file);
+	let mut lines = reader.lines();
+
+	let comp_ids_file = tokio::fs::OpenOptions::new()
+		.create(true)
+		.append(true)
+		.read(false)
+		.open(COMP_IDS_DATA)
+		.await
+		.map_err(|_| {
+			eprintln!("asdf");
+			Status::FileReadError
+		})?;
+	
+	let mut writer = tokio::io::BufWriter::new(comp_ids_file);
+	
+	while let Some(line) = lines.next_line().await.map_err(|err| {eprintln!("{:?}, line {}", err, 276); Status::FileReadError})? {
+		if line.trim().is_empty() { continue; }
+		let company: Company = serde_json::from_str(&line).map_err(|err| {eprintln!("{:?}, line {}", err, 278); Status::MappingError})?;
+		let out = format!("{}\n", company.comp_id);
+		writer.write_all(out.as_bytes()).await.map_err(|err| {eprintln!("{:?}, line {}", err, 280); Status::FileWriteError})?;
+
+		i += 1;
+		if i % 100 == 0 {
+			eprintln!("{} were executed, id = {:?}", i, company.comp_id);
+		}
+	};
+
+	writer.flush().await.map_err(|err| {eprintln!("{:?}, line {}", err, 288); Status::FileWriteError})?;
+
+	
+	Ok(())
 }
 

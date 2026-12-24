@@ -109,7 +109,7 @@ pub static NULLS: LazyLock<NullRegistry> = LazyLock::new(|| {
         comp_id: comp_id.clone(),
         ctrpty_id: comp_id.clone(),
         contract_num: p.doc_num.clone(),
-        contrac_date: p.date.clone(),
+        contract_date: p.date.clone(),
     }.make_stat_id();
 
 

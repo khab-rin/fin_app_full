@@ -6635,6 +6635,7 @@ dependencies = [
  "reqwest",
  "reqwest-middleware",
  "reqwest-retry",
+ "rust_decimal",
  "serde_json",
  "shared_lib",
  "tokio",

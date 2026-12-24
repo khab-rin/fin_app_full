@@ -4,6 +4,8 @@ use shared_lib::primitives::frozen::text::*;
 use shared_lib::primitives::composite::implements::RasBicAcc;
 use shared_lib::service::parsers::dadata::implements::AddressData;
 use shared_lib::primitives::frozen::text_base::String1_1000;
+use shared_lib::sql_models::operation::account::{Account};
+use shared_lib::sql_models::operation::implements::{DocType};
 
 
 const FIRST_FOUR: [u32; 36] = [1655, 1657, 1658, 1659, 1660, 1650, 7701, 7702, 7703, 7704, 7705, 7706, 7707, 7708, 7709, 7710, 7714, 7715, 7724, 7728, 7736, 7801, 7802, 7804, 7810, 7813, 7814, 7840, 7841, 7842, 6670, 6671, 5406, 5407, 2310, 2311];
@@ -524,5 +526,44 @@ pub fn gen_ran_email() -> Email {
         valid_email
     } else {
         gen_ran_email()
+    }
+}
+
+pub fn gen_ran_acc() -> Account {
+	let mut rng = rand::rng();
+
+	let acc_num = rng.random_range(1..=99);
+	let acc_str = format!("{acc_num:02}");
+
+	if let Ok(acc) = acc_str.parse::<Account>() {
+		acc
+	} else {
+		gen_ran_acc()
+	}
+}
+
+pub fn get_ran_doc_t(n: usize) -> DocType {
+    match n % 21 {
+        0 => DocType::BankOrder,
+        1 => DocType::PaymentOrder,
+        2 => DocType::PaymentOrderDoc,
+        3 => DocType::PaymentClaim,
+        4 => DocType::CollectionOrder,
+        5 => DocType::BankStatement,
+        6 => DocType::CashReceipt,
+        7 => DocType::CashVoucher,
+        8 => DocType::CashCheck,
+        9 => DocType::WaybillTorg12,
+        10 => DocType::Upd,
+        11 => DocType::TransportWaybill,
+        12 => DocType::AcceptanceAct,
+        13 => DocType::ServiceAct,
+        14 => DocType::VatInvoice,
+        15 => DocType::PaymentInvoice,
+        16 => DocType::ReconciliationAct,
+        17 => DocType::AccountingNote,
+        18 => DocType::WriteOffAct,
+        19 => DocType::CorrectionAct,
+        _ => DocType::Other,
     }
 }

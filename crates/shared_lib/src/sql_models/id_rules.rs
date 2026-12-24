@@ -9,7 +9,7 @@ pub enum IdRules {
         comp_id: BoxUuid,
         ctrpty_id: BoxUuid,
         contract_num: DocNum,
-        contrac_date: Date,
+        contract_date: Date,
     },
 	Device { app_str: String },
 	Operation {
@@ -41,14 +41,14 @@ impl IdRules {
                 comp_id,
                 ctrpty_id,
                 contract_num,
-                contrac_date,
+                contract_date,
             } => {
                 format!(
                     "{}-{}-{}-{}",
                     comp_id,
                     ctrpty_id,
                     contract_num,
-                    contrac_date,
+                    contract_date,
                 )
             },
 
