@@ -6,10 +6,11 @@ use gen_data::gen_comp::{
 };
 
 use gen_data::gen_persons::gen_persons_sintetic;
+use gen_data::gen_fabr::ran_fabrice;
 
 #[tokio::main]
 async fn main() {
-    match extract_comp_ids().await {
+    match ran_fabrice().await {
         Ok(()) => println!("Seeding completed successfully"),
         Err(e) => eprintln!("Seeding failed: {:?}", e),
     }

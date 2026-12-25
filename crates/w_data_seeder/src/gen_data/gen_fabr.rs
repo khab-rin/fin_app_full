@@ -1,4 +1,6 @@
-use std::io::BufRead;
+use std::io::{BufRead};
+
+use std::sync::Arc;
 
 use rand::{RngExt};
 use chrono::Duration;
@@ -14,6 +16,7 @@ use shared_lib::sql_models::operation::account::Account;
 use shared_lib::static_data::null_elems::NULLS;
 use shared_lib::sql_models::user::implements::User;
 use shared_lib::sql_models::person::implements::Person;
+use tokio::io::AsyncWriteExt;
 
 use crate::gen_data::gen_persons::gen_ran_person;
 use crate::gen_data::random::*;
@@ -173,7 +176,6 @@ pub async fn gen_rand_operation(
 		NULLS.id.contract_id.clone()
 	};
 
-	let doc_t = rng.random_range(0..=21);
 	let doc_type = get_ran_doc_t(rng.random_range(0..=21));
 
 	let is_storno = rng.random_range(0..=100) > 98;
@@ -221,18 +223,313 @@ pub async fn gen_ran_user(
 }
 
 
+#[derive(Clone)]
+pub struct Writers {
+	person: Arc<tokio::sync::Mutex<tokio::io::BufWriter<tokio::fs::File>>>,
+	pers_ids: Arc<tokio::sync::Mutex<tokio::io::BufWriter<tokio::fs::File>>>,
+	user: Arc<tokio::sync::Mutex<tokio::io::BufWriter<tokio::fs::File>>>,
+	user_ids: Arc<tokio::sync::Mutex<tokio::io::BufWriter<tokio::fs::File>>>,
+	contr: Arc<tokio::sync::Mutex<tokio::io::BufWriter<tokio::fs::File>>>,
+	contr_ids: Arc<tokio::sync::Mutex<tokio::io::BufWriter<tokio::fs::File>>>,
+	oper: Arc<tokio::sync::Mutex<tokio::io::BufWriter<tokio::fs::File>>>,
+	oper_ids: Arc<tokio::sync::Mutex<tokio::io::BufWriter<tokio::fs::File>>>,
+}
+
+#[derive(Clone)]
+pub struct Counter {
+	person: Arc<tokio::sync::Mutex<(i32, i32)>>,
+	user: Arc<tokio::sync::Mutex<(i32, i32)>>,
+	contr: Arc<tokio::sync::Mutex<(i32, i32)>>,
+	oper: Arc<tokio::sync::Mutex<(i32, i32)>>,
+}
+
+
+pub async fn async_gen_data(
+	i: usize,
+	comp_ids: Arc<Vec<BoxUuid>>,
+	writers: Writers,
+	counter: Counter
+) -> Result<(), Status> {
+	let comp_id = &comp_ids[i];
+	let mut rng = rand::make_rng::<rand::rngs::StdRng>();
+	let n = comp_ids.len();
+
+	let mut ctrpty_ids: Vec<&BoxUuid> = vec![];
+	for _ in 0..10 {
+		let ctrpty_ran_n = rng.random_range(0..n);
+		ctrpty_ids.push(&comp_ids[ctrpty_ran_n]);
+	}
+
+	let mut persons: Vec<Person> = vec![];
+	for _ in 0..10 { persons.push(gen_ran_person()?)}
+	let pers_ids: Vec<BoxUuid> = persons.iter().map(|x| x.pers_id.clone()).collect();
+
+	let mut users: Vec<User> = vec![];
+	let mut user_ids: Vec<BoxUuid> = vec![];
+	for pers_id in pers_ids.iter() {
+		let user = gen_ran_user(pers_id, comp_id).await?;
+		user_ids.push(user.user_id.clone());
+		users.push(user);
+	}
+
+	let mut contracts: Vec<Contract> = vec![];
+	let mut contr_ids: Vec<BoxUuid> = vec![];
+
+	let mut operations: Vec<Operation> = vec![];
+	let mut oper_ids: Vec<BoxUuid> = vec![];
+
+	for _ in 0..10 {
+		let user_id = &user_ids[rng.random_range(0..10)];
+		let ctrpty_id = ctrpty_ids[rng.random_range(0..10)];
+		let contract = gen_rand_contr(comp_id, ctrpty_id, user_id).await?;
+		let contr_id = contract.contract_id.clone();
+
+		for _ in 0..10 {
+			let operation = gen_rand_operation(
+				user_id, 
+				comp_id, 
+				Some(ctrpty_id), 
+				Some(&contract)
+			).await?;
+
+			oper_ids.push(operation.oper_id.clone());
+			operations.push(operation);
+		}
+		contr_ids.push(contr_id);
+		contracts.push(contract);
+	}
+
+
+	let mut persons_buf: Vec<u8> = Vec::new();
+	for p in &persons {
+		serde_json::to_writer(&mut persons_buf, p).map_err(|_:serde_json::Error| {
+			eprintln!("{}", std::panic::Location::caller().line());
+			Status::SerializationError
+		})?;
+		persons_buf.push(b'\n');
+	}
+
+	let mut pers_id_buf: Vec<u8> = Vec::new();
+	for p_id in &pers_ids {
+		serde_json::to_writer(&mut pers_id_buf, p_id)
+			.map_err(|_| {
+				eprintln!("{}", std::panic::Location::caller().line());
+				Status::SerializationError
+			})?;
+		pers_id_buf.push(b'\n');
+	}
+
+	let mut contr_buf: Vec<u8> = Vec::new();
+	for c in &contracts {
+		serde_json::to_writer(&mut contr_buf, c)
+			.map_err(|_| {
+				eprintln!("line = {}", std::panic::Location::caller().line());
+				Status::SerializationError
+			})?;
+		contr_buf.push(b'\n');
+	}
+
+	let mut contr_ids_buf: Vec<u8> = Vec::new();
+	for c_id in &contr_ids {
+		serde_json::to_writer(&mut contr_ids_buf, c_id)
+			.map_err(|_| {
+				eprintln!("line = {}", std::panic::Location::caller().line());
+				Status::SerializationError
+			})?;
+		contr_ids_buf.push(b'\n');
+	}
+
+	let mut oper_buf: Vec<u8> = Vec::new();
+	for o in &operations {
+		serde_json::to_writer(&mut oper_buf, o)
+			.map_err(|_| {
+				eprintln!("line = {}", std::panic::Location::caller().line());
+				Status::SerializationError
+			})?;
+		oper_buf.push(b'\n');
+	}
+
+	let mut oper_ids_buf: Vec<u8> = Vec::new();
+	for o_id in &oper_ids {
+		serde_json::to_writer(&mut oper_ids_buf, o_id)
+			.map_err(|_| {
+				eprintln!("line = {}", std::panic::Location::caller().line());
+				Status::SerializationError
+			})?;
+		oper_ids_buf.push(b'\n');
+	}
+
+	let mut user_buf: Vec<u8> = Vec::new();
+	for user in &users {
+		serde_json::to_writer(&mut user_buf, user)
+			.map_err(|_| {
+				eprintln!("line = {}", std::panic::Location::caller().line());
+				Status::SerializationError
+			})?;
+		user_buf.push(b'\n');
+	}
+
+	let mut user_ids_buf: Vec<u8> = Vec::new();
+	for u_id in &user_ids {
+		serde_json::to_writer(&mut user_ids_buf, u_id)
+			.map_err(|_| {
+				eprintln!("line = {}", std::panic::Location::caller().line());
+				Status::SerializationError
+			})?;
+		user_ids_buf.push(b'\n');
+	}
+
+	let person_block = async {
+		let count: Option<i32> = {
+			let mut guard = counter.person.lock().await;
+			guard.0 += persons.len() as i32;
+			if guard.0 - guard.1 >= 1000 {
+				guard.1 = guard.0;
+				Some(guard.0)
+			} else {
+				None
+			}
+		};
+
+		let mut writer = writers.person.lock().await;
+		writer.write_all(&persons_buf).await.map_err(|_| {
+			eprintln!("line = {}", std::panic::Location::caller().line());
+			Status::FileWriteError
+		})?;
+
+		if let Some(c) = count {
+			eprintln!("totally {} persons were added", c);
+		}
+		Ok::<(), Status>(())
+	};
+
+	let person_ids_block = async {
+		let mut writer = writers.pers_ids.lock().await;
+		writer.write_all(&pers_id_buf).await.map_err(|_| {
+			eprintln!("line = {}", std::panic::Location::caller().line());
+			Status::FileWriteError
+		})?;
+		Ok::<(), Status>(())
+	};
+
+	let contr_block = async {
+		let count: Option<i32> = {
+			let mut guard = counter.contr.lock().await;
+			guard.0 += contracts.len() as i32;
+			if guard.0 - guard.1 >= 1000 {
+				guard.1 = guard.0;
+				Some(guard.0)
+			} else {
+				None
+			}
+		};
+
+		let mut writer = writers.contr.lock().await;
+		writer.write_all(&contr_buf).await.map_err(|_| {
+			eprintln!("line = {}", std::panic::Location::caller().line());
+			Status::FileWriteError
+		})?;
+		if let Some(c) = count {
+			eprintln!("totally {} contracts were added", c);
+		}
+		Ok::<(), Status>(())
+	};
+
+	let contr_id_block = async {
+		let mut writer = writers.contr_ids.lock().await;
+		writer.write_all(&contr_ids_buf).await.map_err(|_| {
+			eprintln!("line = {}", std::panic::Location::caller().line());
+			Status::FileWriteError
+		})?;
+		Ok::<(), Status>(())
+	};
+
+	let oper_block = async {
+		let count: Option<i32> = {
+			let mut guard = counter.oper.lock().await;
+			guard.0 += operations.len() as i32;
+			if guard.0 - guard.1 >= 1000 {
+				guard.1 = guard.0;
+				Some(guard.0)
+			} else {
+				None
+			}
+		};
+
+		let mut writer = writers.oper.lock().await;
+		writer.write_all(&oper_buf).await.map_err(|_| {
+			eprintln!("line = {}", std::panic::Location::caller().line());
+			Status::FileWriteError
+		})?;
+		if let Some(c) = count {
+			eprintln!("totally {} contracts were added", c);
+		}
+		Ok::<(), Status>(())
+	};
+
+	let oper_id_block = async {
+		let mut writer = writers.oper_ids.lock().await;
+		writer.write_all(&oper_ids_buf).await.map_err(|_| {
+			eprintln!("line = {}", std::panic::Location::caller().line());
+			Status::FileWriteError
+		})?;
+		Ok::<(), Status>(())
+	};
+
+	let user_block = async {
+		let count: Option<i32> = {
+			let mut guard = counter.user.lock().await;
+			guard.0 += users.len() as i32;
+			if guard.0 - guard.1 >= 1000 {
+				guard.1 = guard.0;
+				Some(guard.0)
+			} else {
+				None
+			}
+		};
+		let mut writer = writers.user.lock().await;
+		writer.write_all(&user_buf).await.map_err(|_| {
+			eprintln!("line = {}", std::panic::Location::caller().line());
+			Status::FileWriteError
+		})?;
+		if let Some(c) = count {
+			eprintln!("totally {} contracts were added", c);
+		}
+		Ok::<(), Status>(())
+	};
+
+	let user_id_block = async {
+		let mut writer = writers.user_ids.lock().await;
+		writer.write_all(&user_ids_buf).await.map_err(|_| {
+			eprintln!("line = {}", std::panic::Location::caller().line());
+			Status::FileWriteError
+		})?;
+		Ok::<(), Status>(())
+	};
+
+	let _ = tokio::try_join!(
+		person_block,
+		person_ids_block,
+		contr_block,
+		contr_id_block,
+		oper_block,
+		oper_id_block,
+		user_block,
+		user_id_block
+	);
+
+	Ok(())
+}
+
 
 pub async fn ran_fabrice() -> Result<(), Status> {
-
-	let mut rng = rand::rng();
-
 	let comp_ids_file = std::fs::OpenOptions::new()
 		.create(false)
 		.append(false)
 		.read(true)
 		.open(COMP_IDS_DATA)
 		.map_err(|_| {
-			eprintln!("");
+			eprintln!("abc");
 			Status::FileReadError
 		})?;
 	
@@ -241,7 +538,10 @@ pub async fn ran_fabrice() -> Result<(), Status> {
 	let mut comp_ids: Vec<BoxUuid> = vec![];
 	for b in reader.lines().flatten() {
 		let comp_id: BoxUuid = serde_json::from_str(&b)
-			.map_err(|err| {eprintln!("{:?}, line {}", err, 278); Status::MappingError})?;
+			.map_err(|err| {
+				eprintln!("{:?}, line {}", err, std::panic::Location::caller().line()); 
+				Status::MappingError
+			})?;
 		comp_ids.push(comp_id);
 	}
 
@@ -259,7 +559,7 @@ pub async fn ran_fabrice() -> Result<(), Status> {
 		.create(true)
 		.append(true)
 		.read(false)
-		.open(PERS_SINT_DATA)
+		.open(PERS_IDS_DATA)
 		.await
 		.map_err(|_| {eprintln!("asdf");Status::FileReadError})?;
 
@@ -267,7 +567,7 @@ pub async fn ran_fabrice() -> Result<(), Status> {
 		.create(true)
 		.append(true)
 		.read(false)
-		.open(PERS_SINT_DATA)
+		.open(USER_SINT_DATA)
 		.await
 		.map_err(|_| {eprintln!("asdf");Status::FileReadError})?;
 
@@ -275,7 +575,7 @@ pub async fn ran_fabrice() -> Result<(), Status> {
 		.create(true)
 		.append(true)
 		.read(false)
-		.open(PERS_SINT_DATA)
+		.open(USER_IDS_DATA)
 		.await
 		.map_err(|_| {eprintln!("asdf");Status::FileReadError})?;
 
@@ -283,7 +583,7 @@ pub async fn ran_fabrice() -> Result<(), Status> {
 		.create(true)
 		.append(true)
 		.read(false)
-		.open(PERS_SINT_DATA)
+		.open(CONTR_SINT_DATA)
 		.await
 		.map_err(|_| {eprintln!("asdf");Status::FileReadError})?;
 
@@ -291,7 +591,7 @@ pub async fn ran_fabrice() -> Result<(), Status> {
 		.create(true)
 		.append(true)
 		.read(false)
-		.open(PERS_SINT_DATA)
+		.open(CONTR_IDS_DATA)
 		.await
 		.map_err(|_| {eprintln!("asdf");Status::FileReadError})?;
 
@@ -299,7 +599,7 @@ pub async fn ran_fabrice() -> Result<(), Status> {
 		.create(true)
 		.append(true)
 		.read(false)
-		.open(PERS_SINT_DATA)
+		.open(OPER_SINT_DATA)
 		.await
 		.map_err(|_| {eprintln!("asdf");Status::FileReadError})?;
 
@@ -307,74 +607,73 @@ pub async fn ran_fabrice() -> Result<(), Status> {
 		.create(true)
 		.append(true)
 		.read(false)
-		.open(PERS_SINT_DATA)
+		.open(OPER_IDS_DATA)
 		.await
 		.map_err(|_| {eprintln!("asdf");Status::FileReadError})?;
 
 
-	let mut pers_wr = tokio::io::BufWriter::new(person_file);
-	let mut pers_ids_wr = tokio::io::BufWriter::new(person_ids_file);
-	let mut user_wr = tokio::io::BufWriter::new(user_file);
-	let mut user_ids_wr = tokio::io::BufWriter::new(user_ids_file);
-	let mut cont_wr = tokio::io::BufWriter::new(contr_file);
-	let mut contr_ids_wr = tokio::io::BufWriter::new(contr_ids_file);
-	let mut oper_wr= tokio::io::BufWriter::new(oper_file);
-	let mut oper_ids_wr = tokio::io::BufWriter::new(oper_ids_file);
+	let pers_wr = tokio::io::BufWriter::new(person_file);
+	let pers_ids_wr = tokio::io::BufWriter::new(person_ids_file);
+	let user_wr = tokio::io::BufWriter::new(user_file);
+	let user_ids_wr = tokio::io::BufWriter::new(user_ids_file);
+	let cont_wr = tokio::io::BufWriter::new(contr_file);
+	let contr_ids_wr = tokio::io::BufWriter::new(contr_ids_file);
+	let oper_wr= tokio::io::BufWriter::new(oper_file);
+	let oper_ids_wr = tokio::io::BufWriter::new(oper_ids_file);
 
-	let mut pers_c = 0;
-	let mut contr_c = 0;
-	let mut users_c = 0;
-	let mut oper_c = 0;
+	let writers = Writers {
+		person: Arc::new(tokio::sync::Mutex::new(pers_wr)),
+		pers_ids: Arc::new(tokio::sync::Mutex::new(pers_ids_wr)),
+		user: Arc::new(tokio::sync::Mutex::new(user_wr)),
+		user_ids: Arc::new(tokio::sync::Mutex::new(user_ids_wr)),
+		contr: Arc::new(tokio::sync::Mutex::new(cont_wr)),
+		contr_ids: Arc::new(tokio::sync::Mutex::new(contr_ids_wr)),
+		oper: Arc::new(tokio::sync::Mutex::new(oper_wr)),
+		oper_ids: Arc::new(tokio::sync::Mutex::new(oper_ids_wr)),
+	};
+
+	let counter = Counter {
+		person: Arc::new(tokio::sync::Mutex::new((0, 0))),
+		contr: Arc::new(tokio::sync::Mutex::new((0, 0))),
+		oper: Arc::new(tokio::sync::Mutex::new((0, 0))),
+		user: Arc::new(tokio::sync::Mutex::new((0, 0))),
+	};
+
+	let comp_ids_arc = Arc::new(comp_ids);
+
+	let mut handles = Vec::with_capacity(n);
 
 	for i in 0..n {
-		let comp_id = &comp_ids[i];
+		let comp_ids_clone = comp_ids_arc.clone();
+		let writers_clone = writers.clone();
+		let counter_clone = counter.clone();
 
-		let mut ctrpty_ids: Vec<&BoxUuid> = vec![];
-		for _ in 0..5 {
-			let ctrpty_ran_n = rng.random_range(0..n);
-			ctrpty_ids.push(&comp_ids[ctrpty_ran_n]);
-		}
-
-		let mut persons: Vec<Person> = vec![];
-		for _ in 0..10 { persons.push(gen_ran_person()?)}
-		let pers_ids: Vec<BoxUuid> = persons.iter().map(|x| x.pers_id.clone()).collect();
-
-		let mut users: Vec<User> = vec![];
-		let mut user_ids: Vec<BoxUuid> = vec![];
-		for pers_id in pers_ids.iter() {
-			let user = gen_ran_user(pers_id, comp_id).await?;
-			user_ids.push(user.user_id.clone());
-			users.push(user);
-		}
-
-		let mut contracts: Vec<Contract> = vec![];
-		let mut contr_ids: Vec<BoxUuid> = vec![];
-
-		let mut operations: Vec<Operation> = vec![];
-		let mut oper_ids: Vec<BoxUuid> = vec![];
-
-		for _ in 0..10 {
-			let user_id = &user_ids[rng.random_range(0..10)];
-			let ctrpty_id = ctrpty_ids[rng.random_range(0..10)];
-			let contract = gen_rand_contr(comp_id, ctrpty_id, user_id).await?;
-			let contr_id = contract.contract_id.clone();
-
-			for _ in 0..10 {
-				let operation = gen_rand_operation(
-					user_id, 
-					comp_id, 
-					Some(ctrpty_id), 
-					Some(&contract)
-				).await?;
-
-				oper_ids.push(operation.oper_id.clone());
-				operations.push(operation);
-			}
-		}
-		
-
-		
+		let handle = tokio::spawn(async move {
+			async_gen_data(
+				i, 
+				comp_ids_clone, 
+				writers_clone, 
+				counter_clone
+			).await
+		});
+		handles.push(handle);
 	}
+
+	for handle in handles {
+		handle.await.map_err(|_| {
+			eprintln!("line = {}", std::panic::Location::caller().line());
+			Status::Unknown
+		})??;
+	}
+
+	writers.person.lock().await.flush().await.map_err(|_| Status::FileWriteError)?;
+	writers.pers_ids.lock().await.flush().await.map_err(|_| Status::FileWriteError)?;
+	writers.user.lock().await.flush().await.map_err(|_| Status::FileWriteError)?;
+	writers.user_ids.lock().await.flush().await.map_err(|_| Status::FileWriteError)?;
+	writers.contr.lock().await.flush().await.map_err(|_| Status::FileWriteError)?;
+	writers.contr_ids.lock().await.flush().await.map_err(|_| Status::FileWriteError)?;
+	writers.oper.lock().await.flush().await.map_err(|_| Status::FileWriteError)?;
+	writers.oper_ids.lock().await.flush().await.map_err(|_| Status::FileWriteError)?;
 
 
 
