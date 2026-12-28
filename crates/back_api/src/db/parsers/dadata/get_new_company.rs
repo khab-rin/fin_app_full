@@ -112,7 +112,7 @@ pub(crate) async fn get_dadata_company(
         comp_inn: comp_inn.clone(),
         kpp,
         comp_type,  
-        comp_status:comp_state.clone(),
+        comp_status: *comp_state,
         metadata,
         last_update: DateTime::unchecked(chrono::Utc::now())
     }))

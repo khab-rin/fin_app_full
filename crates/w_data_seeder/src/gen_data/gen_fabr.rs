@@ -383,7 +383,7 @@ pub async fn async_gen_data(
 		let count: Option<i32> = {
 			let mut guard = counter.person.lock().await;
 			guard.0 += persons.len() as i32;
-			if guard.0 - guard.1 >= 1000 {
+			if guard.0 - guard.1 >= 10000 {
 				guard.1 = guard.0;
 				Some(guard.0)
 			} else {
@@ -416,7 +416,7 @@ pub async fn async_gen_data(
 		let count: Option<i32> = {
 			let mut guard = counter.contr.lock().await;
 			guard.0 += contracts.len() as i32;
-			if guard.0 - guard.1 >= 1000 {
+			if guard.0 - guard.1 >= 10000 {
 				guard.1 = guard.0;
 				Some(guard.0)
 			} else {
@@ -448,7 +448,7 @@ pub async fn async_gen_data(
 		let count: Option<i32> = {
 			let mut guard = counter.oper.lock().await;
 			guard.0 += operations.len() as i32;
-			if guard.0 - guard.1 >= 1000 {
+			if guard.0 - guard.1 >= 10000 {
 				guard.1 = guard.0;
 				Some(guard.0)
 			} else {
@@ -462,7 +462,7 @@ pub async fn async_gen_data(
 			Status::FileWriteError
 		})?;
 		if let Some(c) = count {
-			eprintln!("totally {} contracts were added", c);
+			eprintln!("totally {} operations were added", c);
 		}
 		Ok::<(), Status>(())
 	};
@@ -480,7 +480,7 @@ pub async fn async_gen_data(
 		let count: Option<i32> = {
 			let mut guard = counter.user.lock().await;
 			guard.0 += users.len() as i32;
-			if guard.0 - guard.1 >= 1000 {
+			if guard.0 - guard.1 >= 10000 {
 				guard.1 = guard.0;
 				Some(guard.0)
 			} else {
@@ -493,7 +493,7 @@ pub async fn async_gen_data(
 			Status::FileWriteError
 		})?;
 		if let Some(c) = count {
-			eprintln!("totally {} contracts were added", c);
+			eprintln!("totally {} users were added", c);
 		}
 		Ok::<(), Status>(())
 	};
@@ -536,13 +536,20 @@ pub async fn ran_fabrice() -> Result<(), Status> {
 	let reader = std::io::BufReader::new(comp_ids_file);
 
 	let mut comp_ids: Vec<BoxUuid> = vec![];
-	for b in reader.lines().flatten() {
-		let comp_id: BoxUuid = serde_json::from_str(&b)
-			.map_err(|err| {
-				eprintln!("{:?}, line {}", err, std::panic::Location::caller().line()); 
-				Status::MappingError
-			})?;
+
+	for b in reader.lines() {
+		let line = b.map_err(|err|{
+			eprintln!("err = {:?}, line = {}", err, std::panic::Location::caller().line());
+			Status::FileReadError
+		})?;
+		let trimmed = line.trim();
+		if trimmed.is_empty() { continue; }
+		let comp_id = BoxUuid::new(&trimmed).map_err(|err| {
+			eprintln!("str = {:?}, line = {}", trimmed, std::panic::Location::caller().line());
+			err
+		})?;
 		comp_ids.push(comp_id);
+
 	}
 
 	let n = comp_ids.len();

@@ -96,3 +96,25 @@ impl IdRules {
         )
     }
 }
+
+pub enum RedisKey {
+    Company,
+    Person,
+    Contract,
+    Operation,
+    User,
+}
+
+impl RedisKey {
+    pub fn make_red_key(self, id: &BoxUuid) -> String {
+        let prefix = match self {
+            RedisKey::Company => "company",
+            RedisKey::Person => "person",
+            RedisKey::Contract => "contract",
+            RedisKey::Operation => "operation",
+            RedisKey::User => "user",
+        };
+
+        format!("{}:[{}]", prefix, id.as_ref())
+    }
+}
