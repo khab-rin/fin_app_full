@@ -12,7 +12,7 @@ use crate::config::BackApiState;
 
 use crate::db::sql_queries::users::get::que::sql_get_comp_id_by_user_id_function;
 use crate::db::sql_queries::operations::add::que::sql_insert_update_operation_function;
-use crate::db::sql_queries::companys::get::que::get_company_option_by_id;
+use crate::db::sql_queries::companys::get::que::sql_get_company_option_by_id_function;
 use crate::db::sql_queries::operations::get::que::{
 	sql_get_operation_ids_by_comp_id_function,
 	sql_get_operation_by_id_function
@@ -85,7 +85,7 @@ pub async fn sync_all_operations(
 
 	for operation in server_operations.iter() {
 		let comp_id = &operation.ctrpty_id;
-		match get_company_option_by_id(&mut *tx, comp_id).await {
+		match sql_get_company_option_by_id_function(&mut *tx, comp_id).await {
 			Ok(Some(c)) => server_companys.push(c),
 			Ok(None) => {},
 			Err(err) => {

@@ -516,7 +516,7 @@ pub async fn async_gen_data(
 		oper_id_block,
 		user_block,
 		user_id_block
-	);
+	)?;
 
 	Ok(())
 }

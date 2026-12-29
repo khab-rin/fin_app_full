@@ -3,7 +3,7 @@ use shared_lib::primitives::frozen::text::{CompInn, Kpp, BoxUuid, CompStatus, Co
 use shared_lib::sql_models::company::implements::{Company, CompanyDto};
 
 
-pub(crate) async fn get_company_option_by_id<'t, E>(
+pub(crate) async fn sql_get_company_option_by_id_function<'t, E>(
     conn: E,
     comp_id: &BoxUuid
 ) -> Result<Option<Company>, Status> 

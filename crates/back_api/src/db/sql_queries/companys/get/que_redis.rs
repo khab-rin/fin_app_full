@@ -1,3 +1,5 @@
+use std::borrow::Borrow;
+
 use shared_lib::{Status, LL};
 use shared_lib::primitives::frozen::text::BoxUuid;
 use shared_lib::sql_models::company::implements::Company;
@@ -5,17 +7,19 @@ use shared_lib::sql_models::id_rules::RedisKey;
 
 use crate::config::BackApiState;
 
-pub async fn get_redis_companys(
+pub async fn get_redis_companys<T>(
 	state: &BackApiState,
-	ids: &[BoxUuid]
-) -> Result<Vec<Option<Company>>, Status> {
+	ids: &[T]
+) -> Result<Vec<Option<Company>>, Status> 
+where T: Borrow<BoxUuid>,
+{
 	if ids.is_empty() {
 		return Ok(vec![]);
 	}
 	
 	let red_keys: Vec<String> = ids
 		.iter()
-		.map(|x: &BoxUuid| RedisKey::Company.make_red_key(x))
+		.map(|x| RedisKey::Company.make_red_key(x.borrow()))
 		.collect();
 
 	let mut redis = state.red_man.clone();
@@ -65,18 +69,21 @@ pub async fn get_redis_companys(
 }
 
 
-pub async fn set_redis_companys(
+pub async fn set_redis_companys<T>(
 	state: &BackApiState,
-	companys: &[Company]
-) -> Result<(), Status> {
+	companys: &[T]
+) -> Result<(), Status> 
+where T: Borrow<Company>,
+{
 
 	let mut redis_keys = Vec::with_capacity(companys.len());
 	let mut redis_comp = Vec::with_capacity(companys.len());
 
 	for c in companys {
-		match serde_json::to_string(c) {
+		let comp = c.borrow();
+		match serde_json::to_string(comp) {
 			Ok(json) => {
-				redis_keys.push(RedisKey::Company.make_red_key(&c.comp_id));
+				redis_keys.push(RedisKey::Company.make_red_key(&comp.comp_id));
 				redis_comp.push(json);
 			}
 			Err(err) => {

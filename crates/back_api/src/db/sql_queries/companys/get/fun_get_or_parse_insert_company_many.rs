@@ -1,72 +1,90 @@
 use futures::future::try_join_all;
 
-use shared_lib::{Status, ProcessError, LL};
+use shared_lib::{Status, ProcessError};
+use shared_lib::primitives::frozen::text::BoxUuid;
 use shared_lib::sql_models::company::implements::{CompCrateData, Company};
-
+use shared_lib::sql_models::id_rules::IdRules;
 
 use crate::config::BackApiState;
 
-use crate::db::sql_queries::companys::get::que::sql_get_company_by_inn_kpp_function;
+use crate::db::sql_queries::companys::get::que::sql_get_company_option_by_id_function;
 use crate::db::sql_queries::companys::add::que::sql_insert_update_company_function;
 use crate::db::parsers::dadata::get_new_company::get_dadata_company;
+use crate::db::sql_queries::companys::get::que_redis::{get_redis_companys, set_redis_companys, };
 
 pub async fn get_or_parse_insert_company_many_function(
 	state: &BackApiState,
 	data: Vec<CompCrateData>
 ) -> Result<Vec<Company>, Status> {
 
-	let mut server_companys: Vec<Company> = vec![];
-	let mut new_companys: Vec<Company> = vec![];
-	let mut new_keys: Vec<CompCrateData> = vec![];
+	let n = data.len();
 
+	let ids: Vec<BoxUuid> = data.iter().map(|x| {
+		let rule = IdRules::Company { comp_inn: x.comp_inn.clone(), kpp: x.kpp.clone() };
+		rule.make_stat_id()
+	}).collect();
+
+	let redis_companys: Vec<Option<Company>> = get_redis_companys(state, &ids).await.map_err(|err| err.process_err(err, None))?;
+
+	let mut server_companys: Vec<Option<Company>> = vec![None; n];
 	let mut conn = state.pool_fast.acquire().await
 		.map_err(|err| err.process_err(Status::SqlPoolErr, None))?;
 
-	for pair in data {
-		let server_company_option = sql_get_company_by_inn_kpp_function(
-			&mut *conn, &pair.comp_inn, &pair.kpp
-		).await.map_err(|err| err.process_err(err, None))?;
-		if let Some(c) = server_company_option {
-			server_companys.push(c);
-		} else {
-			new_keys.push(pair);
-		}
+	for (i, id) in ids.iter().enumerate() {
+		if redis_companys[i].is_some() { continue;}
+		server_companys[i] = sql_get_company_option_by_id_function(&mut *conn, id).await.map_err(|err| err.process_err(err, None))?;
 	}
+
 	drop(conn);
 
-	let mut dadata_tasks = Vec::with_capacity(new_keys.len());
+	let mut dadata_companys: Vec<Option<Company>> = vec![None; n];
+	let mut dadata_tasks = Vec::with_capacity(n);
 
-	for key in new_keys {
-		let future = async move {
-			let new_company_option = get_dadata_company(state, &key.comp_inn, &key.kpp)
-				.await.map_err(|err| err.process_err(err, None))?;
-			if new_company_option.is_none() {
-				Status::log(LL::Info, &format!("Company not founded in datata, comp_inn = {:?}, kpp = {:?}", key.comp_inn, key.kpp));
-			}
-			Ok::<_, Status>(new_company_option)
+	for (i, p) in data.iter().enumerate() {
+		if redis_companys[i].is_some() || server_companys[i].is_some() { continue; }
+		let c_i = &p.comp_inn;
+		let kp = &p.kpp;
+
+		let f = async move {
+			let dadata_comp = get_dadata_company(state, c_i, kp).await.map_err(|err| err.process_err(err, None))?;
+			Ok::<_, Status>((i, dadata_comp))
 		};
-		dadata_tasks.push(future);
+		dadata_tasks.push(f);
 	}
 
-	let mut dadata_companys = try_join_all(dadata_tasks).await
-		.map_err(|err| err.process_err(err, None))?;
+	for (i, c) in try_join_all(dadata_tasks).await? {
+		dadata_companys[i] = c;
+	}
 
-	while let Some(comp_option) = dadata_companys.pop() {
-		if let Some(new_company) = comp_option {
-			new_companys.push(new_company);
+	let mut tx = state.pool_fast.begin().await.map_err(|err| {
+		let info = &format!("sqlx_err = {:?}", err);
+		err.process_err(Status::SqlPoolErr, Some(info.as_str()))
+	})?;
+
+	for c in dadata_companys.iter().flatten() {
+		sql_insert_update_company_function(&mut *tx, c).await.map_err(|err| err.process_err(err, None))?;
+	}
+
+	tx.commit().await.map_err(|err| {
+		let info = &format!("sqlx_err = {:?}", err);
+		err.process_err(Status::SqlPoolErr, Some(info.as_str()))
+	})?;
+
+	let mut redis_set_companys: Vec<&Company> = vec![];
+	for i in 0..n {
+		if let Some(c) = &server_companys[i] {
+			redis_set_companys.push(c);
+		} else if let Some(c) = &dadata_companys[i] {
+			redis_set_companys.push(c);
 		}
 	}
 
-	let mut tx = state.pool_fast.begin().await.map_err(|err| err.process_err(Status::SqlPoolErr, None))?;
+	set_redis_companys(state, &redis_set_companys).await.map_err(|err| err.process_err(err, None))?;
 
-	for new_company in new_companys.iter() {
-		sql_insert_update_company_function(&mut *tx, new_company).await
-			.map_err(|err| err.process_err(err, None))?;
-	}
+	let mut res: Vec<Company> = Vec::with_capacity(n);
+	res.extend(redis_companys.into_iter().flatten());
+	res.extend(server_companys.into_iter().flatten());
+	res.extend(dadata_companys.into_iter().flatten());
 
-	tx.commit().await.map_err(|err| err.process_err(Status::SqlCommitErr, None))?;
-
-	server_companys.extend(new_companys);
-
-	Ok(server_companys)
+	Ok(res)
 }
