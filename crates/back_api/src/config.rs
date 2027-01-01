@@ -1,7 +1,7 @@
 use std::sync::OnceLock;
 
 use reqwest::header::{HeaderMap, HeaderName, CONTENT_TYPE, ACCEPT, AUTHORIZATION};
-use serde::{Deserialize};
+use serde::{Deserialize, Serialize};
 
 
 use shared_lib::{Status, LL};
@@ -46,6 +46,9 @@ impl Default for RedisKeys {
 pub struct Config {
     #[serde(skip)]
     pub data_base: DataBase,
+	#[serde(skip)]
+	pub is_real: bool,
+
     pub network: NetWork,
     pub postgresql_options: PostgresQlOptions,
     pub dadata: Dadata,
@@ -105,10 +108,15 @@ impl Config {
         static INSTANCE: OnceLock<Config> = OnceLock::new();
         INSTANCE.get_or_init(|| {
             dotenvy::dotenv().ok();
+
             let toml_str = include_str!("../config.toml"); 
 
             let mut config: Config = toml::from_str(toml_str)
                 .expect("CONFIG_TOML_PARSE_ERROR!!!");
+
+			config.is_real = std::env::var("IS_REAL")
+				.map(|v| v.trim().to_lowercase() != "false")
+				.unwrap_or(true);
 
             config.data_base.database_url = std::env::var("DATABASE_URL")
                 .expect("MISSING_ENV_DATABASE_URL!!");

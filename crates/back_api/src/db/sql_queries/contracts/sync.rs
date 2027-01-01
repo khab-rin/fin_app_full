@@ -27,6 +27,20 @@ pub async fn sync_all_contracts(
 		return Ok(failed_result)
 	};
 
+	let n = local_contracts.len();
+
+	let mut contr_ids: Vec<BoxUuid> = local_contracts.iter().map(|x| x.contract_id.clone()).collect();
+
+	let mut redis_contracts: Vec<Option<Contract>> = vec![None; n];
+
+	let mut redis = state.red_man.clone();
+
+
+
+
+
+
+
 	let mut tx = match state.pool_fast.begin().await {
 		Ok(c) => c,
 		Err(err) => {

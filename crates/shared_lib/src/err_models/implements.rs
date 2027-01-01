@@ -105,6 +105,7 @@ pub enum Status {
     SqlQueryWrongLogic = 301,
     SqlCommitErr = 302,
 	SqlSyncError = 303,
+	RedisQueryError = 304,
 
     // ==========================================
     // 400-я группа: Системные ошибки бэкенда
